@@ -1,16 +1,27 @@
 ---
-layout: framework
-sidebar: tag-list
+layout: default
 ---
-
-{%- if site.posts.size > 0 -%}
-
-  {%- include functions.html func='log' level='debug' msg='Get tags value' -%}
-  {%- include functions.html func='get_tags' -%}
-  {% assign tags = return %}
-
-  {% assign keys = tags %}
-  {% assign field = 'tags' %}
-  {%- include views/segments.html -%}
-
-{%- endif -%}
+<section class="list-page">
+  <header class="list-head">
+    <p class="list-kicker reveal">Tags</p>
+    <h1 class="list-title">标签</h1>
+  </header>
+  <div class="tag-cloud reveal">
+    {%- for tag in site.tags -%}
+    <a class="tag-chip" href="#{{ tag[0] | cgi_escape }}">#{{ tag[0] }} <span>{{ tag[1].size }}</span></a>
+    {%- endfor -%}
+  </div>
+  {%- for tag in site.tags -%}
+  <section class="cat-block">
+    <h2 class="year-num reveal" id="{{ tag[0] | cgi_escape }}">#{{ tag[0] }}</h2>
+    <div class="index-rows">
+      {%- for post in tag[1] -%}
+      <a class="index-row reveal" href="{{ post.url | relative_url }}">
+        <span class="row-num">{{ post.date | date: "%m/%d" }}</span>
+        <span class="row-main"><span class="row-title">{{ post.title }}</span></span>
+      </a>
+      {%- endfor -%}
+    </div>
+  </section>
+  {%- endfor -%}
+</section>

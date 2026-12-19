@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1400" width="480" height="1400">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#090d1a"/>
+      <stop offset="0.62" stop-color="#141a30"/>
+      <stop offset="1" stop-color="#1d1833"/>
+    </linearGradient>
+    <linearGradient id="beamL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7fd4d0" stop-opacity="0.20"/>
+      <stop offset="1" stop-color="#7fd4d0" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="1400" fill="url(#night)"/>
+
+  <g fill="#f2ead8">
+    <circle cx="70" cy="90" r="2" opacity="0.7"/>
+    <circle cx="180" cy="150" r="1.5" opacity="0.5"/>
+    <circle cx="310" cy="80" r="1.8" opacity="0.6"/>
+    <circle cx="410" cy="190" r="1.5" opacity="0.45"/>
+    <circle cx="120" cy="260" r="1.4" opacity="0.4"/>
+    <circle cx="360" cy="330" r="1.6" opacity="0.38"/>
+    <circle cx="230" cy="230" r="1.3" opacity="0.32"/>
+    <circle cx="60" cy="420" r="1.4" opacity="0.3"/>
+    <circle cx="430" cy="450" r="1.3" opacity="0.28"/>
+    <circle cx="280" cy="520" r="1.4" opacity="0.25"/>
+  </g>
+
+  <g stroke="#7fd4d0" stroke-width="1" opacity="0.055">
+    <line x1="0" y1="200" x2="480" y2="200"/>
+    <line x1="0" y1="420" x2="480" y2="420"/>
+    <line x1="0" y1="640" x2="480" y2="640"/>
+    <line x1="120" y1="0" x2="120" y2="700"/>
+    <line x1="240" y1="0" x2="240" y2="700"/>
+    <line x1="360" y1="0" x2="360" y2="700"/>
+  </g>
+
+  <!-- watching eye -->
+  <g transform="translate(240,330)">
+    <polygon points="-40,22 40,22 92,430 -92,430" fill="url(#beamL)"/>
+    <ellipse cx="0" cy="0" rx="74" ry="26" fill="none" stroke="#7fd4d0" stroke-width="2.5" opacity="0.75"/>
+    <ellipse cx="0" cy="0" rx="38" ry="14" fill="#0a0f1e" stroke="#7fd4d0" stroke-width="2" opacity="0.9"/>
+    <circle cx="0" cy="0" r="8" fill="#c8452f"/>
+  </g>
+
+  <!-- towers -->
+  <g fill="#060a14">
+    <rect x="-10" y="780" width="110" height="280"/>
+    <rect x="118" y="700" width="76" height="360"/>
+    <rect x="212" y="830" width="120" height="230"/>
+    <rect x="350" y="740" width="66" height="320"/>
+    <rect x="430" y="860" width="70" height="200"/>
+    <polygon points="118,700 156,648 194,700"/>
+    <polygon points="350,740 383,696 416,740"/>
+  </g>
+  <g stroke="#060a14" stroke-width="4">
+    <line x1="156" y1="648" x2="156" y2="606"/>
+    <line x1="383" y1="696" x2="383" y2="664"/>
+  </g>
+  <g fill="#c8452f">
+    <circle cx="156" cy="601" r="5"/>
+    <circle cx="383" cy="660" r="4"/>
+  </g>
+  <g fill="#7fd4d0" opacity="0.72">
+    <rect x="14" y="812" width="9" height="9"/><rect x="48" y="856" width="9" height="9"/>
+    <rect x="14" y="912" width="9" height="9"/><rect x="70" y="964" width="9" height="9"/>
+    <rect x="136" y="732" width="9" height="9"/><rect x="168" y="784" width="9" height="9"/>
+    <rect x="136" y="852" width="9" height="9"/><rect x="168" y="928" width="9" height="9"/>
+    <rect x="234" y="864" width="9" height="9"/><rect x="286" y="912" width="9" height="9"/>
+    <rect x="234" y="968" width="9" height="9"/><rect x="304" y="1012" width="9" height="9"/>
+    <rect x="366" y="772" width="9" height="9"/><rect x="392" y="836" width="9" height="9"/>
+    <rect x="366" y="904" width="9" height="9"/><rect x="392" y="984" width="9" height="9"/>
+    <rect x="446" y="892" width="9" height="9"/><rect x="446" y="964" width="9" height="9"/>
+  </g>
+
+  <!-- ground -->
+  <rect x="0" y="1060" width="480" height="340" fill="#05070f"/>
+  <line x1="0" y1="1060" x2="480" y2="1060" stroke="#f2ead8" stroke-width="1.5" opacity="0.3"/>
+  <polygon points="196,1060 284,1060 400,1400 80,1400" fill="#7fd4d0" opacity="0.04"/>
+
+  <rect x="14" y="14" width="452" height="1372" fill="none" stroke="#f2ead8" stroke-width="1.5" opacity="0.2"/>
+</svg>

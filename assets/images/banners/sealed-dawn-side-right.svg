@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 1400" width="480" height="1400">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#171430"/>
+      <stop offset="0.34" stop-color="#4b2f4e"/>
+      <stop offset="0.58" stop-color="#8f4038"/>
+      <stop offset="0.76" stop-color="#c8603a"/>
+      <stop offset="1" stop-color="#e7a04e"/>
+    </linearGradient>
+    <radialGradient id="sunR" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9b8"/>
+      <stop offset="0.55" stop-color="#f0a94f"/>
+      <stop offset="1" stop-color="#c8452f"/>
+    </radialGradient>
+    <linearGradient id="groundR" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b0f1a"/>
+      <stop offset="1" stop-color="#05060b"/>
+    </linearGradient>
+    <clipPath id="skyR"><rect x="0" y="0" width="480" height="1060"/></clipPath>
+  </defs>
+
+  <rect width="480" height="1400" fill="url(#dawn)"/>
+
+  <g clip-path="url(#skyR)">
+    <g stroke="#f0b066" stroke-width="2" opacity="0.3">
+      <line x1="240" y1="1060" x2="60" y2="700"/>
+      <line x1="240" y1="1060" x2="140" y2="620"/>
+      <line x1="240" y1="1060" x2="240" y2="590"/>
+      <line x1="240" y1="1060" x2="340" y2="620"/>
+      <line x1="240" y1="1060" x2="420" y2="700"/>
+      <line x1="240" y1="1060" x2="470" y2="830"/>
+      <line x1="240" y1="1060" x2="10" y2="830"/>
+    </g>
+    <circle cx="240" cy="1060" r="185" fill="url(#sunR)"/>
+  </g>
+
+  <!-- low skyline above horizon -->
+  <g fill="#171220">
+    <rect x="-8" y="920" width="86" height="140"/>
+    <rect x="86" y="966" width="64" height="94"/>
+    <rect x="330" y="950" width="74" height="110"/>
+    <rect x="410" y="900" width="78" height="160"/>
+    <rect x="300" y="996" width="34" height="64"/>
+  </g>
+  <g stroke="#171220" stroke-width="3">
+    <line x1="446" y1="900" x2="446" y2="868"/>
+    <line x1="34" y1="920" x2="34" y2="890"/>
+  </g>
+  <g fill="#f0b066" opacity="0.85">
+    <rect x="12" y="946" width="8" height="8"/><rect x="44" y="990" width="8" height="8"/>
+    <rect x="104" y="988" width="8" height="8"/><rect x="130" y="1024" width="8" height="8"/>
+    <rect x="348" y="974" width="8" height="8"/><rect x="378" y="1022" width="8" height="8"/>
+    <rect x="430" y="926" width="8" height="8"/><rect x="458" y="978" width="8" height="8"/>
+    <rect x="430" y="1030" width="8" height="8"/><rect x="310" y="1016" width="8" height="8"/>
+  </g>
+
+  <!-- ground + reflection -->
+  <rect x="0" y="1060" width="480" height="340" fill="url(#groundR)"/>
+  <line x1="0" y1="1060" x2="480" y2="1060" stroke="#f2ead8" stroke-width="1.5" opacity="0.3"/>
+  <g fill="#f0a94f">
+    <rect x="88" y="1092" width="304" height="7" rx="3" opacity="0.5"/>
+    <rect x="130" y="1132" width="220" height="6" rx="3" opacity="0.38"/>
+    <rect x="168" y="1176" width="146" height="6" rx="3" opacity="0.28"/>
+    <rect x="120" y="1224" width="242" height="5" rx="2" opacity="0.2"/>
+    <rect x="174" y="1274" width="134" height="5" rx="2" opacity="0.14"/>
+    <rect x="140" y="1328" width="204" height="4" rx="2" opacity="0.09"/>
+  </g>
+
+  <rect x="14" y="14" width="452" height="1372" fill="none" stroke="#f2ead8" stroke-width="1.5" opacity="0.2"/>
+</svg>

@@ -3,3 +3,7 @@
 .sass-cache
 _site
 Gemfile.lock
+
+_site2/
+_preview.yml
+preview_*.jpg

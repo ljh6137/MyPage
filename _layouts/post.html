@@ -1,81 +1,86 @@
 ---
-layout: framework
-banner:
-banner_html: post-header.html
-hidden: []
-sidebar:
-  - article-menu
+layout: default
 ---
-
-<div class="post">
-  <section>
-
-    {%- assign name = 'banner' -%}
-    {%- include functions.html func='get_value' -%}
-    {%- assign banner = return -%}
-
-    {%- assign name = 'hidden' -%}
-    {%- include functions.html func='get_value' -%}
-    {%- assign hidden = return -%}
-
-    {%- assign result = hidden | where_exp: "item", "item == 'header'" -%}
-    {%- if banner == nil and result.size == 0 -%}
-    {%- include views/post-header.html -%}
-    {%- endif -%}
-
-    {%- include views/article.html -%}
-
-    {%- assign result = hidden | where_exp: "item", "item == 'navigator'" -%}
-    {%- if result.size == 0 -%}
-    <div class="post-nav">
-      {%- if page.previous -%}
-        <a class="previous" href="{{ page.previous.url | relative_url }}" title="{{
-          page.previous.title | escape }}">{{ page.previous.title | escape | truncatewords: 6 }}</a>
-      {%- else -%}
-      <span></span>
+{%- assign chars = page.content | strip_html | size -%}
+{%- assign minutes = chars | divided_by: 500 | at_least: 1 -%}
+{%- if page.label_minutes -%}{%- assign minutes = page.label_minutes -%}{%- endif -%}
+{%- assign access_no = page.date | date: "%Y.%m%d" -%}
+<article class="post{% unless page.banner %} no-art{% endunless %}">
+  {%- if page.side_bg_left -%}
+  <div class="post-side-art post-side-art-l" style="background-image: url('{{ page.side_bg_left | relative_url }}')" aria-hidden="true"></div>
+  {%- endif -%}
+  {%- if page.side_bg_right -%}
+  <div class="post-side-art post-side-art-r" style="background-image: url('{{ page.side_bg_right | relative_url }}')" aria-hidden="true"></div>
+  {%- endif -%}
+  <header class="post-hero">
+    <div class="post-hero-grid">
+      {%- if page.banner -%}
+      <figure class="post-art reveal">
+        <img src="{{ page.banner | relative_url }}" alt="{{ page.title | escape }}">
+        <figcaption>{% if page.banner_caption %}{{ page.banner_caption }}{% else %}{{ site.title }} &middot; Collection {{ page.date | date: "%Y" }}{% endif %}</figcaption>
+      </figure>
       {%- endif -%}
-
-      {%- if page.next -%}
-        <a class="next" href="{{ page.next.url | relative_url }}" title="{{ page.next.title | escape }}">{{ page.next.title | escape | truncatewords: 6 }}</a>
-      {%- else -%}
-      <span></span>
-      {%- endif -%}
+      <div class="post-label reveal">
+        <p class="label-no">No. {{ access_no }}</p>
+        <hr class="label-rule">
+        <div class="label-field">
+          <span class="label-key">Title / 作品</span>
+          <span class="label-title">{{ page.title }}</span>
+        </div>
+        <div class="label-field">
+          <span class="label-key">Artist / 作者</span>
+          <span class="label-val">{{ page.author | default: site.author }}</span>
+        </div>
+        <div class="label-field">
+          <span class="label-key">Date / 日期</span>
+          <span class="label-val">{{ page.date | date: "%Y.%m.%d" }}</span>
+        </div>
+        <div class="label-field">
+          <span class="label-key">Medium / 媒介</span>
+          <span class="label-val">{{ page.categories | first }} &middot; Digital text</span>
+        </div>
+        <div class="label-field">
+          <span class="label-key">Dimensions / 尺寸</span>
+          <span class="label-val">{{ chars }} chars &middot; {{ minutes }} min</span>
+        </div>
+        <hr class="label-rule">
+        <p class="label-credit">{{ page.subtitle | default: site.title }}</p>
+      </div>
     </div>
-    {%- endif -%}
+  </header>
 
-    {%- assign result = hidden | where_exp: "item", "item == 'related_posts'" -%}
-    {%- if result.size == 0 -%}
-    <div class="post-related">
-      <div>Related Articles</div>
-      <ul>
-        {% assign posts = site[page.collection] | sample:4 %}
-        {%- for post in posts -%}
-        <li><a class="post-link" href="{{post.url | relative_url}}" title="{{ page.next.title | escape }}">{{ post.title | escape | truncatewords: 12 }}</a></li>
-        {%- endfor -%}
-      </ul>
-    </div>
-    {%- endif -%}
+  <div class="post-body">
+    {{ content }}
+  </div>
 
-    {%- assign result = hidden | where_exp: "item", "item == 'comments'" -%}
-    {%- if result.size == 0 -%}
-    <div class="post-comments">
-      {%- if page.comments != false -%}
+  {%- if page.tags.size > 0 -%}
+  <div class="post-tags">
+    {%- for tag in page.tags -%}
+    <a href="{{ "/tags.html" | relative_url }}#{{ tag | cgi_escape }}">#{{ tag }}</a>
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
 
-      {%- if site.disqus.shortname -%}
-      {%- include extensions/comments/disqus.html -%}
-      {%- endif -%}
+  <nav class="post-nav" aria-label="文章导航">
+    {%- if page.previous -%}
+    <a class="nav-prev" href="{{ page.previous.url | relative_url }}">
+      <span class="nav-dir">&larr; 上一篇</span>
+      <span class="nav-title">{{ page.previous.title }}</span>
+    </a>
+    {%- else -%}<span></span>{%- endif -%}
+    {%- if page.next -%}
+    <a class="nav-next" href="{{ page.next.url | relative_url }}">
+      <span class="nav-dir">下一篇 &rarr;</span>
+      <span class="nav-title">{{ page.next.title }}</span>
+    </a>
+    {%- else -%}<span></span>{%- endif -%}
+  </nav>
 
-      {%- if site.gitment.username -%}
-      {%- include extensions/comments/gitment.html -%}
-      {%- endif -%}
+  {%- include views/post-tools.html -%}
 
-      {%- if site.utterances.repo -%}
-      {%- include extensions/comments/utterances.html -%}
-      {%- endif -%}
-
-      {%- endif -%}
-    </div>
-    {%- endif -%}
-
+  {%- if site.utterances.repo and page.comments != false -%}
+  <section class="post-comments">
+    {%- include extensions/comments/utterances.html -%}
   </section>
-</div>
+  {%- endif -%}
+</article>

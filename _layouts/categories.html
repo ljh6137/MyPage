@@ -1,16 +1,24 @@
 ---
-layout: framework
-sidebar: category-list
+layout: default
 ---
-
-{%- if site.posts.size > 0 -%}
-
-  {%- include functions.html func='log' level='debug' msg='Get value' -%}
-  {%- include functions.html func='get_categories' -%}
-  {% assign categories = return %}
-
-  {% assign keys = categories %}
-  {% assign field = 'categories' %}
-  {%- include views/segments.html -%}
-
-{%- endif -%}
+<section class="list-page">
+  <header class="list-head">
+    <p class="list-kicker reveal">Categories</p>
+    <h1 class="list-title">分类</h1>
+  </header>
+  {%- assign cats = site.categories -%}
+  {%- for cat in cats -%}
+  <section class="cat-block">
+    <h2 class="year-num reveal" id="h-{{ cat[0] | cgi_escape }}">{{ cat[0] }} <span class="count">{{ cat[1].size }}</span></h2>
+    <div class="index-rows">
+      {%- for post in cat[1] -%}
+      <a class="index-row reveal" href="{{ post.url | relative_url }}">
+        <span class="row-num">{{ post.date | date: "%m/%d" }}</span>
+        <span class="row-main"><span class="row-title">{{ post.title }}</span></span>
+        <span class="row-meta"><span>{{ post.date | date: "%Y" }}</span></span>
+      </a>
+      {%- endfor -%}
+    </div>
+  </section>
+  {%- endfor -%}
+</section>

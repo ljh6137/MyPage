@@ -1,8 +1,44 @@
 ---
-layout: articles
-heading: 'Your awesome heading'
-subheading: 'Your awesome subheading'
-banner: 'default'
+layout: default
 ---
+{%- assign words = site.title | split: " " -%}
+<section class="hero">
+  <p class="hero-kicker reveal">A Personal Journal &mdash; {{ site.posts.size }} Essays &amp; Notes</p>
+  <h1 class="hero-title">
+    <span class="line"><span>{{ words | slice: 0, 2 | join: " " }}</span></span>
+    <span class="line"><span>{{ words | slice: 2, 6 | join: " " }}</span></span>
+  </h1>
+  <div class="hero-foot">
+    <p class="hero-sub reveal">{{ site.defaults.home.subheading | default: site.description }}</p>
+    <span class="hero-vertical" aria-hidden="true">无人受限 · 笔耕不辍</span>
+  </div>
+  <span class="hero-rule" aria-hidden="true"></span>
+</section>
 
-{{ content }}
+<section class="index" aria-label="文章索引">
+  {%- assign seen_year = "" -%}
+  {%- for post in site.posts -%}
+    {%- assign y = post.date | date: "%Y" -%}
+    {%- if y != seen_year -%}
+      {%- unless forloop.first -%}</div></section>{%- endunless -%}
+      {%- assign seen_year = y -%}
+      <section class="index-year">
+        <h2 class="year-num reveal">{{ y }}</h2>
+        <div class="index-rows">
+    {%- endif -%}
+          <a class="index-row reveal" href="{{ post.url | relative_url }}">
+            <span class="row-num">{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
+            <span class="row-main">
+              <span class="row-title">{{ post.title }}</span>
+              <span class="row-excerpt">{{ post.excerpt | strip_html | truncate: 64 }}</span>
+            </span>
+            <span class="row-meta">
+              <span>{{ post.date | date: "%m/%d" }}</span>
+              <span class="dot" aria-hidden="true"></span>
+              <span>{{ post.categories | first }}</span>
+            </span>
+          </a>
+  {%- endfor -%}
+        </div>
+      </section>
+</section>

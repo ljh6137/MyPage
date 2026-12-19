@@ -1,18 +1,25 @@
 ---
-layout: framework
-sidebar: archive-list
+layout: default
 ---
-
-{%- if site.posts.size > 0 -%}
-
-  {% include functions.html func='log' level='debug' msg='Get datetimes value' %}
-
-  {% assign filter = '%Y' %}
-  {% include functions.html func='get_datetimes' %}
-  {% assign datetimes = return %}
-
-  {% assign keys = datetimes | reverse %}
-  {% assign field = 'date' %}
-  {% include views/segments.html %}
-
-{%- endif -%}
+<section class="list-page">
+  <header class="list-head">
+    <p class="list-kicker reveal">Archive</p>
+    <h1 class="list-title">归档</h1>
+  </header>
+  {%- assign seen_year = "" -%}
+  {%- for post in site.posts -%}
+    {%- assign y = post.date | date: "%Y" -%}
+    {%- if y != seen_year -%}
+      {%- unless forloop.first -%}</div>{%- endunless -%}
+      {%- assign seen_year = y -%}
+      <h2 class="year-num reveal">{{ y }}</h2>
+      <div class="index-rows">
+    {%- endif -%}
+        <a class="index-row reveal" href="{{ post.url | relative_url }}">
+          <span class="row-num">{{ post.date | date: "%m/%d" }}</span>
+          <span class="row-main"><span class="row-title">{{ post.title }}</span></span>
+          <span class="row-meta"><span>{{ post.categories | first }}</span></span>
+        </a>
+  {%- endfor -%}
+      </div>
+</section>

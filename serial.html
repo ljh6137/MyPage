@@ -1,0 +1,32 @@
+---
+layout: default
+title: SERIAL
+---
+<section class="list-page">
+  <header class="list-head">
+    <p class="list-kicker reveal">Serial Fiction &mdash; 10 Chapters</p>
+    <h1 class="list-title">澜城疑案手记</h1>
+    <p class="reveal" style="max-width: 46rem; color: var(--muted); font-size: 15px; line-height: 2; margin-top: 18px;">
+      台风尾扫过岭南的第三夜，南华骑楼群的画室里死了一个改写城市天际线的人。门从里面锁着，监控一帧不缺，
+      他手里攥着一枚不该出现的醒狮铜铃。记者罗致明与独立调查人沈砚秋，从这枚铜铃开始，
+      一寸一寸撬开澜城的雨幕——十章连载，公平线索，读完可以自己破案。
+    </p>
+  </header>
+  <div class="index-rows">
+    {%- assign novel = site.posts | where_exp: "post", "post.categories contains '小说' or post.categories contains 'Fiction'" -%}
+    {%- for post in novel reversed -%}
+    <a class="index-row reveal" href="{{ post.url | relative_url }}">
+      <span class="row-num">{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
+      <span class="row-main">
+        <span class="row-title">{{ post.title }}</span>
+        <span class="row-excerpt">{{ post.excerpt | strip_html | truncate: 56 }}</span>
+      </span>
+      <span class="row-meta">
+        <span>{{ post.date | date: "%m/%d" }}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>小说</span>
+      </span>
+    </a>
+    {%- endfor -%}
+  </div>
+</section>
