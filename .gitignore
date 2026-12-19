@@ -7,3 +7,6 @@ Gemfile.lock
 _site2/
 _preview.yml
 preview_*.jpg
+
+# local bundler state
+vendor/bundle/
