@@ -2,20 +2,26 @@
 layout: default
 ---
 <section class="list-page">
-  <header class="list-head">
-    <p class="list-kicker reveal">Categories</p>
-    <h1 class="list-title">分类</h1>
+  <header class="list-head reveal">
+    <p class="section-kicker">SECTOR DIRECTORY // {{ site.categories.size }} SECTORS</p>
+    <h1 class="list-title">分区分类</h1>
   </header>
-  {%- assign cats = site.categories -%}
-  {%- for cat in cats -%}
+
+  <div class="tag-cloud reveal">
+    {%- for cat in site.categories -%}
+    <a class="tag-chip" href="#h-{{ cat[0] | cgi_escape }}" data-cursor="JUMP">{{ cat[0] }} <span>{{ cat[1].size }}</span></a>
+    {%- endfor -%}
+  </div>
+
+  {%- for cat in site.categories -%}
   <section class="cat-block">
-    <h2 class="year-num reveal" id="h-{{ cat[0] | cgi_escape }}">{{ cat[0] }} <span class="count">{{ cat[1].size }}</span></h2>
+    <h2 class="year-num reveal" id="h-{{ cat[0] | cgi_escape }}"><span>{{ cat[0] }}</span> <span class="count">{{ cat[1].size }}</span></h2>
     <div class="index-rows">
       {%- for post in cat[1] -%}
-      <a class="index-row reveal" href="{{ post.url | relative_url }}">
-        <span class="row-num">{{ post.date | date: "%m/%d" }}</span>
+      <a class="index-row hud-frame holo-card reveal" href="{{ post.url | relative_url }}" data-tilt-max="3" data-cursor="READ">
+        <span class="row-num">{{ post.date | date: "%Y.%m.%d" }}</span>
         <span class="row-main"><span class="row-title">{{ post.title }}</span></span>
-        <span class="row-meta"><span>{{ post.date | date: "%Y" }}</span></span>
+        <span class="row-meta"><span class="arrow">&rarr;</span></span>
       </a>
       {%- endfor -%}
     </div>

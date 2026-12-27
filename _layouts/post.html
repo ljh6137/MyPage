@@ -2,9 +2,11 @@
 layout: default
 ---
 {%- assign chars = page.content | strip_html | size -%}
-{%- assign minutes = chars | divided_by: 500 | at_least: 1 -%}
+{%- assign minutes = chars | divided_by: 480 | at_least: 1 -%}
 {%- if page.label_minutes -%}{%- assign minutes = page.label_minutes -%}{%- endif -%}
 {%- assign access_no = page.date | date: "%Y.%m%d" -%}
+{%- assign p_cat = page.categories | first | default: "Archive" -%}
+
 <article class="post{% unless page.banner %} no-art{% endunless %}">
   {%- if page.side_bg_left -%}
   <div class="post-side-art post-side-art-l" style="background-image: url('{{ page.side_bg_left | relative_url }}')" aria-hidden="true"></div>
@@ -12,65 +14,79 @@ layout: default
   {%- if page.side_bg_right -%}
   <div class="post-side-art post-side-art-r" style="background-image: url('{{ page.side_bg_right | relative_url }}')" aria-hidden="true"></div>
   {%- endif -%}
+
   <header class="post-hero">
+    <div class="post-breadcrumb reveal">
+      <a href="{{ "/" | relative_url }}" data-cursor="HOME">ARCHIVE</a>
+      <span>/</span>
+      <a href="{{ "/categories.html" | relative_url }}#h-{{ p_cat | cgi_escape }}" data-cursor="FILTER">{{ p_cat }}</a>
+      <span>/</span>
+      <span class="crumb-id">DOC-{{ access_no }}</span>
+    </div>
+
     <div class="post-hero-grid">
       {%- if page.banner -%}
-      <figure class="post-art reveal">
-        <img src="{{ page.banner | relative_url }}" alt="{{ page.title | escape }}">
-        <figcaption>{% if page.banner_caption %}{{ page.banner_caption }}{% else %}{{ site.title }} &middot; Collection {{ page.date | date: "%Y" }}{% endif %}</figcaption>
+      <figure class="post-art hud-frame holo-card reveal" data-tilt-max="4">
+        <div class="post-art-frame">
+          <img src="{{ page.banner | relative_url }}" alt="{{ page.title | escape }}">
+        </div>
+        <figcaption>{% if page.banner_caption %}{{ page.banner_caption }}{% else %}VISUAL CAPTURE &middot; {{ site.title }} &middot; {{ page.date | date: "%Y" }}{% endif %}</figcaption>
       </figure>
       {%- endif -%}
-      <div class="post-label reveal">
-        <p class="label-no">No. {{ access_no }}</p>
-        <hr class="label-rule">
-        <div class="label-field">
-          <span class="label-key">Title / 作品</span>
-          <span class="label-title">{{ page.title }}</span>
+
+      <div class="post-label hud-frame reveal">
+        <div class="label-top">
+          <span class="hud-chip">DOSSIER // {{ access_no }}</span>
+          <span class="hud-chip hud-chip-live">VERIFIED</span>
         </div>
-        <div class="label-field">
-          <span class="label-key">Artist / 作者</span>
-          <span class="label-val">{{ page.author | default: site.author }}</span>
+        <h1 class="label-title">{{ page.title }}</h1>
+        {%- if page.subtitle -%}
+        <p class="label-subtitle">{{ page.subtitle }}</p>
+        {%- endif -%}
+        <div class="label-grid">
+          <div class="label-field">
+            <span class="label-key">OPERATOR / 作者</span>
+            <span class="label-val">{{ page.author | default: site.author }}</span>
+          </div>
+          <div class="label-field">
+            <span class="label-key">TIMESTAMP / 日期</span>
+            <span class="label-val">{{ page.date | date: "%Y-%m-%d" }}</span>
+          </div>
+          <div class="label-field">
+            <span class="label-key">SECTOR / 分区</span>
+            <span class="label-val">{{ p_cat }}</span>
+          </div>
+          <div class="label-field">
+            <span class="label-key">PAYLOAD / 篇幅</span>
+            <span class="label-val">{{ chars }} chars &middot; ~{{ minutes }} min</span>
+          </div>
         </div>
-        <div class="label-field">
-          <span class="label-key">Date / 日期</span>
-          <span class="label-val">{{ page.date | date: "%Y.%m.%d" }}</span>
-        </div>
-        <div class="label-field">
-          <span class="label-key">Medium / 媒介</span>
-          <span class="label-val">{{ page.categories | first }} &middot; Digital text</span>
-        </div>
-        <div class="label-field">
-          <span class="label-key">Dimensions / 尺寸</span>
-          <span class="label-val">{{ chars }} chars &middot; {{ minutes }} min</span>
-        </div>
-        <hr class="label-rule">
-        <p class="label-credit">{{ page.subtitle | default: site.title }}</p>
       </div>
     </div>
   </header>
 
-  <div class="post-body">
+  <div class="post-body hud-frame">
     {{ content }}
   </div>
 
   {%- if page.tags.size > 0 -%}
   <div class="post-tags">
     {%- for tag in page.tags -%}
-    <a href="{{ "/tags.html" | relative_url }}#{{ tag | cgi_escape }}">#{{ tag }}</a>
+    <a class="tag-chip" href="{{ "/tags.html" | relative_url }}#{{ tag | cgi_escape }}" data-cursor="TAG">#{{ tag }}</a>
     {%- endfor -%}
   </div>
   {%- endif -%}
 
   <nav class="post-nav" aria-label="文章导航">
     {%- if page.previous -%}
-    <a class="nav-prev" href="{{ page.previous.url | relative_url }}">
-      <span class="nav-dir">&larr; 上一篇</span>
+    <a class="nav-card hud-frame holo-card nav-prev" href="{{ page.previous.url | relative_url }}" data-tilt-max="4" data-cursor="PREV">
+      <span class="nav-dir">&larr; PREVIOUS TRANSMISSION</span>
       <span class="nav-title">{{ page.previous.title }}</span>
     </a>
     {%- else -%}<span></span>{%- endif -%}
     {%- if page.next -%}
-    <a class="nav-next" href="{{ page.next.url | relative_url }}">
-      <span class="nav-dir">下一篇 &rarr;</span>
+    <a class="nav-card hud-frame holo-card nav-next" href="{{ page.next.url | relative_url }}" data-tilt-max="4" data-cursor="NEXT">
+      <span class="nav-dir">NEXT TRANSMISSION &rarr;</span>
       <span class="nav-title">{{ page.next.title }}</span>
     </a>
     {%- else -%}<span></span>{%- endif -%}
@@ -79,7 +95,8 @@ layout: default
   {%- include views/post-tools.html -%}
 
   {%- if site.utterances.repo and page.comments != false -%}
-  <section class="post-comments">
+  <section class="post-comments hud-frame">
+    <p class="comments-kicker">COMMUNICATIONS CHANNEL // 评论区</p>
     {%- include extensions/comments/utterances.html -%}
   </section>
   {%- endif -%}

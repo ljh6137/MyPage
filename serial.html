@@ -2,30 +2,51 @@
 layout: default
 title: SERIAL
 ---
-<section class="list-page">
-  <header class="list-head">
-    <p class="list-kicker reveal">Serial Fiction &mdash; 10 Chapters</p>
+{%- assign novel = site.posts | where_exp: "post", "post.categories contains '小说' or post.categories contains 'Fiction'" -%}
+{%- assign lancheng = site.posts | where_exp: "post", "post.tags contains '连载'" -%}
+{%- assign first_ch = lancheng | last -%}
+
+<section class="list-page serial-page">
+  <header class="list-head hud-frame holo-card reveal" data-tilt-max="3">
+    <div class="list-kicker-row">
+      <span class="badge badge-violet">CASE DOSSIER // 10 CHAPTERS</span>
+      <span class="hud-chip hud-chip-live">STATUS: COMPLETE</span>
+    </div>
     <h1 class="list-title">澜城疑案手记</h1>
-    <p class="reveal" style="max-width: 46rem; color: var(--muted); font-size: 15px; line-height: 2; margin-top: 18px;">
+    <p class="list-desc">
       台风尾扫过岭南的第三夜，南华骑楼群的画室里死了一个改写城市天际线的人。门从里面锁着，监控一帧不缺，
       他手里攥着一枚不该出现的醒狮铜铃。记者罗致明与独立调查人沈砚秋，从这枚铜铃开始，
       一寸一寸撬开澜城的雨幕——十章连载，公平线索，读完可以自己破案。
     </p>
+    <div class="serial-meta-row">
+      <div class="serial-progress" style="max-width: 320px; width: 100%;">
+        <div class="serial-progress-top">
+          <span>DOSSIER COMPLETION</span>
+          <span>{{ lancheng.size }} / 10</span>
+        </div>
+        <div class="progress-bar"><span style="width: 100%"></span></div>
+      </div>
+      {%- if first_ch -%}
+      <a href="{{ first_ch.url | relative_url }}" class="cta-btn cta-primary magnetic-btn" data-cursor="READ">
+        <span>START FROM CH.01</span>
+      </a>
+      {%- endif -%}
+    </div>
   </header>
-  <div class="index-rows">
-    {%- assign novel = site.posts | where_exp: "post", "post.categories contains '小说' or post.categories contains 'Fiction'" -%}
+
+  <div class="tx-grid serial-grid">
     {%- for post in novel reversed -%}
-    <a class="index-row reveal" href="{{ post.url | relative_url }}">
-      <span class="row-num">{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
-      <span class="row-main">
-        <span class="row-title">{{ post.title }}</span>
-        <span class="row-excerpt">{{ post.excerpt | strip_html | truncate: 56 }}</span>
-      </span>
-      <span class="row-meta">
-        <span>{{ post.date | date: "%m/%d" }}</span>
-        <span class="dot" aria-hidden="true"></span>
-        <span>小说</span>
-      </span>
+    <a class="tx-card holo-card hud-frame reveal" href="{{ post.url | relative_url }}" data-tilt-max="5" data-cursor="READ">
+      <div class="tx-top">
+        <span class="tx-num">FILE-{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
+        <span class="tx-cat">{{ post.categories | first }}</span>
+      </div>
+      <h2 class="tx-title">{{ post.title }}</h2>
+      <p class="tx-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 72 }}</p>
+      <div class="tx-bottom">
+        <span class="tx-tag">{{ post.subtitle | default: "小说档案" }}</span>
+        <span class="tx-meta">{{ post.date | date: "%Y.%m.%d" }}</span>
+      </div>
     </a>
     {%- endfor -%}
   </div>

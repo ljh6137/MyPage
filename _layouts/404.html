@@ -1,24 +1,19 @@
 ---
 layout: default
 ---
-
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>Try to check other pages through the menu. </p>
-</div>
+<section class="error-page">
+  <div class="error-card hud-frame holo-card" data-tilt-max="5">
+    <p class="section-kicker">TELEMETRY ERROR // SECTOR UNREACHABLE</p>
+    <h1 class="error-code glitch-text" data-text="404">404</h1>
+    <p class="error-title">SIGNAL LOST &mdash; 坐标不存在</p>
+    <p class="error-desc">你所请求的传输节点可能已漂移至深空或被重新归档。请返回指挥台，或使用 <code>&#8984;K</code> 全局搜索重新定位。</p>
+    <div class="error-actions">
+      <a href="{{ "/" | relative_url }}" class="cta-btn cta-primary magnetic-btn" data-cursor="HOME">
+        <span>RETURN TO COMMAND</span>
+      </a>
+      <button type="button" class="cta-btn cta-ghost magnetic-btn" data-cmd-open data-cursor="EXEC">
+        <span>SEARCH ARCHIVE</span>
+      </button>
+    </div>
+  </div>
+</section>

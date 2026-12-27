@@ -1,9 +1,35 @@
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "zh-CN" }}">
+<html lang="{{ page.lang | default: site.lang | default: "zh-CN" }}" data-theme="dark">
 
   {%- include head.html -%}
 
-  <body>
+  <body class="nhil-body" data-page-layout="{{ page.layout | default: 'default' }}">
+    <!-- Full-viewport interactive starfield & neural constellation canvas -->
+    <canvas id="cosmos-canvas" aria-hidden="true"></canvas>
+
+    <!-- Subtle holographic grid, vignette, and scanline HUD layer -->
+    <div class="hud-overlay" aria-hidden="true">
+      <div class="hud-grid"></div>
+      <div class="hud-scanlines"></div>
+      <div class="hud-vignette"></div>
+    </div>
+
+    <!-- Top scroll/reading telemetry bar -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress-bar" data-scroll-progress></div>
+    </div>
+
+    <!-- Custom precision reticle cursor (desktop fine pointer only) -->
+    <div class="hud-cursor" id="hud-cursor" aria-hidden="true">
+      <div class="cursor-ring">
+        <span class="tick tick-n"></span>
+        <span class="tick tick-e"></span>
+        <span class="tick tick-s"></span>
+        <span class="tick tick-w"></span>
+      </div>
+      <div class="cursor-dot"></div>
+      <div class="cursor-tag" data-cursor-tag></div>
+    </div>
 
     {%- include views/header.html -%}
 
@@ -13,5 +39,71 @@
 
     {%- include views/footer.html -%}
 
+    <!-- Global Command Palette (Ctrl+K / Cmd+K) -->
+    <div class="cmd-palette" id="cmd-palette" role="dialog" aria-modal="true" aria-label="全局命令与搜索面板" hidden>
+      <div class="cmd-backdrop" data-cmd-close></div>
+      <div class="cmd-panel hud-frame">
+        <div class="cmd-header">
+          <span class="cmd-prompt">NHIL://</span>
+          <input type="text" id="cmd-input" class="cmd-input" placeholder="搜索文章、标签、分类，或输入命令 (warp / theme / random)..." autocomplete="off" spellcheck="false">
+          <button type="button" class="cmd-esc" data-cmd-close aria-label="关闭搜索">ESC</button>
+        </div>
+        <div class="cmd-meta">
+          <span data-cmd-count>{{ site.posts.size }} TRANSMISSIONS INDEXED</span>
+          <span>&uarr;&darr; SELECT &middot; &crarr; OPEN &middot; ESC CLOSE</span>
+        </div>
+        <div class="cmd-results" id="cmd-results" role="listbox"></div>
+        <div class="cmd-footer">
+          <button type="button" class="cmd-quick" data-cmd-exec="warp">WARP PULSE</button>
+          <button type="button" class="cmd-quick" data-cmd-exec="random">RANDOM JUMP</button>
+          <button type="button" class="cmd-quick" data-cmd-exec="theme">TOGGLE THEME</button>
+          <button type="button" class="cmd-quick" data-cmd-exec="audio">TOGGLE SFX</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real Jekyll site index data for Knowledge Graph, Command Palette & Terminal -->
+    <script id="site-index-data" type="application/json">
+    {
+      "siteTitle": {{ site.title | jsonify }},
+      "author": {{ site.author | jsonify }},
+      "baseurl": {{ site.baseurl | default: "" | jsonify }},
+      "posts": [
+        {%- for post in site.posts -%}
+        {%- assign p_chars = post.content | strip_html | size -%}
+        {%- assign p_mins = p_chars | divided_by: 480 | at_least: 1 -%}
+        {
+          "id": {{ forloop.index | json }},
+          "title": {{ post.title | jsonify }},
+          "subtitle": {{ post.subtitle | default: "" | jsonify }},
+          "url": {{ post.url | relative_url | jsonify }},
+          "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+          "year": {{ post.date | date: "%Y" | jsonify }},
+          "category": {{ post.categories | first | default: "未分类" | jsonify }},
+          "tags": {{ post.tags | jsonify }},
+          "excerpt": {{ post.excerpt | strip_html | normalize_whitespace | truncate: 110 | jsonify }},
+          "chars": {{ p_chars | json }},
+          "minutes": {{ p_mins | json }}
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "categories": [
+        {%- for cat in site.categories -%}
+        {
+          "name": {{ cat[0] | jsonify }},
+          "count": {{ cat[1].size | json }}
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ],
+      "tags": [
+        {%- for tag in site.tags -%}
+        {
+          "name": {{ tag[0] | jsonify }},
+          "count": {{ tag[1].size | json }}
+        }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+    </script>
   </body>
 </html>

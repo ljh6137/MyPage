@@ -2,23 +2,26 @@
 layout: default
 ---
 <section class="list-page">
-  <header class="list-head">
-    <p class="list-kicker reveal">Tags</p>
-    <h1 class="list-title">标签</h1>
+  <header class="list-head reveal">
+    <p class="section-kicker">SYNAPSE INDEX // {{ site.tags.size }} TAGS</p>
+    <h1 class="list-title">神经标签</h1>
   </header>
+
   <div class="tag-cloud reveal">
     {%- for tag in site.tags -%}
-    <a class="tag-chip" href="#{{ tag[0] | cgi_escape }}">#{{ tag[0] }} <span>{{ tag[1].size }}</span></a>
+    <a class="tag-chip" href="#{{ tag[0] | cgi_escape }}" data-cursor="JUMP">#{{ tag[0] }} <span>{{ tag[1].size }}</span></a>
     {%- endfor -%}
   </div>
+
   {%- for tag in site.tags -%}
   <section class="cat-block">
-    <h2 class="year-num reveal" id="{{ tag[0] | cgi_escape }}">#{{ tag[0] }}</h2>
+    <h2 class="year-num reveal" id="{{ tag[0] | cgi_escape }}"><span>#{{ tag[0] }}</span> <span class="count">{{ tag[1].size }}</span></h2>
     <div class="index-rows">
       {%- for post in tag[1] -%}
-      <a class="index-row reveal" href="{{ post.url | relative_url }}">
-        <span class="row-num">{{ post.date | date: "%m/%d" }}</span>
+      <a class="index-row hud-frame holo-card reveal" href="{{ post.url | relative_url }}" data-tilt-max="3" data-cursor="READ">
+        <span class="row-num">{{ post.date | date: "%Y.%m.%d" }}</span>
         <span class="row-main"><span class="row-title">{{ post.title }}</span></span>
+        <span class="row-meta"><span class="tx-cat">{{ post.categories | first }}</span></span>
       </a>
       {%- endfor -%}
     </div>

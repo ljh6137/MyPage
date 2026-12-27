@@ -1,7 +1,51 @@
 <footer class="site-footer">
   <div class="footer-inner">
-    <div class="footer-colophon">
-      <span class="footer-brand">{{ site.title }}</span>
+    <div class="footer-grid">
+      <div class="footer-col footer-col-brand">
+        <div class="footer-beacon">
+          <span class="beacon-pulse" aria-hidden="true"></span>
+          <span class="footer-kicker">SIGNAL BEACON // ONLINE</span>
+        </div>
+        <span class="footer-brand">{{ site.title }}</span>
+        <p class="footer-desc">{{ site.description }}</p>
+        <div class="footer-telemetry">
+          <span>STARDATE: <b data-stardate>2026.000</b></span>
+          <span>UPTIME: <b data-uptime>00:00:00</b></span>
+          <span>ARCHIVE: <b>{{ site.posts.size }} TX</b></span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">SECTORS // 分区</p>
+        <ul class="footer-list">
+          <li><a href="{{ "/" | relative_url }}" data-cursor="LINK">Home / 指挥台</a></li>
+          <li><a href="{{ "/serial.html" | relative_url }}" data-cursor="LINK">Serial / 澜城疑案手记</a></li>
+          <li><a href="{{ "/archives.html" | relative_url }}" data-cursor="LINK">Archives / 归档</a></li>
+          <li><a href="{{ "/categories.html" | relative_url }}" data-cursor="LINK">Categories / 分类</a></li>
+          <li><a href="{{ "/tags.html" | relative_url }}" data-cursor="LINK">Tags / 标签</a></li>
+          <li><a href="{{ "/about.html" | relative_url }}" data-cursor="LINK">About / 操作员档案</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <p class="footer-col-title">TRANSMISSION // 联络</p>
+        <ul class="footer-list">
+          {%- if site.social.github -%}
+          <li><a href="{{ site.social.github }}" rel="me" data-cursor="EXT">GitHub &nearr;</a></li>
+          {%- endif -%}
+          {%- if site.email -%}
+          <li><a href="mailto:{{ site.email }}" data-cursor="MAIL">{{ site.email }}</a></li>
+          {%- endif -%}
+          <li><a href="{{ "/feed.xml" | relative_url }}" data-cursor="RSS">RSS Feed</a></li>
+          <li><a href="{{ "/sitemap.xml" | relative_url }}" data-cursor="XML">Sitemap</a></li>
+        </ul>
+        <button type="button" class="footer-warp-btn magnetic-btn" data-trigger-warp data-cursor="PULSE">
+          <span>ENGAGE WARP PULSE</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
       {%- assign currentYear = 'now' | date: "%Y" -%}
       {%- assign copyright = site.copyright
           | replace: '{currentYear}', currentYear
@@ -11,16 +55,7 @@
           | replace: '(cleft)', '<span class="copyleft">&copy;</span>'
       -%}
       <span class="footer-copy">{{ copyright }}</span>
-      <span class="footer-note">Set in Fraunces &amp; Noto Serif SC · Built with Jekyll</span>
-    </div>
-    <div class="footer-links">
-      {%- if site.social.github -%}
-      <a href="{{ site.social.github }}" rel="me">GitHub</a>
-      {%- endif -%}
-      {%- if site.email -%}
-      <a href="mailto:{{ site.email }}">Email</a>
-      {%- endif -%}
-      <a href="{{ "/feed.xml" | relative_url }}">RSS</a>
+      <span class="footer-note">NHIL-OS v4.2 &middot; Powered by Jekyll &amp; Interactive Canvas</span>
     </div>
   </div>
 </footer>

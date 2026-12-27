@@ -3,13 +3,28 @@ layout: default
 ---
 <article class="post about-page">
   <header class="post-hero">
-    <div class="post-hero-inner">
-      <p class="post-kicker reveal">Colophon &amp; Self</p>
-      <h1 class="post-title">关于我</h1>
-      <p class="post-subtitle">Stay curious, keep coding.</p>
+    <div class="about-dossier hud-frame holo-card reveal" data-tilt-max="3">
+      <div class="about-avatar" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="68" height="68">
+          <polygon points="40,4 72,22 72,58 40,76 8,58 8,22" fill="none" stroke="currentColor" stroke-width="2"/>
+          <circle cx="40" cy="40" r="22" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-dasharray="4 4"/>
+          <path d="M29 52V28l22 24V28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="about-head-info">
+        <p class="section-kicker">OPERATOR PROFILE // CLEARANCE ALPHA</p>
+        <h1 class="list-title">{{ site.author }}</h1>
+        <p class="about-sub">Stay curious, keep coding. &mdash; 无人受限，笔耕不辍。</p>
+      </div>
+      <div class="about-quick-stats">
+        <div><b>{{ site.posts.size }}</b><span>POSTS</span></div>
+        <div><b>{{ site.categories.size }}</b><span>SECTORS</span></div>
+        <div><b>{{ site.tags.size }}</b><span>TAGS</span></div>
+      </div>
     </div>
   </header>
-  <div class="post-body">
+
+  <div class="post-body hud-frame">
     {{ content }}
   </div>
 </article>

@@ -2,43 +2,373 @@
 layout: default
 ---
 {%- assign words = site.title | split: " " -%}
-<section class="hero">
-  <p class="hero-kicker reveal">A Personal Journal &mdash; {{ site.posts.size }} Essays &amp; Notes</p>
-  <h1 class="hero-title">
-    <span class="line"><span>{{ words | slice: 0, 2 | join: " " }}</span></span>
-    <span class="line"><span>{{ words | slice: 2, 6 | join: " " }}</span></span>
-  </h1>
-  <div class="hero-foot">
-    <p class="hero-sub reveal">{{ site.defaults.home.subheading | default: site.description }}</p>
-    <span class="hero-vertical" aria-hidden="true">无人受限 · 笔耕不辍</span>
+{%- assign serial_posts = site.posts | where_exp: "p", "p.tags contains '连载'" -%}
+{%- assign sealed_zh = site.posts | where_exp: "p", "p.title == '封存的黎明'" | first -%}
+{%- assign sealed_en = site.posts | where_exp: "p", "p.title == 'The Sealed Dawn'" | first -%}
+{%- assign ai_posts = site.posts | where_exp: "p", "p.categories contains 'AI'" -%}
+{%- assign creative_posts = site.posts | where_exp: "p", "p.categories contains '音乐' or p.categories contains '美术'" -%}
+{%- assign first_serial = serial_posts | last -%}
+
+<!-- ======== 1. COMMAND HERO & 3D HOLOGRAPHIC ASTROLABE ======== -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker reveal">
+        <span class="kicker-dot"></span>
+        <span>NHIL-OS v4.2 // ORBITAL ARCHIVE</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="line"><span class="glitch-text" data-text="{{ words | slice: 0, 2 | join: ' ' }}">{{ words | slice: 0, 2 | join: " " }}</span></span>
+        <span class="line"><span class="gradient-text">{{ words | slice: 2, 6 | join: " " }}</span></span>
+      </h1>
+
+      <p class="hero-cn reveal">无人受限 &middot; 笔耕不辍 &mdash; 探索 AI、算法、科幻与美学的交互式数字档案库</p>
+      <p class="hero-sub reveal">{{ site.defaults.home.subheading | default: site.description }}</p>
+
+      <div class="hero-actions reveal">
+        <a href="#transmissions" class="cta-btn cta-primary magnetic-btn" data-cursor="EXPLORE">
+          <span>EXPLORE TRANSMISSIONS</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#terminal-section" class="cta-btn cta-ghost magnetic-btn" data-cursor="EXEC">
+          <span>OPEN TERMINAL</span>
+        </a>
+        {%- if sealed_zh -%}
+        <a href="{{ sealed_zh.url | relative_url }}" class="cta-btn cta-accent magnetic-btn" data-cursor="READ">
+          <span>READ SCI-FI</span>
+        </a>
+        {%- endif -%}
+      </div>
+
+      <div class="hero-stats reveal">
+        <div class="stat-box holo-card" data-tilt-max="6">
+          <span class="stat-val" data-count-to="{{ site.posts.size }}">{{ site.posts.size }}</span>
+          <span class="stat-lbl">TRANSMISSIONS</span>
+        </div>
+        <div class="stat-box holo-card" data-tilt-max="6">
+          <span class="stat-val" data-count-to="{{ site.categories.size }}">{{ site.categories.size }}</span>
+          <span class="stat-lbl">SECTORS</span>
+        </div>
+        <div class="stat-box holo-card" data-tilt-max="6">
+          <span class="stat-val" data-count-to="{{ site.tags.size }}">{{ site.tags.size }}</span>
+          <span class="stat-lbl">NEURAL TAGS</span>
+        </div>
+        <div class="stat-box holo-card" data-tilt-max="6">
+          <span class="stat-val" data-count-to="{{ serial_posts.size | default: 10 }}">{{ serial_posts.size | default: 10 }}</span>
+          <span class="stat-lbl">SERIAL CH.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="holo-stage hud-frame">
+        <div class="holo-stage-top">
+          <span class="hud-chip">CORE // ASTROLABE</span>
+          <span class="hud-chip hud-chip-live" data-holo-readout>MODE: ORBIT &middot; 6 NODES</span>
+        </div>
+
+        <canvas id="holo-core-canvas" data-cursor="DRAG" aria-label="交互式3D全息星盘"></canvas>
+
+        <div class="holo-stage-hint">DRAG TO ORBIT &middot; CLICK SATELLITE TO FILTER</div>
+
+        <div class="holo-controls" role="group" aria-label="星盘模式切换">
+          <button type="button" class="mode-btn is-active" data-holo-mode="orbit" data-cursor="MODE">ORBIT</button>
+          <button type="button" class="mode-btn" data-holo-mode="warp" data-cursor="MODE">WARP</button>
+          <button type="button" class="mode-btn" data-holo-mode="matrix" data-cursor="MODE">MATRIX</button>
+          <button type="button" class="mode-btn" data-holo-mode="pulse" data-cursor="PULSE">PULSE</button>
+        </div>
+      </div>
+    </div>
   </div>
-  <span class="hero-rule" aria-hidden="true"></span>
 </section>
 
-<section class="index" aria-label="文章索引">
-  {%- assign seen_year = "" -%}
-  {%- for post in site.posts -%}
-    {%- assign y = post.date | date: "%Y" -%}
-    {%- if y != seen_year -%}
-      {%- unless forloop.first -%}</div></section>{%- endunless -%}
-      {%- assign seen_year = y -%}
-      <section class="index-year">
-        <h2 class="year-num reveal">{{ y }}</h2>
-        <div class="index-rows">
-    {%- endif -%}
-          <a class="index-row reveal" href="{{ post.url | relative_url }}">
-            <span class="row-num">{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
-            <span class="row-main">
-              <span class="row-title">{{ post.title }}</span>
-              <span class="row-excerpt">{{ post.excerpt | strip_html | truncate: 64 }}</span>
-            </span>
-            <span class="row-meta">
-              <span>{{ post.date | date: "%m/%d" }}</span>
-              <span class="dot" aria-hidden="true"></span>
-              <span>{{ post.categories | first }}</span>
-            </span>
-          </a>
-  {%- endfor -%}
+<!-- ======== 2. LIVE TELEMETRY TICKER ======== -->
+<section class="telemetry-ticker" aria-label="领域与专题滚动条">
+  <div class="ticker-track">
+    <div class="ticker-group">
+      <span>AGENTIC AI</span><i class="sep">&#9670;</i>
+      <span>MCP PROTOCOL</span><i class="sep">&#9670;</i>
+      <span>RAG ENGINEERING</span><i class="sep">&#9670;</i>
+      <span>LLM INFERENCE</span><i class="sep">&#9670;</i>
+      <span>DYNAMIC PROGRAMMING</span><i class="sep">&#9670;</i>
+      <span>TWO POINTERS</span><i class="sep">&#9670;</i>
+      <span>MODERN CSS</span><i class="sep">&#9670;</i>
+      <span>SYNTHESIZERS</span><i class="sep">&#9670;</i>
+      <span>COLOR THEORY</span><i class="sep">&#9670;</i>
+      <span>封存的黎明</span><i class="sep">&#9670;</i>
+      <span>THE SEALED DAWN</span><i class="sep">&#9670;</i>
+      <span>澜城疑案手记</span><i class="sep">&#9670;</i>
+    </div>
+    <div class="ticker-group" aria-hidden="true">
+      <span>AGENTIC AI</span><i class="sep">&#9670;</i>
+      <span>MCP PROTOCOL</span><i class="sep">&#9670;</i>
+      <span>RAG ENGINEERING</span><i class="sep">&#9670;</i>
+      <span>LLM INFERENCE</span><i class="sep">&#9670;</i>
+      <span>DYNAMIC PROGRAMMING</span><i class="sep">&#9670;</i>
+      <span>TWO POINTERS</span><i class="sep">&#9670;</i>
+      <span>MODERN CSS</span><i class="sep">&#9670;</i>
+      <span>SYNTHESIZERS</span><i class="sep">&#9670;</i>
+      <span>COLOR THEORY</span><i class="sep">&#9670;</i>
+      <span>封存的黎明</span><i class="sep">&#9670;</i>
+      <span>THE SEALED DAWN</span><i class="sep">&#9670;</i>
+      <span>澜城疑案手记</span><i class="sep">&#9670;</i>
+    </div>
+  </div>
+</section>
+
+<!-- ======== 3. FEATURED TRANSMISSIONS (BENTO GRID) ======== -->
+<section class="section-block featured-section" id="featured">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-kicker">01 // PRIORITY SIGNALS</p>
+      <h2 class="section-title">精选档案矩阵</h2>
+    </div>
+    <p class="section-desc">长篇科幻、连载推理、AI 工程前沿与音乐美术随笔——移动鼠标以激活全息倾斜与光斑追踪。</p>
+  </div>
+
+  <div class="bento-grid">
+    <!-- Sci-Fi Novel Feature -->
+    <article class="bento-card bento-wide holo-card hud-frame reveal" data-tilt-max="6">
+      <div class="bento-bg-glow glow-cyan" aria-hidden="true"></div>
+      <div class="bento-meta">
+        <span class="badge badge-cyan">SCI-FI NOVEL</span>
+        <span class="bento-id">SIG-001 // BILINGUAL</span>
+      </div>
+      <h3 class="bento-title">封存的黎明 &middot; The Sealed Dawn</h3>
+      <p class="bento-text">一部跨越语言的长篇科幻小说。中英双语同步收录，在时间封存与星际余烬之间，寻找人类文明下一次苏醒的坐标。</p>
+      <div class="bento-actions">
+        {%- if sealed_zh -%}
+        <a href="{{ sealed_zh.url | relative_url }}" class="mini-btn mini-btn-cyan" data-cursor="READ">阅读中文版 &rarr;</a>
+        {%- endif -%}
+        {%- if sealed_en -%}
+        <a href="{{ sealed_en.url | relative_url }}" class="mini-btn mini-btn-ghost" data-cursor="READ">Read English &rarr;</a>
+        {%- endif -%}
+      </div>
+    </article>
+
+    <!-- Detective Serial Feature -->
+    <article class="bento-card bento-tall holo-card hud-frame reveal" data-tilt-max="7">
+      <div class="bento-bg-glow glow-violet" aria-hidden="true"></div>
+      <div class="bento-meta">
+        <span class="badge badge-violet">DETECTIVE SERIAL</span>
+        <span class="bento-id">CASE-10</span>
+      </div>
+      <h3 class="bento-title">澜城疑案手记</h3>
+      <p class="bento-text">台风尾扫过岭南的第三夜，南华骑楼群画室里的三重密室。一枚不该出现的醒狮铜铃，牵出十章公平线索的硬核推理。</p>
+      <div class="serial-progress">
+        <div class="serial-progress-top">
+          <span>CASE PROGRESS</span>
+          <span>10 / 10 CHAPTERS</span>
         </div>
-      </section>
+        <div class="progress-bar"><span style="width: 100%"></span></div>
+      </div>
+      <div class="bento-actions">
+        <a href="{{ "/serial.html" | relative_url }}" class="mini-btn mini-btn-violet" data-cursor="OPEN">进入档案室 &rarr;</a>
+        {%- if first_serial -%}
+        <a href="{{ first_serial.url | relative_url }}" class="mini-btn mini-btn-ghost" data-cursor="READ">从第一章开始</a>
+        {%- endif -%}
+      </div>
+    </article>
+
+    <!-- AI Frontier Feature -->
+    <article class="bento-card holo-card hud-frame reveal" data-tilt-max="7">
+      <div class="bento-bg-glow glow-emerald" aria-hidden="true"></div>
+      <div class="bento-meta">
+        <span class="badge badge-emerald">AI FRONTIER</span>
+        <span class="bento-id">{{ ai_posts.size }} NOTES</span>
+      </div>
+      <h3 class="bento-title">大模型工程与智能体</h3>
+      <ul class="bento-links">
+        {%- for p in ai_posts limit: 3 -%}
+        <li><a href="{{ p.url | relative_url }}" data-cursor="READ"><span>{{ p.title }}</span><span class="arrow">&nearr;</span></a></li>
+        {%- endfor -%}
+      </ul>
+    </article>
+
+    <!-- Creative Spectrum Feature -->
+    <article class="bento-card holo-card hud-frame reveal" data-tilt-max="7">
+      <div class="bento-bg-glow glow-amber" aria-hidden="true"></div>
+      <div class="bento-meta">
+        <span class="badge badge-amber">AUDIO &amp; VISUAL</span>
+        <span class="bento-id">{{ creative_posts.size }} ESSAYS</span>
+      </div>
+      <h3 class="bento-title">合成器、和声与色彩语法</h3>
+      <ul class="bento-links">
+        {%- for p in creative_posts limit: 4 -%}
+        <li><a href="{{ p.url | relative_url }}" data-cursor="READ"><span>{{ p.title }}</span><span class="arrow">&nearr;</span></a></li>
+        {%- endfor -%}
+      </ul>
+    </article>
+  </div>
+</section>
+
+<!-- ======== 4. INTERACTIVE NEURAL KNOWLEDGE GRAPH ======== -->
+<section class="section-block graph-section" id="knowledge-graph">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-kicker">02 // NEURAL TOPOLOGY</p>
+      <h2 class="section-title">交互式知识星图</h2>
+    </div>
+    <div class="graph-toolbar">
+      <button type="button" class="mini-btn mini-btn-ghost" data-graph-action="pulse" data-cursor="PULSE">IMPULSE</button>
+      <button type="button" class="mini-btn mini-btn-ghost" data-graph-action="reset" data-cursor="RESET">RESET LAYOUT</button>
+    </div>
+  </div>
+
+  <div class="graph-viewport hud-frame reveal">
+    <div class="graph-legend">
+      <span><i class="lg-dot lg-cat"></i>分类中枢</span>
+      <span><i class="lg-dot lg-post"></i>文章节点</span>
+      <span><i class="lg-dot lg-tag"></i>标签突触</span>
+      <span class="graph-hint">拖拽节点改变引力场 &middot; 悬停查看关联 &middot; 点击文章直接跳转</span>
+    </div>
+    <canvas id="knowledge-graph-canvas" data-cursor="DRAG" aria-label="交互式知识图谱"></canvas>
+    <div class="graph-tooltip" id="graph-tooltip" hidden></div>
+  </div>
+</section>
+
+<!-- ======== 5. SECTOR COMMAND MATRIX (FILTERABLE POSTS) ======== -->
+<section class="section-block transmissions-section" id="transmissions">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-kicker">03 // ARCHIVE INDEX</p>
+      <h2 class="section-title">全部传输档案</h2>
+    </div>
+    <p class="section-desc">按分区筛选或实时检索全部 {{ site.posts.size }} 篇日志，支持卡片矩阵与紧凑列表视图切换。</p>
+  </div>
+
+  <div class="filter-bar hud-frame reveal">
+    <div class="filter-cats" role="tablist" aria-label="按分类筛选">
+      <button type="button" class="filter-pill is-active" data-filter-cat="ALL" data-cursor="FILTER">
+        ALL <span>{{ site.posts.size }}</span>
+      </button>
+      {%- for cat in site.categories -%}
+      <button type="button" class="filter-pill" data-filter-cat="{{ cat[0] | escape }}" data-cursor="FILTER">
+        {{ cat[0] }} <span>{{ cat[1].size }}</span>
+      </button>
+      {%- endfor -%}
+    </div>
+
+    <div class="filter-tools">
+      <div class="filter-search">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="text" data-filter-input placeholder="检索标题、标签..." aria-label="筛选文章">
+      </div>
+      <div class="view-toggle" role="group" aria-label="切换视图">
+        <button type="button" class="view-btn is-active" data-view-mode="grid" aria-label="网格视图" data-cursor="VIEW">GRID</button>
+        <button type="button" class="view-btn" data-view-mode="list" aria-label="列表视图" data-cursor="VIEW">LIST</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tx-grid" id="tx-grid" data-view="grid">
+    {%- for post in site.posts -%}
+    {%- assign p_chars = post.content | strip_html | size -%}
+    {%- assign p_mins = p_chars | divided_by: 480 | at_least: 1 -%}
+    {%- assign p_cat = post.categories | first | default: "未分类" -%}
+    <a class="tx-card holo-card hud-frame reveal"
+       href="{{ post.url | relative_url }}"
+       data-cat="{{ p_cat | escape }}"
+       data-search="{{ post.title | escape }} {{ post.subtitle | escape }} {{ p_cat | escape }} {{ post.tags | join: ' ' | escape }}"
+       data-tilt-max="5"
+       data-cursor="READ">
+      <div class="tx-top">
+        <span class="tx-num">TX-{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
+        <span class="tx-cat">{{ p_cat }}</span>
+      </div>
+      <h3 class="tx-title">{{ post.title }}</h3>
+      <p class="tx-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 78 }}</p>
+      <div class="tx-bottom">
+        <div class="tx-tags">
+          {%- for tag in post.tags limit: 3 -%}
+          <span class="tx-tag">#{{ tag }}</span>
+          {%- endfor -%}
+        </div>
+        <div class="tx-meta">
+          <span>{{ post.date | date: "%Y.%m.%d" }}</span>
+          <span class="dot"></span>
+          <span>{{ p_mins }} MIN</span>
+        </div>
+      </div>
+    </a>
+    {%- endfor -%}
+  </div>
+
+  <div class="tx-empty" id="tx-empty" hidden>
+    <p>NO MATCHING TRANSMISSIONS FOUND // 未找到匹配的档案</p>
+    <button type="button" class="mini-btn mini-btn-cyan" data-filter-reset>RESET FILTERS</button>
+  </div>
+</section>
+
+<!-- ======== 6. OPERATOR TELEMETRY & INTERACTIVE TERMINAL ======== -->
+<section class="section-block terminal-section" id="terminal-section">
+  <div class="section-head reveal">
+    <div>
+      <p class="section-kicker">04 // COMMAND INTERFACE</p>
+      <h2 class="section-title">操作员遥测 &amp; NHIL-OS 终端</h2>
+    </div>
+    <p class="section-desc">直接与站点的嵌入式命令行交互，输入 <code>help</code> 查看可用指令。</p>
+  </div>
+
+  <div class="command-split">
+    <div class="telemetry-panel hud-frame holo-card reveal" data-tilt-max="4">
+      <div class="panel-head">
+        <span class="hud-chip">OPERATOR // {{ site.author | upcase }}</span>
+        <span class="hud-chip hud-chip-live">SYNC: 99.8%</span>
+      </div>
+
+      <p class="telemetry-bio">热衷于探索前沿技术与人文表达的交叉地带：在代码里推演算法与 AI 系统，在文字里构筑科幻与推理世界，在声音与色彩中寻找结构之美。</p>
+
+      <div class="skill-bars">
+        <div class="skill-row">
+          <div class="skill-meta"><span>AI &amp; LLM SYSTEMS (Agent / MCP / RAG)</span><b>92%</b></div>
+          <div class="progress-bar"><span style="--val: 92%"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>ALGORITHMS &amp; DS (Python / C++ / Java)</span><b>88%</b></div>
+          <div class="progress-bar"><span style="--val: 88%"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>WEB &amp; CREATIVE CODING (CSS / JS / Canvas)</span><b>86%</b></div>
+          <div class="progress-bar"><span style="--val: 86%"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>MUSIC &amp; VISUAL THEORY (Synth / Color)</span><b>78%</b></div>
+          <div class="progress-bar"><span style="--val: 78%"></span></div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-meta"><span>FICTION &amp; WORLDBUILDING (Sci-Fi / Mystery)</span><b>90%</b></div>
+          <div class="progress-bar"><span style="--val: 90%"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="terminal-panel hud-frame reveal" id="nhil-terminal">
+      <div class="terminal-bar">
+        <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="term-title">nhil-os@orbital:~ / archive</span>
+        <span class="term-status">READY</span>
+      </div>
+      <div class="terminal-output" id="terminal-output" aria-live="polite">
+        <div class="term-line term-sys">NHIL-OS v4.2.0-orbital // Neural Archive Shell initialized.</div>
+        <div class="term-line term-sys">Indexed {{ site.posts.size }} transmissions across {{ site.categories.size }} sectors.</div>
+        <div class="term-line term-dim">Type <span class="term-hl">help</span> for commands, or click a quick chip below.</div>
+      </div>
+      <form class="terminal-form" id="terminal-form" autocomplete="off">
+        <span class="term-prompt">guest@nhil:~$</span>
+        <input type="text" id="terminal-input" class="terminal-input" placeholder="help / whoami / stats / latest / warp..." aria-label="终端命令输入">
+      </form>
+      <div class="terminal-chips">
+        <button type="button" data-term-cmd="help" data-cursor="EXEC">help</button>
+        <button type="button" data-term-cmd="whoami" data-cursor="EXEC">whoami</button>
+        <button type="button" data-term-cmd="stats" data-cursor="EXEC">stats</button>
+        <button type="button" data-term-cmd="latest" data-cursor="EXEC">latest</button>
+        <button type="button" data-term-cmd="random" data-cursor="EXEC">random</button>
+        <button type="button" data-term-cmd="warp" data-cursor="PULSE">warp</button>
+        <button type="button" data-term-cmd="theme" data-cursor="MODE">theme</button>
+        <button type="button" data-term-cmd="clear" data-cursor="EXEC">clear</button>
+      </div>
+    </div>
+  </div>
 </section>
