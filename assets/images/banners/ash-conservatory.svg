@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#111014"/><stop offset="55%" stop-color="#1d1a22"/><stop offset="100%" stop-color="#0d0c10"/></linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="42%" r="35%"><stop offset="0%" stop-color="#e8c07d" stop-opacity="0.26"/><stop offset="100%" stop-color="#111014" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#lamp)"/>
+  <!-- Piano strings / harp curve -->
+  <g transform="translate(600, 310)">
+    <path d="M-240,120 L-240,-140 C-140,-160 -20,-155 60,-90 C130,-30 165,20 240,30 L240,120 Z" fill="#17141b" stroke="#c8a870" stroke-opacity="0.55" stroke-width="2"/>
+    <g stroke="#e6cfa0" stroke-opacity="0.32" stroke-width="1">
+      <line x1="-210" y1="-130" x2="-210" y2="110"/><line x1="-175" y1="-134" x2="-175" y2="110"/>
+      <line x1="-140" y1="-135" x2="-140" y2="110"/><line x1="-105" y1="-130" x2="-105" y2="110"/>
+      <line x1="-70" y1="-122" x2="-70" y2="110"/><line x1="-35" y1="-110" x2="-35" y2="110"/>
+      <line x1="0" y1="-94" x2="0" y2="110"/><line x1="35" y1="-72" x2="35" y2="110"/>
+      <line x1="70" y1="-44" x2="70" y2="110"/><line x1="105" y1="-15" x2="105" y2="110"/>
+    </g>
+    <!-- Tuning fork -->
+    <path d="M180,-110 L180,-45 C180,-25 204,-25 204,-45 L204,-110 M192,-28 L192,16" fill="none" stroke="#f0d7a8" stroke-width="2.6" stroke-linecap="round"/>
+  </g>
+  <text x="600" y="608" text-anchor="middle" fill="#f0ece8" fill-opacity="0.9" font-family="Georgia, 'Noto Serif SC', serif" font-size="24" letter-spacing="12">灰烬琴房</text>
+  <text x="600" y="640" text-anchor="middle" fill="#d9b77c" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="11" letter-spacing="6">TEN-VOLUME EPIC &middot; BOOK IV &middot; 1932 &mdash; 2026</text>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="loess" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#17120d"/><stop offset="55%" stop-color="#2e2216"/><stop offset="100%" stop-color="#18120c"/></linearGradient>
+    <radialGradient id="sun" cx="50%" cy="34%" r="32%"><stop offset="0%" stop-color="#e3a654" stop-opacity="0.34"/><stop offset="100%" stop-color="#17120d" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#loess)"/>
+  <rect width="1200" height="675" fill="url(#sun)"/>
+  <!-- Loess plateau terraces & ravines -->
+  <path d="M0 350 L260 320 L480 365 L740 315 L980 355 L1200 330 L1200 675 L0 675 Z" fill="#291e14"/>
+  <path d="M0 420 Q300 390 600 430 T1200 415 L1200 675 L0 675 Z" fill="#1d150e"/>
+  <!-- Deep well shaft & windlass -->
+  <g transform="translate(600, 320)">
+    <rect x="-54" y="40" width="108" height="170" fill="#0d0906" stroke="#c79556" stroke-opacity="0.45" stroke-width="2"/>
+    <ellipse cx="0" cy="40" rx="58" ry="12" fill="#2a1f15" stroke="#dfb072" stroke-width="2"/>
+    <line x1="-68" y1="40" x2="-68" y2="-48" stroke="#b58347" stroke-width="3"/>
+    <line x1="68" y1="40" x2="68" y2="-48" stroke="#b58347" stroke-width="3"/>
+    <line x1="-82" y1="-38" x2="82" y2="-38" stroke="#e5bb80" stroke-width="3.5"/>
+    <line x1="0" y1="-38" x2="0" y2="155" stroke="#d4a86a" stroke-opacity="0.65" stroke-width="1.6" stroke-dasharray="4 4"/>
+    <circle cx="0" cy="185" r="22" fill="none" stroke="#85b5bd" stroke-opacity="0.55" stroke-width="1.5"/>
+  </g>
+  <text x="600" y="608" text-anchor="middle" fill="#f3eadf" fill-opacity="0.9" font-family="Georgia, 'Noto Serif SC', serif" font-size="24" letter-spacing="12">黄土深井志</text>
+  <text x="600" y="640" text-anchor="middle" fill="#d9a562" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="11" letter-spacing="6">TEN-VOLUME EPIC &middot; BOOK V &middot; 1919 &mdash; 2026</text>
+</svg>
