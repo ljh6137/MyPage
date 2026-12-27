@@ -60,20 +60,22 @@
       });
     }
 
-    // Scroll reveals (immediately reveal anything already in/above viewport)
+    // Scroll reveals (reveal anything in or already scrolled past viewport)
     var items = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
     function revealVisible() {
       var vh = window.innerHeight || 900;
       items.forEach(function (el) {
         if (el.classList.contains('in')) return;
         var rect = el.getBoundingClientRect();
-        if (rect.top < vh * 1.15 && rect.bottom > -40) {
+        if (rect.top < vh * 1.15) {
           el.classList.add('in');
         }
       });
     }
     revealVisible();
     setTimeout(revealVisible, 250);
+    window.addEventListener('scroll', revealVisible, { passive: true });
+    window.addEventListener('hashchange', function () { setTimeout(revealVisible, 80); });
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) {

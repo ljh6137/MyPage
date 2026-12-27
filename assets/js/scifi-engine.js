@@ -911,14 +911,14 @@
         var n = nodes[i];
         if (n === dragged) continue;
         // Center pull
-        n.vx += (cx - n.x) * 0.0012;
-        n.vy += (cy - n.y) * 0.0012;
+        n.vx += (cx - n.x) * 0.0045;
+        n.vy += (cy - n.y) * 0.0045;
         for (var j = i + 1; j < nodes.length; j++) {
           var m = nodes[j];
           var dx = m.x - n.x;
           var dy = m.y - n.y;
           var d2 = dx * dx + dy * dy + 16;
-          var f = 360 / d2;
+          var f = 280 / d2;
           var fx = dx * f * 0.08;
           var fy = dy * f * 0.08;
           n.vx -= fx;
@@ -946,8 +946,14 @@
         if (n === dragged) return;
         n.vx *= 0.86;
         n.vy *= 0.86;
-        n.x = Math.max(n.r + 16, Math.min(W - n.r - 16, n.x + n.vx));
-        n.y = Math.max(n.r + 16, Math.min(H - n.r - 16, n.y + n.vy));
+        var speed = Math.hypot(n.vx, n.vy);
+        if (speed > 6) {
+          n.vx = (n.vx / speed) * 6;
+          n.vy = (n.vy / speed) * 6;
+        }
+        var pad = n.r + 28;
+        n.x = Math.max(pad, Math.min(W - pad, n.x + n.vx));
+        n.y = Math.max(pad, Math.min(H - pad, n.y + n.vy));
       });
 
       // Render
@@ -986,7 +992,7 @@
         ctx.arc(n.x, n.y, n === hovered ? n.r + 3 : n.r, 0, Math.PI * 2);
         ctx.fill();
 
-        if (n.type === 'cat' || n.type === 'tag' || n === hovered) {
+        if (n.type === 'cat' || n === hovered || (hovered && activeSet[n.id])) {
           ctx.font = (n.type === 'cat' ? '600 12px' : '500 10.5px') + ' "JetBrains Mono", "Noto Sans SC", monospace';
           ctx.fillStyle = dark ? '#e8f2ff' : '#0b1628';
           ctx.textAlign = 'center';

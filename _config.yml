@@ -9,7 +9,7 @@ author: Jiehong Lin
 
 # Copyright setting
 # Placeholders: {currentYear} / {author} / (c) -> © / (cleft) -> ©(copyleft style)
-copyright: "Copyright (c) 2025-{currentYear} <a href=\"https://ljh6137.github.io\">{author}</a>"
+copyright: "Copyright (c) 2025-{currentYear} <a href=\"https://ljh6137.github.io/MyPage/\">{author}</a>"
 
 description: >-
   No Human is Limited 是 Jiehong Lin 的个人博客，记录算法学习、技术探索、

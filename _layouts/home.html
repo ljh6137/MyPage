@@ -139,10 +139,10 @@ layout: default
       <p class="bento-text">一部跨越语言的长篇科幻小说。中英双语同步收录，在时间封存与星际余烬之间，寻找人类文明下一次苏醒的坐标。</p>
       <div class="bento-actions">
         {%- if sealed_zh -%}
-        <a href="{{ sealed_zh.url | relative_url }}" class="mini-btn mini-btn-cyan" data-cursor="READ">阅读中文版 &rarr;</a>
+        <a href="{{ sealed_zh.url | relative_url }}" class="mini-btn mini-btn-cyan" data-cursor="READ">阅读中文版 →</a>
         {%- endif -%}
         {%- if sealed_en -%}
-        <a href="{{ sealed_en.url | relative_url }}" class="mini-btn mini-btn-ghost" data-cursor="READ">Read English &rarr;</a>
+        <a href="{{ sealed_en.url | relative_url }}" class="mini-btn mini-btn-ghost" data-cursor="READ">Read English →</a>
         {%- endif -%}
       </div>
     </article>
@@ -164,7 +164,7 @@ layout: default
         <div class="progress-bar"><span style="width: 100%"></span></div>
       </div>
       <div class="bento-actions">
-        <a href="{{ "/serial.html" | relative_url }}" class="mini-btn mini-btn-violet" data-cursor="OPEN">进入档案室 &rarr;</a>
+        <a href="{{ "/serial.html" | relative_url }}" class="mini-btn mini-btn-violet" data-cursor="OPEN">进入档案室 →</a>
         {%- if first_serial -%}
         <a href="{{ first_serial.url | relative_url }}" class="mini-btn mini-btn-ghost" data-cursor="READ">从第一章开始</a>
         {%- endif -%}
@@ -181,7 +181,7 @@ layout: default
       <h3 class="bento-title">大模型工程与智能体</h3>
       <ul class="bento-links">
         {%- for p in ai_posts limit: 3 -%}
-        <li><a href="{{ p.url | relative_url }}" data-cursor="READ"><span>{{ p.title }}</span><span class="arrow">&nearr;</span></a></li>
+        <li><a href="{{ p.url | relative_url }}" data-cursor="READ"><span>{{ p.title }}</span><span class="arrow">↗</span></a></li>
         {%- endfor -%}
       </ul>
     </article>
@@ -196,7 +196,7 @@ layout: default
       <h3 class="bento-title">合成器、和声与色彩语法</h3>
       <ul class="bento-links">
         {%- for p in creative_posts limit: 4 -%}
-        <li><a href="{{ p.url | relative_url }}" data-cursor="READ"><span>{{ p.title }}</span><span class="arrow">&nearr;</span></a></li>
+        <li><a href="{{ p.url | relative_url }}" data-cursor="READ"><span>{{ p.title }}</span><span class="arrow">↗</span></a></li>
         {%- endfor -%}
       </ul>
     </article>

@@ -89,7 +89,7 @@ body.nhil-body {
   line-height: 1.7;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.4s ease, color 0.35s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 [data-theme="light"] body.nhil-body {
@@ -1565,12 +1565,12 @@ code {
 }
 
 .term-line { margin-bottom: 4px; word-break: break-word; }
-.term-sys { color: var(--cyan); }
+.term-sys { color: #5ceeff; }
 .term-dim { color: #7e92b2; }
-.term-ok { color: var(--emerald); }
+.term-ok { color: #4ef2b0; }
 .term-err { color: var(--danger); }
 .term-hl { color: var(--amber); }
-.term-link { color: var(--cyan); text-decoration: underline; }
+.term-link { color: #5ceeff; text-decoration: underline; }
 
 .terminal-form {
   display: flex;

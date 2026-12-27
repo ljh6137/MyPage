@@ -80,13 +80,13 @@ layout: default
   <nav class="post-nav" aria-label="文章导航">
     {%- if page.previous -%}
     <a class="nav-card hud-frame holo-card nav-prev" href="{{ page.previous.url | relative_url }}" data-tilt-max="4" data-cursor="PREV">
-      <span class="nav-dir">&larr; PREVIOUS TRANSMISSION</span>
+      <span class="nav-dir">← PREVIOUS TRANSMISSION</span>
       <span class="nav-title">{{ page.previous.title }}</span>
     </a>
     {%- else -%}<span></span>{%- endif -%}
     {%- if page.next -%}
     <a class="nav-card hud-frame holo-card nav-next" href="{{ page.next.url | relative_url }}" data-tilt-max="4" data-cursor="NEXT">
-      <span class="nav-dir">NEXT TRANSMISSION &rarr;</span>
+      <span class="nav-dir">NEXT TRANSMISSION →</span>
       <span class="nav-title">{{ page.next.title }}</span>
     </a>
     {%- else -%}<span></span>{%- endif -%}
