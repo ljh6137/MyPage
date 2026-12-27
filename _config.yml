@@ -63,6 +63,7 @@ code_badge:
 header_pages:
   - index.html
   - serial.html
+  - lab.html
   - archives.html
   - categories.html
   - tags.html

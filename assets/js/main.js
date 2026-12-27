@@ -291,3 +291,65 @@
     initCore();
   }
 })();
+
+// ============ LAB: visitor footprint + NHIL easter egg ============
+(function () {
+  'use strict';
+
+  var KEY = 'nhil.visited';
+
+  function readVisited() {
+    try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { return []; }
+  }
+  function writeVisited(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  // record opened transmissions (local-only, never uploaded)
+  function recordVisit() {
+    try {
+      if (document.body && document.body.getAttribute('data-page-layout') === 'post' && location.pathname) {
+        var list = readVisited();
+        if (list.indexOf(location.pathname) === -1) {
+          list.push(location.pathname);
+          writeVisited(list);
+        }
+      }
+    } catch (e) {}
+  }
+  if (document.body) {
+    recordVisit();
+  } else {
+    document.addEventListener('DOMContentLoaded', recordVisit);
+  }
+
+  function toast(msg) {
+    if (!document.body) return;
+    var el = document.createElement('div');
+    el.className = 'nhil-toast';
+    el.setAttribute('role', 'status');
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(function () {
+      if (el.parentNode) el.parentNode.removeChild(el);
+    }, 2400);
+  }
+
+  // easter egg: type N-H-I-L anywhere (outside inputs) -> warp pulse
+  var buf = '';
+  window.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (!e.key || e.key.length !== 1) return;
+    buf = (buf + e.key.toUpperCase()).slice(-4);
+    if (buf === 'NHIL') {
+      buf = '';
+      if (window.NHIL && typeof window.NHIL.triggerWarp === 'function') {
+        window.NHIL.triggerWarp();
+        toast('WARP PULSE ENGAGED // NHIL 授权已确认');
+      } else {
+        toast('NHIL // SIGNAL RECEIVED');
+      }
+    }
+  });
+})();

@@ -1,200 +1,117 @@
-<div align="center">
-  <br>
+# No Human is Limited
 
-  <a href="https://github.com/jeffreytse/jekyll-theme-yat">
-    <img alt="jekyll-theme-yat →~ jekyll" src="https://user-images.githubusercontent.com/9413601/106478481-346fdf00-64e4-11eb-9385-1ab5329c3234.png" width="600">
-  </a>
+> **Jiehong Lin 的个人博客** —— 算法与技术、音乐与美术，以及正在连载的小说。
+> A personal blog about algorithms, technology, art, and fiction.
 
-  <h1>JEKYLL YAT THEME</h1>
+[![Deploy Jekyll site to Pages](https://github.com/ljh6137/MyPage/actions/workflows/jekyll.yml/badge.svg)](https://github.com/ljh6137/MyPage/actions/workflows/jekyll.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg)](LICENSE.txt)
+[**线上站点 →**](https://ljh6137.github.io/MyPage/)
 
-</div>
+本站基于 [jekyll-theme-yat](https://github.com/jeffreytse/jekyll-theme-yat) 深度定制，
+如今是一套名为 **NHIL-OS v4.2** 的「轨道遥测 × 神经档案馆」交互式界面：
+全息星空画布、准星光标、全息卡片、终端与命令面板，把整个博客做成了一台可以玩的操作系统。
 
-<h4 align="center">
-  <a href="https://jekyllrb.com/" target="_blank"><code>Jekyll</code></a> theme for elegant writers.
-</h4>
+---
 
-<p align="center">
-  <a href="https://jeffreytse.github.io/jekyll-theme-yat">
-    <img src="https://github.com/jeffreytse/jekyll-theme-yat/workflows/Github%20Pages/badge.svg"
-      alt="Github Pages" />
-  </a>
+## 界面特色
 
-  <a href="https://badge.fury.io/rb/jekyll-theme-yat">
-    <img src="https://badge.fury.io/rb/jekyll-theme-yat.svg"
-      alt="Gem Version" />
-  </a>
+- **NHIL-OS 遥测界面** —— 全视口星空/神经星座 canvas、网格与扫描线 HUD 叠层、滚动进度条、
+  毛玻璃顶栏（品牌居左 · 搜索/音效/主题居右），亮暗双主题可切换并记忆。
+- **Ctrl+K 命令面板** —— 全站文章/标签/分类搜索，附快捷指令：`warp`（跃迁脉冲）、`random`（随机跳转）、`theme`、`audio`。
+- **指挥台终端** —— 首页终端支持 `help / whoami / stats / latest / random / search / warp / theme / audio / clear`。
+- **交互式知识图谱 & 全息星盘** —— canvas 绘制，可拖拽，节点悬停即检索。
+- **音效合成器** —— Web Audio 生成的科幻 hover/click/warp 音效，可一键静音。
+- **LAB · 奇趣实验室**（[lab.html](https://ljh6137.github.io/MyPage/lab.html)）—— 三件展品：
+  ① 馆藏星图（全站字数遥测、TOP10 排行、扇区分布）；
+  ② 文字显微镜（粘贴任意文字做实时体检与判定）；
+  ③ 展签抽取柜（17 张作品扉页题记抽卡）。
+- **全站彩蛋** —— 任意页面依次敲下 `N H I L` 触发跃迁脉冲；读过的文章记入「我的足迹」
+  （只存本地 localStorage，不上传、不追踪）。
+- **连载档案页** —— [`serial.html`](https://ljh6137.github.io/MyPage/serial.html) 以案卷/卷宗形式陈列所有长篇。
 
-  <a href="https://opensource.org/licenses/MIT">
-    <img src="https://img.shields.io/badge/License-MIT-brightgreen.svg"
-      alt="License: MIT" />
-  </a>
+## 站内内容（37 篇 · 约 147 万字符 · 51 小时阅读）
 
-  <a href="https://liberapay.com/jeffreytse">
-    <img src="https://img.shields.io/liberapay/goal/jeffreytse.svg?logo=liberapay"
-      alt="Donate (Liberapay)" />
-  </a>
+| 分类 | 内容 |
+| --- | --- |
+| AI / Web | 大模型推理加速、RAG 工程化、Agentic AI 与 MCP、现代 CSS 前沿 |
+| 音乐 / 美术 | 合成器与声音、和弦进行的情绪语法；看懂一幅画、色彩的语法 |
+| 算法 / 随笔 | 双指针、DP 学习记录，以及几篇闲时随笔 |
+| 小说 | **《澜城疑案手记》** 10 章当代本格侦探连载；**时间与记忆三部曲**（3 × 3 万字）；**山海与时间十部曲**（10 部 × 10 万字，共 115 万字） |
+| Fiction | **《封存的黎明》 / *The Sealed Dawn*** —— 科幻长篇，[中文版](https://ljh6137.github.io/MyPage/小说/2026/12/14/sealed-dawn.html) · [英文版](https://ljh6137.github.io/MyPage/en/the-sealed-dawn.html) 双语互链 |
 
-  <a href="https://patreon.com/jeffreytse">
-    <img src="https://img.shields.io/badge/support-patreon-F96854.svg?style=flat-square"
-      alt="Donate (Patreon)" />
-  </a>
+入口：[首页指挥台](https://ljh6137.github.io/MyPage/) · [连载](https://ljh6137.github.io/MyPage/serial.html) · [LAB](https://ljh6137.github.io/MyPage/lab.html) · [归档](https://ljh6137.github.io/MyPage/archives.html) · [分类](https://ljh6137.github.io/MyPage/categories.html)
 
-  <a href="https://ko-fi.com/jeffreytse">
-  <img height="20" src="https://www.ko-fi.com/img/githubbutton_sm.svg"
-  alt="Donate (Ko-fi)" />
-  </a>
-</p>
+## 本地开发
 
-<div align="center">
-  <sub>Built with ❤︎ by
-  <a href="https://jeffreytse.net">jeffreytse</a> and
-  <a href="https://github.com/jeffreytse/jekyll-theme-yat/graphs/contributors">contributors </a>
-  </sub>
-</div>
+**环境要求**：Ruby ≥ 3.1（建议 3.4，与 CI 一致）、Jekyll。
 
-<br>
-
-Hey, nice to meet you, you found this [Jekyll][jekyll] theme. Here the
-_YAT (Yet Another Theme)_ is a modern responsive theme. It's quite
-clear, clean and neat for writers and posts. **If you are an elegant
-writer and focus on content, don't miss it.**
-
-<p align="center">
-Like this elegant theme? You can give it a star or sponsor me!<br>
-I will respect your crucial support and say THANK YOU!
-</p>
-
-<p align="center">
-
-  <img src="https://user-images.githubusercontent.com/9413601/91842897-6a840b00-ec87-11ea-95ca-52abcc1ac063.png" alt="demo-screenshot" width="100%"/>
-
-</p>
-
-<h4 align="center">BANNER</h4>
-
-<p align="center">
-
-  <img src="https://user-images.githubusercontent.com/9413601/123897812-ae729a00-d996-11eb-96b8-b76ba926f555.gif" alt="demo-screenshot" width="100%"/>
-
-</p>
-
-## Features
-
-- Support beautiful **Night Mode**.
-- Modern responsive web design.
-- Full layouts `home`, `post`, `tags`, `archive` and `about`.
-- Uses font awesome 5 for icons.
-- Beautiful page banner with image and video.
-- Beautiful Syntax Highlight using [highlight.js][highlight-js].
-- RSS support using [Jekyll Feed][jekyll-feed] gem.
-- Optimized for search engines using [Jekyll Seo Tag][jekyll-seo-tag] gem.
-- Sitemap support using [Jekyll Sitemap][jekyll-sitemap] gem.
-- Complex and flexible table support using [Jekyll Spaceship][jekyll-spaceship] gem.
-- MathJAX and LaTeX optional support using [Jekyll Spaceship][jekyll-spaceship] gem.
-- Media (Youtube, Spotify, etc.) support using [Jekyll Spaceship][jekyll-spaceship] gem.
-- Diagram (PlantUML, Mermaid) support using [Jekyll Spaceship][jekyll-spaceship] gem.
-- Google Translation support.
-- New post tag support.
-
-Also, visit the [Live Demo][yat-live-demo] site for the theme.
-
-## Installation
-
-There are three ways to install:
-
-- As a [gem-based theme](https://jekyllrb.com/docs/themes/#understanding-gem-based-themes).
-- As a [remote theme](https://blog.github.com/2017-11-29-use-any-theme-with-github-pages/) (GitHub Pages compatible).
-- Forking/directly copying all of the theme files into your project.
-
-### Gem-based Theme Method
-
-Add this line to your Jekyll site's `Gemfile`:
-
-```ruby
-gem "jekyll-theme-yat"
+```bash
+bundle install               # 安装依赖
+bundle exec jekyll serve     # 本地预览 → http://localhost:4000
+bundle exec jekyll build     # 或只构建一次
 ```
 
-And add this line to your Jekyll site's `_config.yml`:
+- 没有 bundler 时，直接 `jekyll build` 也可以。
+- `_preview.yml` 是本地预览用的附加配置（已 gitignore），需要时用
+  `jekyll build --config _config.yml,_preview.yml` 叠加。
+- Ruby 3.4 起 `bigdecimal` 变为 bundled gem，`liquid` 需要它 —— 已在 `Gemfile` 中声明，勿删。
+
+## 部署
+
+推送到 `main` 分支即自动上线：
+
+1. GitHub Actions 工作流 [`jekyll.yml`](.github/workflows/jekyll.yml) 触发；
+2. `bundle exec jekyll build --baseurl "/MyPage"`（baseurl 由 `configure-pages` 自动注入）；
+3. 产物发布到 GitHub Pages → <https://ljh6137.github.io/MyPage/>
+
+约定与注意事项：
+
+- `_config.yml` 中 `future: true` —— 连载章回用「未来日期」模拟日更节奏，照常发布。
+- CI 使用 `ruby/setup-ruby@v1` + Ruby 3.4 + `actions/checkout@v5`，
+  兼容 GitHub 托管 runner 升级到 `ubuntu-26.04` 后的环境（旧版 pin 的 SHA 会把新镜像误判为 self-hosted）。
+
+## 写一篇新文章
+
+在 `_posts/` 下新建 `YYYY-MM-DD-slug.md`，front matter 速查：
 
 ```yaml
-theme: jekyll-theme-yat
+---
+layout: post
+title: 标题
+subtitle: 副标题
+author: Jiehong Lin          # 可省略，默认取 site.author
+categories: AI               # 算法 | AI | Web | 音乐 | 美术 | 小说 | Fiction | 闲时随笔
+tags: [标签一, 标签二]
+
+# 以下均为可选
+banner: "/assets/images/banners/cover.svg"      # 展签头部的作品图
+banner_caption: 自定义图注                       # 覆盖默认图注
+side_bg_left: "/assets/images/banners/left.svg"  # 阅读页两侧背景画
+side_bg_right: "/assets/images/banners/right.svg"
+label_minutes: 65               # 覆盖自动计算的阅读时长
+permalink: /en/custom-path.html  # 自定义链接
+---
 ```
 
-And then execute:
+正文用 `##` 切分分场 —— 文章目录与导览会自动读取这些标题。
 
-```bash
-$ bundle
+## 目录结构
+
+```
+_layouts/post.html            # 文章页（展签头部 + 正文）
+_layouts/home.html            # 首页指挥台（hero / 图谱 / 传输流 / 终端）
+_includes/views/              # header / footer / post-tools 等
+assets/css/main.scss          # NHIL-OS 设计系统（token、HUD、卡片、LAB）
+assets/js/main.js             # 主题、入场动画、工具组、足迹与彩蛋
+assets/js/scifi-engine.js     # 星空画布、光标、音效、命令面板、终端
+assets/images/banners/        # 作品图与阅读侧背景画
+_posts/                       # 全部文章（37 篇）
+serial.html · lab.html        # 连载档案页 · 奇趣实验室
+_config.yml                   # 站点配置（含 future: true、header_pages 导航）
+.github/workflows/jekyll.yml  # Pages 部署
 ```
 
-Or install it yourself as:
+## 致谢与许可
 
-```bash
-$ gem install jekyll-theme-yat
-```
-
-### Remote Theme Method with GitHub Pages
-
-Remote themes are similar to Gem-based themes, but do not require `Gemfile` changes or whitelisting making them ideal for sites hosted with GitHub Pages.
-
-To install:
-
-Add this line to your Jekyll site's `Gemfile`:
-
-```ruby
-gem "github-pages", group: :jekyll_plugins
-```
-
-And add this line to your Jekyll site's `_config.yml`:
-
-```yaml
-# theme: owner/name --> Don't forget to remove/comment the gem-based theme option
-remote_theme: "jeffreytse/jekyll-theme-yat"
-```
-
-And then execute:
-
-```bash
-$ bundle
-```
-
-### GitHub Pages without limitation
-
-GitHub Pages runs in `safe` mode and only allows [a set of whitelisted plugins/themes](https://pages.github.com/versions/). **In other words, the third-party gems will not work normally**.
-
-To use the third-party gem in GitHub Pages without limitation:
-
-Here is a GitHub Action named [jekyll-deploy-action](https://github.com/jeffreytse/jekyll-deploy-action) for Jekyll site deployment conveniently. 👍
-
-## Usage
-
-Add or update your available layouts, includes, sass and/or assets.
-
-## Development
-
-To set up your environment to develop this theme, run `bundle install`.
-
-Your theme is setup just like a normal Jekyll site! To test your theme, run `bundle exec jekyll serve` and open your browser at `http://localhost:4000`. This starts a Jekyll server using your theme. Add pages, documents, data, etc. like normal to test your theme's contents. As you make modifications to your theme and to your content, your site will regenerate and you should see the changes in the browser after a refresh, just like normal.
-
-When your theme is released, only the files in `_data`, `_layouts`, `_includes`, `_sass` and `assets` tracked with Git will be bundled.
-To add a custom directory to your theme-gem, please edit the regexp in `jekyll-theme-yat.gemspec` accordingly.
-
-## Contributing
-
-Issues and Pull Requests are greatly appreciated. If you've never contributed to an open source project before I'm more than happy to walk you through how to create a pull request.
-
-You can start by [opening an issue](https://github.com/jeffreytse/jekyll-theme-yat/issues/new) describing the problem that you're looking to resolve and we'll go from there.
-
-## License
-
-This theme is licensed under the [MIT license](https://opensource.org/licenses/mit-license.php) © JeffreyTse.
-
-<!-- External links -->
-
-[jekyll]: https://jekyllrb.com/
-[yat-git-repo]: https://github.com/jeffreytse/jekyll-theme-yat/
-[yat-live-demo]: https://jeffreytse.github.io/jekyll-theme-yat/
-[jekyll-spaceship]: https://github.com/jeffreytse/jekyll-spaceship
-[jekyll-seo-tag]: https://github.com/jekyll/jekyll-seo-tag
-[jekyll-sitemap]: https://github.com/jekyll/jekyll-sitemap
-[jekyll-feed]: https://github.com/jekyll/jekyll-feed
-[highlight-js]: https://github.com/highlightjs/highlight.js
+- 主题源自 [jekyll-theme-yat](https://github.com/jeffreytse/jekyll-theme-yat)，MIT License © [JeffreyTse](https://jeffreytse.net)。
+- 本站的 NHIL-OS 定制设计、文章与小说作品 © Jiehong Lin。

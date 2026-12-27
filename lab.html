@@ -1,0 +1,314 @@
+---
+layout: default
+title: LAB
+---
+
+<section class="list-page lab-page">
+  <header class="list-head hud-frame holo-card reveal" data-tilt-max="3">
+    <div class="list-kicker-row">
+      <span class="badge badge-cyan">CURIOSITY LAB // 3 EXHIBITS</span>
+      <span class="hud-chip hud-chip-live">STATUS: OPEN</span>
+    </div>
+    <h1 class="list-title">奇趣实验室</h1>
+    <p class="list-desc">
+      不在馆藏目录里的三件小玩意：把全站字数摊开来看的<b>馆藏星图</b>、给任意文字做体检的<b>文字显微镜</b>、
+      从十三部作品扉页里抽一条出来的<b>展签抽取柜</b>。都不正经，但都认真做了。
+    </p>
+    <div class="serial-meta-row lab-chips">
+      <span class="hud-chip">EXHIBIT A &middot; TELEMETRY</span>
+      <span class="hud-chip">EXHIBIT B &middot; MICROSCOPE</span>
+      <span class="hud-chip">EXHIBIT C &middot; DRAWER</span>
+    </div>
+  </header>
+
+  <div class="lab-grid">
+    <!-- EXHIBIT A // COLLECTION ATLAS -->
+    <article class="exhibit hud-frame holo-card reveal" id="exhibit-atlas" data-tilt-max="4">
+      <div class="exhibit-head">
+        <span class="badge badge-violet">EXHIBIT A</span>
+        <h2 class="exhibit-title">馆藏星图<em>CALLECTION ATLAS</em></h2>
+      </div>
+      <div class="lab-stats">
+        <div class="stat-box"><span class="stat-val" id="st-posts">0</span><span class="stat-lbl">TRANSMISSIONS 传输</span></div>
+        <div class="stat-box"><span class="stat-val" id="st-chars">0</span><span class="stat-lbl">TOTAL CHARS 总字符</span></div>
+        <div class="stat-box"><span class="stat-val" id="st-hours">0</span><span class="stat-lbl">READ TIME 阅读小时</span></div>
+        <div class="stat-box"><span class="stat-val" id="st-foot">0 / 0</span><span class="stat-lbl">MY FOOTPRINT 我的足迹</span></div>
+      </div>
+      <div class="lab-chips-row" id="epic-chips"></div>
+
+      <h3 class="lab-h3">字数排行榜 &middot; TOP 10<em>CHARACTER VOLUME</em></h3>
+      <div class="lab-rank" id="char-rank"><p class="lab-dim">正在读取遥测数据……</p></div>
+
+      <h3 class="lab-h3">扇区分布<em>SECTOR DISTRIBUTION</em></h3>
+      <div class="lab-sectors" id="sector-bars"><p class="lab-dim">正在读取遥测数据……</p></div>
+    </article>
+
+    <!-- EXHIBIT B // TEXT MICROSCOPE -->
+    <article class="exhibit hud-frame holo-card reveal" id="exhibit-scope" data-tilt-max="4">
+      <div class="exhibit-head">
+        <span class="badge badge-emerald">EXHIBIT B</span>
+        <h2 class="exhibit-title">文字显微镜<em>TEXT MICROSCOPE</em></h2>
+      </div>
+      <textarea id="scope-input" class="lab-textarea" spellcheck="false" placeholder="把任何文字粘进来——一句留言、一段草稿、一首没写完的诗……"></textarea>
+      <div class="scope-metrics">
+        <div class="scope-m"><span class="scope-v" id="sm-chars">0</span><span class="scope-l">CHARS 字符</span></div>
+        <div class="scope-m"><span class="scope-v" id="sm-han">0</span><span class="scope-l">HANZI 汉字</span></div>
+        <div class="scope-m"><span class="scope-v" id="sm-paras">0</span><span class="scope-l">PARAS 段落</span></div>
+        <div class="scope-m"><span class="scope-v" id="sm-avg">0</span><span class="scope-l">AVG/SENT 句均</span></div>
+        <div class="scope-m"><span class="scope-v" id="sm-mins">0</span><span class="scope-l">MIN 阅读分钟</span></div>
+      </div>
+      <p class="scope-verdict" id="scope-verdict">等待样本……显微镜已预热。</p>
+      <div class="scope-compare">
+        <div class="scope-compare-top">
+          <span>对照最长馆藏《<span id="cmp-name">–</span>》</span>
+          <span id="cmp-pct">0%</span>
+        </div>
+        <div class="progress-bar"><span id="cmp-bar" style="width: 0%"></span></div>
+      </div>
+      <div class="scope-actions">
+        <button type="button" class="cta-btn cta-ghost magnetic-btn" id="scope-sample" data-cursor="LOAD">载入样本</button>
+        <button type="button" class="cta-btn cta-ghost magnetic-btn" id="scope-clear" data-cursor="WIPE">清空载玻片</button>
+      </div>
+    </article>
+
+    <!-- EXHIBIT C // EPIGRAPH DRAWER -->
+    <article class="exhibit hud-frame holo-card reveal" id="exhibit-drawer" data-tilt-max="4">
+      <div class="exhibit-head">
+        <span class="badge badge-amber">EXHIBIT C</span>
+        <h2 class="exhibit-title">展签抽取柜<em>EPIGRAPH DRAWER</em></h2>
+      </div>
+      <blockquote class="draw-quote" id="draw-quote">按下抽取键，从十三部作品的扉页里取出一张展签。</blockquote>
+      <div class="draw-source" id="draw-source">&mdash; 待抽取</div>
+      <div class="draw-row">
+        <button type="button" class="cta-btn cta-primary magnetic-btn" id="draw-btn" data-cursor="DRAW">抽取一张展签</button>
+        <span class="draw-count" id="draw-count">0 / 17 已抽</span>
+      </div>
+    </article>
+  </div>
+
+  <footer class="lab-foot reveal">
+    <p class="lab-hint">
+      <span class="lab-hint-key">SIGNAL FRAGMENT</span>
+      在任意页面依次敲下 <b>N</b><b>H</b><b>I</b><b>L</b>，会触发一次跃迁脉冲；
+      你打开过的文章会被记进「我的足迹」——只存在你自己的浏览器里，不上传、不追踪。
+    </p>
+  </footer>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  function initLab() {
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (m) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m];
+    });
+  }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function setText(id, v) { var el = document.getElementById(id); if (el) el.textContent = v; }
+
+  function countUp(el, target, formatter) {
+    if (!el) return;
+    formatter = formatter || fmt;
+    if (reduce) { el.textContent = formatter(target); return; }
+    var t0 = 0;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 1000);
+      var e = 1 - Math.pow(1 - k, 3);
+      el.textContent = formatter(Math.round(target * e));
+      if (k < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  // ---- archive index (provided by default layout) ----
+  var idxEl = document.getElementById('site-index-data');
+  var data = null;
+  try { data = idxEl ? JSON.parse(idxEl.textContent) : null; } catch (e) { data = null; }
+  var posts = (data && data.posts) || [];
+
+  // ---- Exhibit A: telemetry ----
+  var totalChars = 0, totalMins = 0, longest = null;
+  posts.forEach(function (p) {
+    var c = p.chars || 0;
+    totalChars += c;
+    totalMins += p.minutes || 0;
+    if (!longest || c > (longest.chars || 0)) longest = p;
+  });
+
+  countUp(document.getElementById('st-posts'), posts.length, function (v) { return String(v); });
+  countUp(document.getElementById('st-chars'), totalChars);
+  countUp(document.getElementById('st-hours'), Math.round(totalMins / 60), function (v) { return v + 'h'; });
+
+  // footprint: visited post paths stored by main.js
+  var visited = [];
+  try { visited = JSON.parse(localStorage.getItem('nhil.visited') || '[]'); } catch (e) { visited = []; }
+  var base = (data && data.baseurl) || '';
+  function stripBase(p) { return (base && String(p).indexOf(base) === 0) ? String(p).slice(base.length) : String(p); }
+  var seen = visited.map(stripBase);
+  var footCount = 0;
+  posts.forEach(function (p) { if (seen.indexOf(stripBase(p.url)) !== -1) footCount++; });
+  setText('st-foot', footCount + ' / ' + posts.length);
+
+  // epic aggregates
+  function sumBy(key, needle) {
+    var n = 0, c = 0;
+    posts.forEach(function (p) {
+      if (String(p[key] || '').indexOf(needle) >= 0) { n++; c += p.chars || 0; }
+    });
+    return { n: n, c: c };
+  }
+  var epic = sumBy('subtitle', '十部曲');
+  var tri = sumBy('subtitle', '三部曲');
+  var chips = document.getElementById('epic-chips');
+  if (chips) {
+    var ch = '';
+    if (epic.n) ch += '<span class="hud-chip hud-chip-live">十部曲 &middot; ' + epic.n + ' 部 &middot; ' + fmt(epic.c) + ' 字</span>';
+    if (tri.n) ch += '<span class="hud-chip">三部曲 &middot; ' + tri.n + ' 部 &middot; ' + fmt(tri.c) + ' 字</span>';
+    if (longest) ch += '<span class="hud-chip">最长馆藏 &middot; 《' + esc(longest.title) + '》</span>';
+    chips.innerHTML = ch;
+  }
+
+  // top 10 by characters
+  var rank = document.getElementById('char-rank');
+  if (rank && posts.length) {
+    var top = posts.slice().sort(function (a, b) { return (b.chars || 0) - (a.chars || 0); }).slice(0, 10);
+    var maxc = top[0].chars || 1;
+    var rh = '';
+    top.forEach(function (p, i) {
+      var pct = Math.max(3, Math.round((p.chars || 0) * 100 / maxc));
+      rh += '<a class="lab-rank-row' + (i === 0 ? ' is-top' : '') + '" href="' + esc(p.url) + '" data-cursor="READ">' +
+        '<span class="lab-rank-no">' + (i < 9 ? '0' : '') + (i + 1) + '</span>' +
+        '<span class="lab-rank-name">《' + esc(p.title) + '》</span>' +
+        '<span class="progress-bar lab-rank-bar"><span style="width: ' + pct + '%"></span></span>' +
+        '<span class="lab-rank-val">' + fmt(p.chars || 0) + '</span></a>';
+    });
+    rank.innerHTML = rh;
+  }
+
+  // sector distribution
+  var sec = document.getElementById('sector-bars');
+  if (sec && data && data.categories && data.categories.length) {
+    var cats = data.categories.slice().sort(function (a, b) { return b.count - a.count; });
+    var cmax = cats[0].count || 1;
+    var sh = '';
+    cats.forEach(function (c) {
+      var pct = Math.max(4, Math.round(c.count * 100 / cmax));
+      sh += '<div class="lab-bar-row">' +
+        '<span class="lab-bar-name">' + esc(c.name) + '</span>' +
+        '<span class="progress-bar lab-rank-bar"><span style="width: ' + pct + '%"></span></span>' +
+        '<span class="lab-rank-val">' + c.count + ' 篇</span></div>';
+    });
+    sec.innerHTML = sh;
+  } else if (sec) {
+    sec.innerHTML = '<p class="lab-dim">遥测信号丢失。</p>';
+  }
+
+  // ---- Exhibit B: text microscope ----
+  var input = document.getElementById('scope-input');
+  if (input) {
+    var longestChars = (longest && longest.chars) || 1;
+    setText('cmp-name', longest ? longest.title : '–');
+    var cmpBar = document.getElementById('cmp-bar');
+    var cmpPct = document.getElementById('cmp-pct');
+
+    function analyze() {
+      var txt = input.value;
+      var chars = txt.length;
+      var han = (txt.match(/[\u4e00-\u9fff]/g) || []).length;
+      var paras = txt.split(/\n+/).filter(function (s) { return s.trim(); }).length;
+      var sents = txt.split(/[。！？!?…；;]+/).filter(function (s) { return s.trim(); }).length;
+      var avg = sents ? Math.round((han || chars) / sents) : 0;
+      var mins = chars ? Math.max(1, Math.ceil((han || chars) / 480)) : 0;
+
+      setText('sm-chars', String(chars));
+      setText('sm-han', String(han));
+      setText('sm-paras', String(paras));
+      setText('sm-avg', avg ? String(avg) : '–');
+      setText('sm-mins', String(mins));
+
+      var verdict = document.getElementById('scope-verdict');
+      if (verdict) {
+        if (!chars) {
+          verdict.textContent = '等待样本……显微镜已预热。';
+        } else if (avg && avg < 12) {
+          verdict.textContent = '判定：短句 · 电报体 —— 读起来像在敲摩斯电码。';
+        } else if (avg <= 28) {
+          verdict.textContent = '判定：均衡 · 可展出 —— 句子呼吸正常，适合装裱。';
+        } else {
+          verdict.textContent = '判定：长句 · 复调 —— 一句到底，像弦乐不肯断弓。';
+        }
+      }
+      var pct = chars ? Math.min(100, Math.round(chars * 100 / longestChars)) : 0;
+      if (cmpPct) cmpPct.textContent = !chars ? '0%' : (pct > 0 ? pct + '%' : '<1%');
+      if (cmpBar) cmpBar.style.width = (chars ? Math.max(pct, 1) : 0) + '%';
+    }
+
+    input.addEventListener('input', analyze);
+    var sampleBtn = document.getElementById('scope-sample');
+    var clearBtn = document.getElementById('scope-clear');
+    if (sampleBtn) sampleBtn.addEventListener('click', function () {
+      input.value = '一条路只要还有人记得它的坡度，山就不会真正合上。\n\n铁水冷透之后，真正留下来的不是形状，而是那声偏了半度的余音。';
+      analyze();
+      input.focus();
+    });
+    if (clearBtn) clearBtn.addEventListener('click', function () { input.value = ''; analyze(); });
+    analyze();
+  }
+
+  // ---- Exhibit C: epigraph drawer ----
+  var QUOTES = [
+    { q: '一块走不准的表，记住的往往不是时间，而是它停下来的那阵风。', s: '《盐碱地上的钟表匠》' },
+    { q: '江水从不替任何人保管名字；它只把石头磨圆，再等下一批摆渡人。', s: '《渡口无名碑》' },
+    { q: '快门响过半秒，雪还在落，而照片里的人已经提前走进了记忆。', s: '《冬日照相馆》' },
+    { q: '一条路只要还有人记得它的坡度，山就不会真正合上。', s: '《白昼尽头的盐路》' },
+    { q: '铁水冷透之后，真正留下来的不是形状，而是那声偏了半度的余音。', s: '《余烬铸造厂》' },
+    { q: '海图上没有标注的礁盘，往往被祖辈用半生航迹记在了骨头里。', s: '《珊瑚星盘》' },
+    { q: '琴箱被烧穿之后，唯一没走的不是旋律，而是它曾经准过的那个音高。', s: '《灰烬琴房》' },
+    { q: '地底的水从不说话，它只等打井的人把耳朵贴上土层，才肯认一认故人。', s: '《黄土深井志》' },
+    { q: '风雪把一切脚印抹平之后，只有气压表还记得那夜天空低到了哪里。', s: '《冰川气象站》' },
+    { q: '草木染出的颜色从不肯一下亮给人看，它要等几十场水洗之后，才慢慢显出底色。', s: '《茜草染坊》' },
+    { q: '急滩沉进水底以后，人只要闭上眼，耳朵里还会响起竹篙点石的声响。', s: '《放排歌》' },
+    { q: '纸比人活得长久，但它记住的每一道折痕，都是人用手指教给它的。', s: '《楮皮纸厂档案》' },
+    { q: '十二秒转一圈的光束从不记住任何一条船的名字，却替每一代守夜人留住了海的轮廓。', s: '《子午线灯塔》' },
+    { q: '镜子就是镜子。', s: '《封存的黎明》· 题记' },
+    { q: '后悔是可持续行为的唯一担保。', s: '《封存的黎明》· 跃迁舱伦理闸门' },
+    { q: '它至少该会这一句。', s: '《封存的黎明》· 分岔日 2026.04.02' },
+    { q: '本记录不可撤销。', s: '《封存的黎明》· 系统日志' }
+  ];
+  var drawn = [];
+  var qEl = document.getElementById('draw-quote');
+  var sEl = document.getElementById('draw-source');
+  var cEl = document.getElementById('draw-count');
+  var btn = document.getElementById('draw-btn');
+  if (btn && qEl) {
+    btn.addEventListener('click', function () {
+      if (drawn.length >= QUOTES.length) drawn = [];
+      var i = Math.floor(Math.random() * QUOTES.length);
+      var guard = 0;
+      while (drawn.indexOf(i) !== -1 && guard < 64) { i = Math.floor(Math.random() * QUOTES.length); guard++; }
+      drawn.push(i);
+      qEl.textContent = '\u300c' + QUOTES[i].q + '\u300d';
+      if (sEl) sEl.textContent = '\u2014\u2014 ' + QUOTES[i].s;
+      if (cEl) cEl.textContent = drawn.length + ' / ' + QUOTES.length + ' 已抽';
+      if (!reduce) {
+        qEl.classList.remove('is-flip');
+        void qEl.offsetWidth;
+        qEl.classList.add('is-flip');
+      }
+    });
+  }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initLab);
+  } else {
+    initLab();
+  }
+})();
+</script>
