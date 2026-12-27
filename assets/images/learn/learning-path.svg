@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="1200" height="460" rx="14" fill="#070d18"/>
+  <rect x="1" y="1" width="1198" height="458" rx="14" fill="none" stroke="rgba(56,232,255,0.28)" stroke-width="2"/>
+  <text x="40" y="52" fill="#38e8ff" font-size="15" letter-spacing="5" font-family="Consolas, monospace">LEARNING PATH // 学习路线图</text>
+  <line x1="40" y1="70" x2="1160" y2="70" stroke="rgba(56,232,255,0.25)"/>
+
+  <text x="40" y="118" fill="#6f86a6" font-size="14" letter-spacing="3" font-family="Consolas, monospace">TRACK A · FOUNDATIONS</text>
+  <text x="420" y="118" fill="#6f86a6" font-size="14" letter-spacing="3" font-family="Consolas, monospace">TRACK B · AGENTS</text>
+  <text x="770" y="118" fill="#6f86a6" font-size="14" letter-spacing="3" font-family="Consolas, monospace">TRACK C · HARNESS &amp; FRONTIER</text>
+
+  <g font-size="16" font-weight="600">
+    <g fill="#0d1626" stroke="#38e8ff" stroke-width="1.5">
+      <rect x="40" y="140" width="170" height="66" rx="10"/>
+      <rect x="230" y="140" width="170" height="66" rx="10"/>
+      <rect x="40" y="230" width="170" height="66" rx="10"/>
+      <rect x="230" y="230" width="170" height="66" rx="10"/>
+    </g>
+    <g fill="#e8f2ff" text-anchor="middle">
+      <text x="125" y="170">什么是 LLM</text><text x="125" y="193" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">A1</text>
+      <text x="315" y="170">Transformer</text><text x="315" y="193" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">A2</text>
+      <text x="125" y="260">训练三部曲</text><text x="125" y="283" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">A3</text>
+      <text x="315" y="260">推理与部署</text><text x="315" y="283" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">A4</text>
+    </g>
+
+    <g fill="#0d1626" stroke="#2ef2a2" stroke-width="1.5">
+      <rect x="420" y="140" width="170" height="66" rx="10"/>
+      <rect x="420" y="230" width="170" height="66" rx="10"/>
+    </g>
+    <g fill="#e8f2ff" text-anchor="middle">
+      <text x="505" y="170">Agent 入门</text><text x="505" y="193" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">B1</text>
+      <text x="505" y="260">Agent 工程</text><text x="505" y="283" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">B2</text>
+    </g>
+
+    <g fill="#0d1626" stroke="#9d5cff" stroke-width="1.5">
+      <rect x="770" y="140" width="170" height="66" rx="10"/>
+      <rect x="960" y="140" width="170" height="66" rx="10"/>
+      <rect x="770" y="230" width="170" height="66" rx="10"/>
+      <rect x="960" y="230" width="170" height="66" rx="10"/>
+    </g>
+    <g fill="#e8f2ff" text-anchor="middle">
+      <text x="855" y="170">Harness 架构</text><text x="855" y="193" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">C1</text>
+      <text x="1045" y="170">评测与安全</text><text x="1045" y="193" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">C2</text>
+      <text x="855" y="260">前沿地图</text><text x="855" y="283" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">C3</text>
+      <text x="1045" y="260">外链精选</text><text x="1045" y="283" font-size="11" fill="#6f86a6" font-family="Consolas, monospace">HUB</text>
+    </g>
+  </g>
+
+  <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="rgba(242,234,216,0.5)"/></marker></defs>
+  <g stroke="rgba(242,234,216,0.35)" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <line x1="215" y1="173" x2="226" y2="173"/>
+    <line x1="405" y1="173" x2="416" y2="173"/>
+    <line x1="315" y1="206" x2="315" y2="226"/>
+    <line x1="595" y1="173" x2="606" y2="173"/>
+    <line x1="505" y1="206" x2="505" y2="226"/>
+    <line x1="600" y1="263" x2="762" y2="263"/>
+    <line x1="945" y1="173" x2="956" y2="173"/>
+    <line x1="855" y1="206" x2="855" y2="226"/>
+    <line x1="945" y1="263" x2="956" y2="263"/>
+  </g>
+
+  <g font-size="13" fill="#6f86a6">
+    <text x="40" y="356">建议顺序：A1 → A2 → A3 → A4 打地基，再进 B 轨写 Agent，最后进 C 轨理解 Harness 与前沿。</text>
+    <text x="40" y="384">每章末尾都有「延伸阅读」；本站已有的长文（推理优化 / RAG / MCP）会作为深水区交叉引用。</text>
+    <text x="40" y="412" fill="#2ef2a2" font-family="Consolas, monospace">EST. READING: ~9 CHAPTERS · 适合边读边动手跑 demo</text>
+  </g>
+  <line x1="40" y1="432" x2="1160" y2="432" stroke="rgba(157,92,255,0.4)" stroke-width="2"/>
+</svg>

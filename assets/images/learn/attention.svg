@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="780" height="380" rx="14" fill="#070d18"/>
+  <rect x="1" y="1" width="778" height="378" rx="14" fill="none" stroke="rgba(56,232,255,0.28)" stroke-width="2"/>
+  <text x="28" y="40" fill="#38e8ff" font-size="13" letter-spacing="4" font-family="Consolas, monospace">SELF-ATTENTION // 自注意力：给上下文打分</text>
+  <line x1="28" y1="54" x2="752" y2="54" stroke="rgba(56,232,255,0.22)"/>
+
+  <g font-size="15" text-anchor="middle" font-weight="600">
+    <g fill="#0d1626" stroke="rgba(148,186,255,0.4)" stroke-width="1.5">
+      <rect x="60" y="84" width="92" height="52" rx="8"/>
+      <rect x="176" y="84" width="92" height="52" rx="8"/>
+      <rect x="292" y="84" width="92" height="52" rx="8"/>
+      <rect x="408" y="84" width="92" height="52" rx="8"/>
+      <rect x="524" y="84" width="92" height="52" rx="8"/>
+    </g>
+    <g fill="#e8f2ff">
+      <text x="106" y="116">猫</text><text x="222" y="116">喜欢</text><text x="338" y="116">追</text>
+      <text x="454" y="116">会动</text><text x="570" y="116">的</text><text x="660" y="116">东西</text>
+    </g>
+    <rect x="634" y="84" width="92" height="52" rx="8" fill="#0d1626" stroke="rgba(148,186,255,0.4)" stroke-width="1.5"/>
+    <text x="680" y="116" fill="#e8f2ff">东西</text>
+  </g>
+
+  <g font-family="Consolas, monospace" font-size="13">
+    <rect x="60" y="176" width="164" height="86" rx="10" fill="#0d1626" stroke="#38e8ff" stroke-width="1.5"/>
+    <text x="142" y="204" text-anchor="middle" fill="#38e8ff" font-weight="600">Query（我在找什么）</text>
+    <text x="142" y="230" text-anchor="middle" fill="#6f86a6" font-size="12">“什么东西会动？”</text>
+
+    <rect x="250" y="176" width="164" height="86" rx="10" fill="#0d1626" stroke="#9d5cff" stroke-width="1.5"/>
+    <text x="332" y="204" text-anchor="middle" fill="#9d5cff" font-weight="600">Key（我是什么）</text>
+    <text x="332" y="230" text-anchor="middle" fill="#6f86a6" font-size="12">每个词的“标签”</text>
+
+    <rect x="440" y="176" width="164" height="86" rx="10" fill="#0d1626" stroke="#2ef2a2" stroke-width="1.5"/>
+    <text x="522" y="204" text-anchor="middle" fill="#2ef2a2" font-weight="600">Value（我的内容）</text>
+    <text x="522" y="230" text-anchor="middle" fill="#6f86a6" font-size="12">被加权搬运的信息</text>
+  </g>
+
+  <g>
+    <text x="646" y="196" fill="#ffb020" font-size="12" font-family="Consolas, monospace">注意力权重</text>
+    <g fill="#ffb020">
+      <rect x="646" y="206" width="16" height="10" rx="2" opacity="0.35"/>
+      <rect x="646" y="222" width="64" height="10" rx="2" opacity="0.9"/>
+      <rect x="646" y="238" width="30" height="10" rx="2" opacity="0.55"/>
+      <rect x="646" y="254" width="94" height="10" rx="2"/>
+      <rect x="646" y="270" width="22" height="10" rx="2" opacity="0.4"/>
+    </g>
+    <text x="748" y="215" fill="#6f86a6" font-size="10" text-anchor="end">猫</text>
+    <text x="748" y="231" fill="#6f86a6" font-size="10" text-anchor="end">喜欢</text>
+    <text x="748" y="247" fill="#6f86a6" font-size="10" text-anchor="end">追</text>
+    <text x="748" y="263" fill="#6f86a6" font-size="10" text-anchor="end">会动</text>
+    <text x="748" y="279" fill="#6f86a6" font-size="10" text-anchor="end">的</text>
+  </g>
+
+  <g font-size="13" fill="#6f86a6">
+    <text x="28" y="316">Q × K 的点积 = 匹配度 → softmax 变成权重 → 用权重对所有 V 加权求和。</text>
+    <text x="28" y="342">直觉：像查字典——Query 是问题，Key 是词条名，Value 是词条内容；多头 = 同时从语法、指代、语义多个角度各查一遍。</text>
+  </g>
+</svg>

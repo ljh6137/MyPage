@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="780" height="320" rx="14" fill="#070d18"/>
+  <rect x="1" y="1" width="778" height="318" rx="14" fill="none" stroke="rgba(56,232,255,0.28)" stroke-width="2"/>
+  <text x="28" y="40" fill="#38e8ff" font-size="13" letter-spacing="4" font-family="Consolas, monospace">TRAINING PIPELINE // 训练三部曲</text>
+  <line x1="28" y1="54" x2="752" y2="54" stroke="rgba(56,232,255,0.22)"/>
+
+  <defs><marker id="t1" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#e8f2ff"/></marker></defs>
+
+  <g font-size="15" font-weight="600" text-anchor="middle">
+    <g fill="#0d1626" stroke-width="1.5">
+      <rect x="28" y="86" width="222" height="132" rx="12" stroke="#38e8ff"/>
+      <rect x="279" y="86" width="222" height="132" rx="12" stroke="#2ef2a2"/>
+      <rect x="530" y="86" width="222" height="132" rx="12" stroke="#9d5cff"/>
+    </g>
+    <g fill="#e8f2ff">
+      <text x="139" y="118">① 预训练</text>
+      <text x="390" y="118">② SFT 监督微调</text>
+      <text x="641" y="118">③ 对齐 RLHF / DPO</text>
+    </g>
+  </g>
+  <g font-size="12" fill="#b6c8e0" text-anchor="middle">
+    <text x="139" y="146">读完互联网级别的语料</text>
+    <text x="139" y="168">目标：预测下一个词</text>
+    <text x="139" y="196" fill="#6f86a6">产出：Base 模型（会续写，不会对话）</text>
+
+    <text x="390" y="146">喂高质量「指令 → 回答」对</text>
+    <text x="390" y="168">目标：学会按要求做事</text>
+    <text x="390" y="196" fill="#6f86a6">产出：Chat 模型（能听懂任务）</text>
+
+    <text x="641" y="146">用人类偏好当裁判</text>
+    <text x="641" y="168">目标：说得有用、安全、得体</text>
+    <text x="641" y="196" fill="#6f86a6">产出：对齐后的可用模型</text>
+  </g>
+
+  <g stroke="#e8f2ff" stroke-width="2" marker-end="url(#t1)" fill="none">
+    <line x1="250" y1="152" x2="275" y2="152"/>
+    <line x1="501" y1="152" x2="526" y2="152"/>
+  </g>
+
+  <g font-size="12" fill="#6f86a6">
+    <text x="28" y="256">数据量：① 巨大（万亿 token）→ ② 精细（万到百万条）→ ③ 稀缺（人工偏好最贵）</text>
+    <text x="28" y="282">算力占比：① 占九成以上 → ② 少量 → ③ 相对便宜但技巧最多</text>
+    <text x="28" y="306" fill="#ffb020" font-family="Consolas, monospace">NOTE: RLVR（可验证奖励的强化学习）是推理模型时代的新分支——让模型学会“想长一点”。</text>
+  </g>
+</svg>

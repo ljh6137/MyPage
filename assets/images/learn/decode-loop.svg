@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="780" height="300" rx="14" fill="#070d18"/>
+  <rect x="1" y="1" width="778" height="298" rx="14" fill="none" stroke="rgba(56,232,255,0.28)" stroke-width="2"/>
+  <text x="28" y="40" fill="#38e8ff" font-size="13" letter-spacing="4" font-family="Consolas, monospace">DECODE LOOP // 推理：一个词一个词地“挤”出来</text>
+  <line x1="28" y1="54" x2="752" y2="54" stroke="rgba(56,232,255,0.22)"/>
+  <defs>
+    <marker id="d1" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#38e8ff"/></marker>
+    <marker id="d2" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#ffb020"/></marker>
+  </defs>
+
+  <g font-size="14" font-weight="600" text-anchor="middle">
+    <g fill="#0d1626" stroke="#38e8ff" stroke-width="1.5">
+      <rect x="28" y="94" width="150" height="66" rx="10"/>
+      <rect x="222" y="94" width="150" height="66" rx="10"/>
+      <rect x="416" y="94" width="150" height="66" rx="10"/>
+      <rect x="610" y="94" width="142" height="66" rx="10"/>
+    </g>
+    <g fill="#e8f2ff">
+      <text x="103" y="122">前向计算</text><text x="103" y="146" font-size="11" fill="#6f86a6">一次 = 一个 token</text>
+      <text x="297" y="122">取概率分布</text><text x="297" y="146" font-size="11" fill="#6f86a6">top-k / top-p</text>
+      <text x="491" y="122">采样出词</text><text x="491" y="146" font-size="11" fill="#6f86a6">temperature</text>
+      <text x="681" y="122">拼回上下文</text><text x="681" y="146" font-size="11" fill="#6f86a6">context += token</text>
+    </g>
+  </g>
+  <g stroke="#38e8ff" stroke-width="2" marker-end="url(#d1)">
+    <line x1="178" y1="127" x2="218" y2="127"/>
+    <line x1="372" y1="127" x2="412" y2="127"/>
+    <line x1="566" y1="127" x2="606" y2="127"/>
+  </g>
+  <path d="M 681 160 L 681 210 L 103 210 L 103 164" stroke="#ffb020" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#d2)"/>
+  <text x="392" y="202" text-anchor="middle" fill="#ffb020" font-size="12" font-family="Consolas, monospace">循环直到生成 EOS</text>
+
+  <g>
+    <rect x="28" y="234" width="356" height="46" rx="10" fill="#0d1626" stroke="#2ef2a2" stroke-width="1.5"/>
+    <text x="44" y="254" fill="#2ef2a2" font-size="13" font-weight="600">KV Cache：把算过的“笔记”存下来</text>
+    <text x="44" y="272" fill="#6f86a6" font-size="12">每步只算新 token，旧的直接查表 —— 代价是显存随序列长度线性增长</text>
+    <rect x="400" y="234" width="352" height="46" rx="10" fill="#0d1626" stroke="#9d5cff" stroke-width="1.5"/>
+    <text x="416" y="254" fill="#9d5cff" font-size="13" font-weight="600">两个关键指标</text>
+    <text x="416" y="272" fill="#6f86a6" font-size="12">首 token 延迟（TTFT） · 每秒生成字数（tokens/s）</text>
+  </g>
+</svg>

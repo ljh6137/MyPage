@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" width="780" height="440" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="780" height="440" rx="14" fill="#070d18"/>
+  <rect x="1" y="1" width="778" height="438" rx="14" fill="none" stroke="rgba(157,92,255,0.35)" stroke-width="2"/>
+  <text x="28" y="40" fill="#9d5cff" font-size="13" letter-spacing="4" font-family="Consolas, monospace">HARNESS STACK // Harness：套在模型外面的那层壳</text>
+  <line x1="28" y1="54" x2="752" y2="54" stroke="rgba(157,92,255,0.25)"/>
+
+  <g font-size="14" font-weight="600" text-anchor="middle">
+    <rect x="60" y="78" width="660" height="64" rx="12" fill="#0d1626" stroke="#38e8ff" stroke-width="2"/>
+    <text x="390" y="104" fill="#38e8ff">模型 MODEL（可替换的大脑）</text>
+    <text x="390" y="128" fill="#6f86a6" font-size="11">同一个模型：Chat 里是聊天机器人，套进 harness 就能改代码、跑测试、查资料</text>
+
+    <rect x="60" y="164" width="660" height="150" rx="12" fill="#0c1226" stroke="#9d5cff" stroke-width="2.5"/>
+    <text x="390" y="190" fill="#9d5cff">HARNESS（运行时外壳）</text>
+
+    <g fill="#131a33" stroke="rgba(157,92,255,0.55)" stroke-width="1.5">
+      <rect x="82" y="206" width="146" height="44" rx="8"/>
+      <rect x="242" y="206" width="146" height="44" rx="8"/>
+      <rect x="402" y="206" width="146" height="44" rx="8"/>
+      <rect x="562" y="206" width="136" height="44" rx="8"/>
+      <rect x="82" y="262" width="146" height="40" rx="8"/>
+      <rect x="242" y="262" width="146" height="40" rx="8"/>
+      <rect x="402" y="262" width="146" height="40" rx="8"/>
+      <rect x="562" y="262" width="136" height="40" rx="8"/>
+    </g>
+    <g fill="#e8f2ff" font-size="12">
+      <text x="155" y="233">Agent 循环</text>
+      <text x="315" y="233">上下文管理</text>
+      <text x="475" y="233">工具运行时</text>
+      <text x="630" y="233">沙箱与权限</text>
+      <text x="155" y="287">状态 / 记忆</text>
+      <text x="315" y="287">日志与可观测</text>
+      <text x="475" y="287">终止与预算</text>
+      <text x="630" y="287">评测回路</text>
+    </g>
+
+    <rect x="60" y="336" width="660" height="56" rx="12" fill="#0d1626" stroke="#2ef2a2" stroke-width="2"/>
+    <text x="390" y="362" fill="#2ef2a2">环境 ENVIRONMENT（文件系统 / 终端 / 网页 / API）</text>
+    <text x="390" y="384" fill="#6f86a6" font-size="11">harness 决定模型“能碰什么、怎么碰、碰坏了怎么办”</text>
+  </g>
+
+  <g font-size="13" fill="#6f86a6">
+    <text x="28" y="424">结论：模型能力决定上限，harness 决定你实际能拿到多少 —— 所谓“同一个模型差十倍”，差在壳上。</text>
+  </g>
+</svg>

@@ -13,7 +13,7 @@ permalink: /en/the-sealed-dawn.html
 label_minutes: 65
 ---
 
-*Chinese version: [《封存的黎明》&rarr;](/小说/2026/12/14/sealed-dawn.html)*
+*Chinese version: [《封存的黎明》&rarr;]({{ '/小说/2026/12/14/sealed-dawn.html' | relative_url }})*
 
 ## Chapter One: Echo
 

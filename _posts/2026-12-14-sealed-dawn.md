@@ -11,7 +11,7 @@ side_bg_right: "/assets/images/banners/sealed-dawn-side-right.svg"
 tags: 科幻小说 长篇
 ---
 
-*English version: [The Sealed Dawn &rarr;](/en/the-sealed-dawn.html)*
+*English version: [The Sealed Dawn &rarr;]({{ '/en/the-sealed-dawn.html' | relative_url }})*
 
 ## 第一章 回声
 
