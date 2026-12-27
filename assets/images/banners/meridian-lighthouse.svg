@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#050b16"/><stop offset="55%" stop-color="#0d1d34"/><stop offset="100%" stop-color="#060d18"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ffe09e" stop-opacity="0.58"/><stop offset="100%" stop-color="#ffe09e" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <!-- Light beams -->
+  <polygon points="600,192 1200,72 1200,280" fill="url(#beam)"/>
+  <polygon points="600,192 0,96 0,260" fill="url(#beam)" opacity="0.55" transform="scale(-1,1) translate(-1200,0)"/>
+  <!-- Lighthouse tower -->
+  <g transform="translate(600, 310)">
+    <polygon points="-24,-105 24,-105 42,155 -42,155" fill="#182738" stroke="#9ec3de" stroke-opacity="0.45" stroke-width="1.8"/>
+    <rect x="-26" y="-134" width="52" height="28" fill="#ffe29c" fill-opacity="0.9"/>
+    <polygon points="-32,-134 0,-164 32,-134" fill="#23374d" stroke="#d8b97c" stroke-width="1.6"/>
+  </g>
+  <path d="M0 465 Q300 448 600 468 T1200 458 L1200 675 L0 675 Z" fill="#071220"/>
+  <text x="600" y="608" text-anchor="middle" fill="#eef4fa" fill-opacity="0.92" font-family="Georgia, 'Noto Serif SC', serif" font-size="24" letter-spacing="12">子午线灯塔</text>
+  <text x="600" y="640" text-anchor="middle" fill="#f0ca7d" fill-opacity="0.8" font-family="ui-monospace, monospace" font-size="11" letter-spacing="6">TEN-VOLUME EPIC &middot; BOOK X &middot; 1900 &mdash; 2026</text>
+</svg>
