@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12110e"/><stop offset="60%" stop-color="#221f19"/><stop offset="100%" stop-color="#100f0c"/></linearGradient>
+    <radialGradient id="paper" cx="50%" cy="46%" r="36%"><stop offset="0%" stop-color="#f2e6cf" stop-opacity="0.2"/><stop offset="100%" stop-color="#12110e" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#paper)"/>
+  <!-- Layered Xuan paper sheets & bamboo screen -->
+  <g transform="translate(600, 300)">
+    <rect x="-185" y="-135" width="370" height="250" rx="4" fill="#d8cbb4" fill-opacity="0.14" stroke="#e6d7bd" stroke-opacity="0.45" stroke-width="1.6" transform="rotate(-4)"/>
+    <rect x="-180" y="-130" width="360" height="245" rx="4" fill="#eee3cf" fill-opacity="0.12" stroke="#f2e4ca" stroke-opacity="0.6" stroke-width="1.8" transform="rotate(2)"/>
+    <!-- Bamboo screen lines -->
+    <g stroke="#e8d8ba" stroke-opacity="0.22" stroke-width="1">
+      <line x1="-150" y1="-85" x2="150" y2="-85"/><line x1="-150" y1="-45" x2="150" y2="-45"/>
+      <line x1="-150" y1="-5" x2="150" y2="-5"/><line x1="-150" y1="35" x2="150" y2="35"/>
+      <line x1="-150" y1="75" x2="150" y2="75"/>
+    </g>
+    <!-- Red seal -->
+    <rect x="96" y="42" width="34" height="34" rx="3" fill="#9c322b" fill-opacity="0.82" stroke="#e08b82" stroke-opacity="0.6"/>
+  </g>
+  <text x="600" y="608" text-anchor="middle" fill="#f3ede2" fill-opacity="0.9" font-family="Georgia, 'Noto Serif SC', serif" font-size="24" letter-spacing="12">楮皮纸厂档案</text>
+  <text x="600" y="640" text-anchor="middle" fill="#d9c6a3" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="11" letter-spacing="6">TEN-VOLUME EPIC &middot; BOOK IX &middot; 1935 &mdash; 2026</text>
+</svg>
