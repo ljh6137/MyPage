@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1218"/>
+      <stop offset="50%" stop-color="#1b2730"/>
+      <stop offset="100%" stop-color="#2c302e"/>
+    </linearGradient>
+    <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#354249"/>
+      <stop offset="100%" stop-color="#182026"/>
+    </linearGradient>
+    <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#222b31"/>
+      <stop offset="100%" stop-color="#0f1519"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2cf8a"/>
+      <stop offset="50%" stop-color="#c3923e"/>
+      <stop offset="100%" stop-color="#704b18"/>
+    </linearGradient>
+    <radialGradient id="lantern" cx="50%" cy="42%" r="36%">
+      <stop offset="0%" stop-color="#f0b45a" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#a86d28" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#0b1218" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#lantern)"/>
+  <!-- Layered mountain silhouettes -->
+  <path d="M0 320 L140 250 L290 295 L470 215 L650 280 L840 198 L1020 265 L1200 230 L1200 560 L0 560 Z" fill="url(#ridge1)" fill-opacity="0.72"/>
+  <path d="M0 385 Q180 320 360 365 T760 335 T1200 375 L1200 675 L0 675 Z" fill="url(#ridge2)"/>
+  <!-- Winding ancient salt road switchbacks -->
+  <path d="M120 555 C280 515 440 535 560 485 C670 438 410 410 510 368 C610 326 830 342 930 290 C990 258 920 232 840 218"
+        fill="none" stroke="#d9cfc0" stroke-opacity="0.45" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <path d="M120 555 C280 515 440 535 560 485 C670 438 410 410 510 368 C610 326 830 342 930 290"
+        fill="none" stroke="#f0d599" stroke-opacity="0.22" stroke-width="8"/>
+  <!-- Brass steelyard balance & broken-tooth hook motif -->
+  <g transform="translate(600, 178)">
+    <line x1="-220" y1="-16" x2="220" y2="16" stroke="url(#brass)" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="7" fill="#18222a" stroke="#f2cf8a" stroke-width="2"/>
+    <line x1="0" y1="0" x2="0" y2="-48" stroke="#f2cf8a" stroke-opacity="0.6" stroke-width="1.6"/>
+    <!-- Left mule bell hanging -->
+    <g transform="translate(-145, -10)">
+      <line x1="0" y1="0" x2="0" y2="56" stroke="#d4b06a" stroke-width="1.4"/>
+      <path d="M-20,56 Q0,44 20,56 L26,96 Q0,104 -26,96 Z" fill="#1d262c" stroke="url(#brass)" stroke-width="2"/>
+      <circle cx="0" cy="96" r="5" fill="#f2cf8a"/>
+    </g>
+    <!-- Right chipped brass hook -->
+    <g transform="translate(145, 10)">
+      <line x1="0" y1="0" x2="0" y2="62" stroke="#d4b06a" stroke-width="1.4"/>
+      <path d="M0,62 C18,62 20,86 6,96 C-8,104 -18,92 -14,82" fill="none" stroke="url(#brass)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="-13" cy="81" r="2.2" fill="#f6dfa8"/>
+    </g>
+    <!-- Salt weight -->
+    <g transform="translate(56, 4)">
+      <line x1="0" y1="0" x2="0" y2="38" stroke="#d4b06a" stroke-width="1.2"/>
+      <polygon points="-14,38 14,38 18,66 -18,66" fill="#2b333a" stroke="url(#brass)" stroke-width="1.6"/>
+    </g>
+  </g>
+  <!-- Title plate -->
+  <text x="600" y="608" text-anchor="middle" fill="#f0ece3" fill-opacity="0.9" font-family="Georgia, 'Noto Serif SC', serif" font-size="24" letter-spacing="12">白昼尽头的盐路</text>
+  <text x="600" y="640" text-anchor="middle" fill="#dfb66b" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="11" letter-spacing="6">TEN-VOLUME EPIC &middot; BOOK I &middot; 1911 &mdash; 2026</text>
+</svg>
