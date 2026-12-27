@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#091124"/>
+      <stop offset="55%" stop-color="#15243f"/>
+      <stop offset="100%" stop-color="#223044"/>
+    </linearGradient>
+    <linearGradient id="salt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfd9e3" stop-opacity="0.88"/>
+      <stop offset="40%" stop-color="#98a8ba" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0f1726" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2d08b"/>
+      <stop offset="50%" stop-color="#c49442"/>
+      <stop offset="100%" stop-color="#7c5620"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#e8c37a" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#7ea2c9" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#091124" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <rect width="1200" height="675" fill="url(#glow)"/>
+  <!-- Horizon salt flats -->
+  <rect x="0" y="452" width="1200" height="223" fill="url(#salt)"/>
+  <path d="M0 468 Q220 456 440 468 T900 464 T1200 470" fill="none" stroke="#e9f1f7" stroke-opacity="0.55" stroke-width="1.5"/>
+  <path d="M0 492 Q300 480 600 494 T1200 488" fill="none" stroke="#c8d6e5" stroke-opacity="0.35" stroke-width="1.2"/>
+  <path d="M0 532 Q260 518 560 536 T1200 526" fill="none" stroke="#9ab0c7" stroke-opacity="0.28" stroke-width="1"/>
+  <!-- Outer astronomical watch ring -->
+  <g transform="translate(600, 310)">
+    <circle r="212" fill="none" stroke="url(#brass)" stroke-width="2.5" stroke-opacity="0.75"/>
+    <circle r="196" fill="none" stroke="#d9e6f2" stroke-width="0.9" stroke-opacity="0.35" stroke-dasharray="3 9"/>
+    <circle r="172" fill="none" stroke="url(#brass)" stroke-width="1.6" stroke-opacity="0.55"/>
+    <!-- Degree ticks -->
+    <g stroke="url(#brass)" stroke-opacity="0.65" stroke-width="1.5">
+      <line x1="0" y1="-212" x2="0" y2="-194"/>
+      <line x1="0" y1="212" x2="0" y2="194"/>
+      <line x1="-212" y1="0" x2="-194" y2="0"/>
+      <line x1="212" y1="0" x2="194" y2="0"/>
+      <line x1="150" y1="-150" x2="137" y2="-137"/>
+      <line x1="-150" y1="-150" x2="-137" y2="-137"/>
+      <line x1="150" y1="150" x2="137" y2="137"/>
+      <line x1="-150" y1="150" x2="-137" y2="137"/>
+    </g>
+    <!-- Hairspring spiral -->
+    <path d="M0,0 C12,-12 24,0 18,18 C10,40 -26,34 -34,10 C-46,-26 -10,-56 26,-52 C68,-46 82,4 66,44 C46,92 -18,104 -64,80 C-118,52 -124,-24 -94,-78 C-58,-138 26,-152 88,-118"
+          fill="none" stroke="#f0d599" stroke-width="1.8" stroke-opacity="0.82"/>
+    <path d="M0,0 C-10,10 -20,-4 -14,-16 C-6,-32 22,-26 28,-4 C36,24 8,48 -22,42 C-56,36 -66,-8 -50,-38"
+          fill="none" stroke="#dbe7f3" stroke-width="1" stroke-opacity="0.5"/>
+    <!-- Hands frozen at 3:07 -->
+    <line x1="0" y1="0" x2="108" y2="14" stroke="#f6dfa8" stroke-width="4.2" stroke-linecap="round"/>
+    <line x1="0" y1="0" x2="88" y2="-122" stroke="#eef4fa" stroke-width="2.2" stroke-linecap="round"/>
+    <circle r="10" fill="#132037" stroke="#f2d08b" stroke-width="2.5"/>
+    <circle r="3.5" fill="#f2d08b"/>
+  </g>
+  <!-- Title plate subtle -->
+  <text x="600" y="610" text-anchor="middle" fill="#e9f1f7" fill-opacity="0.82" font-family="Georgia, 'Noto Serif SC', serif" font-size="22" letter-spacing="10">盐碱地上的钟表匠</text>
+  <text x="600" y="640" text-anchor="middle" fill="#d4b06a" fill-opacity="0.72" font-family="ui-monospace, monospace" font-size="11" letter-spacing="6">TRILOGY I &middot; 1948 &mdash; 2024 &middot; 03:07</text>
+</svg>
