@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#140c10"/><stop offset="60%" stop-color="#26131a"/><stop offset="100%" stop-color="#120c10"/></linearGradient>
+    <radialGradient id="madder" cx="50%" cy="46%" r="36%"><stop offset="0%" stop-color="#c94452" stop-opacity="0.34"/><stop offset="100%" stop-color="#140c10" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#madder)"/>
+  <!-- Hanging silk bolts -->
+  <g fill-opacity="0.82">
+    <rect x="400" y="100" width="72" height="340" rx="6" fill="#8f2938" stroke="#e098a0" stroke-opacity="0.35"/>
+    <rect x="514" y="130" width="72" height="330" rx="6" fill="#b33d4b" stroke="#f0b6bc" stroke-opacity="0.4"/>
+    <rect x="628" y="110" width="72" height="335" rx="6" fill="#3a4c6e" stroke="#a6bddb" stroke-opacity="0.35"/>
+    <rect x="742" y="140" width="72" height="315" rx="6" fill="#6b2e3d" stroke="#d99aa6" stroke-opacity="0.3"/>
+  </g>
+  <!-- Canal water ripple -->
+  <path d="M0 475 Q300 458 600 478 T1200 470 L1200 675 L0 675 Z" fill="#0d0a0f"/>
+  <path d="M0 495 Q280 482 580 498 T1200 490" fill="none" stroke="#d4727d" stroke-opacity="0.38" stroke-width="1.4"/>
+  <text x="600" y="608" text-anchor="middle" fill="#f5eaec" fill-opacity="0.9" font-family="Georgia, 'Noto Serif SC', serif" font-size="24" letter-spacing="12">茜草染坊</text>
+  <text x="600" y="640" text-anchor="middle" fill="#e08b94" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="11" letter-spacing="6">TEN-VOLUME EPIC &middot; BOOK VII &middot; 1915 &mdash; 2026</text>
+</svg>
