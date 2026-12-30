@@ -4,7 +4,7 @@
   {%- include head.html -%}
 
   {%- assign is_academy = false -%}
-  {%- if page.academy or page.categories contains '学习' -%}{%- assign is_academy = true -%}{%- endif -%}
+  {%- if page.academy or page.auto or page.categories contains '学习' or page.categories contains '汽车' -%}{%- assign is_academy = true -%}{%- endif -%}
   <body class="nhil-body" data-page-layout="{{ page.layout | default: 'default' }}"{% if is_academy %} data-academy="1"{% endif %}>
     <!-- Full-viewport interactive starfield & neural constellation canvas -->
     <canvas id="cosmos-canvas" aria-hidden="true"></canvas>

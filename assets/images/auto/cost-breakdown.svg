@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="780" height="330" rx="14" fill="#070d18"/>
+  <rect x="1" y="1" width="778" height="328" rx="14" fill="none" stroke="rgba(232,242,255,0.28)" stroke-width="2"/>
+  <text x="28" y="40" fill="#e8f2ff" font-size="13" letter-spacing="4" font-family="Consolas, monospace">COST BREAKDOWN // 纯电动车物料成本结构（示意）</text>
+  <line x1="28" y1="54" x2="752" y2="54" stroke="rgba(232,242,255,0.22)"/>
+
+  <!-- stacked bar -->
+  <g>
+    <rect x="60" y="110" width="660" height="70" rx="8" fill="#0d1626" stroke="rgba(232,242,255,0.3)"/>
+    <rect x="60" y="110" width="244" height="70" fill="#ffb020"/>
+    <rect x="304" y="110" width="132" height="70" fill="#38e8ff"/>
+    <rect x="436" y="110" width="99" height="70" fill="#9d5cff"/>
+    <rect x="535" y="110" width="86" height="70" fill="#2ef2a2"/>
+    <rect x="621" y="110" width="99" height="70" fill="#3a465e"/>
+    <g font-size="13" font-weight="700" text-anchor="middle" fill="#070d18">
+      <text x="182" y="152">电池 ~37%</text><text x="370" y="152" fill="#071018">电驱 ~20%</text>
+    </g>
+    <g font-size="12" font-weight="700" text-anchor="middle" fill="#071018">
+      <text x="485" y="152">电子电气15%</text><text x="578" y="152">车身底盘13%</text>
+    </g>
+    <text x="670" y="152" text-anchor="middle" fill="#e8f2ff" font-size="12">其他 15%</text>
+  </g>
+
+  <g font-size="13" fill="#b6c8e0">
+    <text x="60" y="230">读法：电池是单车成本的第一大项——电池价格降，车价才有降价空间；反之锂价暴涨，全行业跟着疼。</text>
+    <text x="60" y="262">规模效应：年销 10 万辆与 100 万辆的 BOM 差异可达 10%+，这是价格战的底气来源。</text>
+    <text x="60" y="300" fill="#6f86a6" font-family="Consolas, monospace">NOTE: 结构随车型/价位波动 ±8%，此处为中型纯电轿车示意</text>
+  </g>
+</svg>

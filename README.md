@@ -37,11 +37,12 @@
 | AI / Web | 大模型推理加速、RAG 工程化、Agentic AI 与 MCP、现代 CSS 前沿 |
 | 音乐 / 美术 | 合成器与声音、和弦进行的情绪语法；看懂一幅画、色彩的语法 |
 | 算法 / 随笔 | 双指针、DP 学习记录，以及几篇闲时随笔 |
+| 汽车 | **AUTO 新能源专题** —— 八章：发展史 / 三电 / 平台架构 / 智能驾驶 / 补能 / 制造供应链 / 商业市场 / 前沿未来 |
 | 学习 | **ACADEMY 学习空间** —— 九章课程：LLM 基础 / Transformer / 训练 / 推理 / Agent / Harness / 评测安全 / 前沿地图 |
 | 小说 | **《澜城疑案手记》** 10 章当代本格侦探连载；**时间与记忆三部曲**（3 × 3 万字）；**山海与时间十部曲**（10 部 × 10 万字，共 115 万字） |
 | Fiction | **《封存的黎明》 / *The Sealed Dawn*** —— 科幻长篇，[中文版](https://ljh6137.github.io/MyPage/小说/2026/12/14/sealed-dawn.html) · [英文版](https://ljh6137.github.io/MyPage/en/the-sealed-dawn.html) 双语互链 |
 
-入口：[首页指挥台](https://ljh6137.github.io/MyPage/) · [连载](https://ljh6137.github.io/MyPage/serial.html) · [ACADEMY](https://ljh6137.github.io/MyPage/academy.html) · [LAB](https://ljh6137.github.io/MyPage/lab.html) · [归档](https://ljh6137.github.io/MyPage/archives.html) · [分类](https://ljh6137.github.io/MyPage/categories.html)
+入口：[首页指挥台](https://ljh6137.github.io/MyPage/) · [连载](https://ljh6137.github.io/MyPage/serial.html) · [ACADEMY](https://ljh6137.github.io/MyPage/academy.html) · [AUTO](https://ljh6137.github.io/MyPage/auto.html) · [LAB](https://ljh6137.github.io/MyPage/lab.html) · [归档](https://ljh6137.github.io/MyPage/archives.html) · [分类](https://ljh6137.github.io/MyPage/categories.html)
 
 ## 本地开发
 

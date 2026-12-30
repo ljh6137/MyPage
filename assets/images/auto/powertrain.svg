@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="780" height="340" rx="14" fill="#070d18"/>
+  <rect x="1" y="1" width="778" height="338" rx="14" fill="none" stroke="rgba(46,242,162,0.3)" stroke-width="2"/>
+  <text x="28" y="40" fill="#2ef2a2" font-size="13" letter-spacing="4" font-family="Consolas, monospace">POWERTRAIN // 三电系统能量流</text>
+  <line x1="28" y1="54" x2="752" y2="54" stroke="rgba(46,242,162,0.22)"/>
+  <defs><marker id="pw" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 z" fill="#2ef2a2"/></marker></defs>
+
+  <g font-size="14" font-weight="600" text-anchor="middle">
+    <g fill="#0d1626" stroke-width="1.5">
+      <rect x="28" y="110" width="150" height="86" rx="10" stroke="#ffb020"/>
+      <rect x="230" y="110" width="150" height="86" rx="10" stroke="#38e8ff"/>
+      <rect x="432" y="110" width="150" height="86" rx="10" stroke="#2ef2a2"/>
+      <rect x="634" y="110" width="118" height="86" rx="10" stroke="#e8f2ff"/>
+    </g>
+    <g fill="#e8f2ff">
+      <text x="103" y="142">电池包</text><text x="103" y="166" font-size="11" fill="#6f86a6">电芯 + BMS + 热管理</text><text x="103" y="186" font-size="11" fill="#ffb020">LFP / NMC / 钠离子</text>
+      <text x="305" y="142">电控</text><text x="305" y="166" font-size="11" fill="#6f86a6">VCU 决策 · 逆变器换向</text><text x="305" y="186" font-size="11" fill="#38e8ff">SiC 功率器件</text>
+      <text x="507" y="142">电机</text><text x="507" y="166" font-size="11" fill="#6f86a6">电能 → 机械扭矩</text><text x="507" y="186" font-size="11" fill="#2ef2a2">永磁同步 / 感应</text>
+      <text x="693" y="142">车轮</text><text x="693" y="166" font-size="11" fill="#6f86a6">减速器</text><text x="693" y="186" font-size="11" fill="#6f86a6">动能回收</text>
+    </g>
+  </g>
+  <g stroke="#2ef2a2" stroke-width="2.5" marker-end="url(#pw)">
+    <line x1="178" y1="153" x2="226" y2="153"/>
+    <line x1="380" y1="153" x2="428" y2="153"/>
+    <line x1="582" y1="153" x2="630" y2="153"/>
+  </g>
+  <path d="M 693 196 L 693 250 L 103 250 L 103 200" stroke="#ffb020" stroke-width="2" fill="none" stroke-dasharray="6 5" marker-end="url(#pw)"/>
+  <text x="398" y="243" text-anchor="middle" fill="#ffb020" font-size="12" font-family="Consolas, monospace">制动回收：动能 → 电能回充电池</text>
+
+  <g font-size="13" fill="#6f86a6">
+    <text x="28" y="300">能量流一句话：电池放电 → 电控按脚本逆变 → 电机出扭矩 → 减速器到车轮；松电门时反向回充。</text>
+    <text x="28" y="326" fill="#2ef2a2" font-family="Consolas, monospace">EFFICIENCY: 电池→车轮 整体约85%~90%（油车约30%）</text>
+  </g>
+</svg>

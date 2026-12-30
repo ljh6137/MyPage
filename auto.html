@@ -1,0 +1,111 @@
+---
+layout: default
+title: AUTO
+auto: true
+---
+{%- assign chapters = site.posts | where_exp: "post", "post.categories contains '汽车'" | reverse -%}
+{%- assign first_ch = chapters | first -%}
+
+<section class="list-page academy-page auto-page">
+  <header class="list-head hud-frame holo-card reveal" data-tilt-max="3">
+    <div class="list-kicker-row">
+      <span class="badge badge-emerald">SPECIAL TOPIC // NEW ENERGY VEHICLES</span>
+      <span class="hud-chip hud-chip-live">STATUS: OPEN</span>
+    </div>
+    <h1 class="list-title">新能源汽车</h1>
+    <p class="list-desc">
+      从百年发展史讲到三电、平台、智驾、补能、制造、市场与未来——<b>八章专题</b>，
+      每章同样遵循「本章坐标 → 分节正文（表格与图解）→ 实战（读数据、算账）→ 本章小结 → 自测三问（附答案）→ 延伸阅读」的结构。
+      数据与外链全部来自公开权威源，适合想系统看懂这个行业的读者。
+    </p>
+    <div class="serial-meta-row lab-chips">
+      <span class="hud-chip">HISTORY &amp; POWERTRAIN</span>
+      <span class="hud-chip">PLATFORM &amp; INTELLIGENCE</span>
+      <span class="hud-chip">CHARGING · MANUFACTURING · MARKET · FUTURE</span>
+    </div>
+    <div class="serial-meta-row">
+      <span class="hud-chip hud-chip-live">{{ chapters.size }} CHAPTERS · ~50,000 字</span>
+      {%- if first_ch -%}
+      <a href="{{ first_ch.url | relative_url }}" class="cta-btn cta-primary magnetic-btn" data-cursor="START">
+        <span>START FROM CH1</span>
+      </a>
+      {%- endif -%}
+    </div>
+  </header>
+
+  <figure class="academy-figure reveal">
+    <img src="{{ '/assets/images/auto/timeline.svg' | relative_url }}" alt="新能源汽车百年发展时间线">
+    <figcaption>TIMELINE // 从1890s 电动车到2030s 的未定之天</figcaption>
+  </figure>
+
+  <div class="lab-h3 academy-h">专题章节<em>CURRICULUM · {{ chapters.size }} CHAPTERS</em></div>
+  <div class="tx-grid academy-grid">
+    {%- for post in chapters -%}
+    <a class="tx-card holo-card hud-frame reveal" href="{{ post.url | relative_url }}" data-tilt-max="5" data-cursor="READ">
+      <div class="tx-top">
+        <span class="tx-num">CH-{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>
+        <span class="tx-cat">汽车</span>
+      </div>
+      <h2 class="tx-title">{{ post.title }}</h2>
+      <p class="tx-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 72 }}</p>
+      <div class="tx-bottom">
+        <span class="tx-tag">{{ post.subtitle | default: "新能源专题" }}</span>
+        <span class="tx-meta">{{ post.date | date: "%Y.%m.%d" }}</span>
+      </div>
+    </a>
+    {%- endfor -%}
+  </div>
+
+  <div class="lab-h3 academy-h">外链精选<em>EXTERNAL LIBRARY · 数据与优质讲解</em></div>
+  <div class="lab-grid">
+    <div class="exhibit hud-frame holo-card reveal">
+      <div class="exhibit-head"><span class="badge badge-cyan">OFFICIAL DATA</span>
+        <h2 class="exhibit-title">官方数据<em>看行业先看口径</em></h2></div>
+      <ul class="link-list">
+        <li><a href="http://www.caam.org.cn/" target="_blank" rel="noopener" data-cursor="OPEN">中汽协 CAAM · 产销月报<span>渗透率与结构的第一手口径</span></a></li>
+        <li><a href="https://www.miit.gov.cn/" target="_blank" rel="noopener" data-cursor="OPEN">工信部 · 公告与政策<span>车型目录、双积分、法规原文</span></a></li>
+        <li><a href="https://www.iea.org/topics/electric-vehicles" target="_blank" rel="noopener" data-cursor="OPEN">IEA 电动汽车专题<span>Global EV Outlook 与全球数据</span></a></li>
+        <li><a href="http://www.cpcaauto.com/" target="_blank" rel="noopener" data-cursor="OPEN">乘联会 CPCA<span>零售/批发分项数据</span></a></li>
+      </ul>
+    </div>
+
+    <div class="exhibit hud-frame holo-card reveal">
+      <div class="exhibit-head"><span class="badge badge-emerald">CN MEDIA</span>
+        <h2 class="exhibit-title">中文媒体<em>产业一线的报道</em></h2></div>
+      <ul class="link-list">
+        <li><a href="https://www.chedongxi.com/" target="_blank" rel="noopener" data-cursor="OPEN">车东西<span>产业链与技术深度报道</span></a></li>
+        <li><a href="https://www.42how.com/" target="_blank" rel="noopener" data-cursor="OPEN">42号车库<span>产品与技术评测</span></a></li>
+        <li><a href="https://www.d1ev.com/" target="_blank" rel="noopener" data-cursor="OPEN">第一电动网<span>新能源垂直资讯与充电数据</span></a></li>
+      </ul>
+    </div>
+
+    <div class="exhibit hud-frame holo-card reveal">
+      <div class="exhibit-head"><span class="badge badge-violet">GLOBAL</span>
+        <h2 class="exhibit-title">国际视角<em>海外市场与能源转型</em></h2></div>
+      <ul class="link-list">
+        <li><a href="https://insideevs.com/" target="_blank" rel="noopener" data-cursor="OPEN">InsideEVs<span>全球电动车新闻与评测</span></a></li>
+        <li><a href="https://electrek.co/" target="_blank" rel="noopener" data-cursor="OPEN">Electrek<span>特斯拉与电动化跟踪最快</span></a></li>
+        <li><a href="https://about.bnef.com/" target="_blank" rel="noopener" data-cursor="OPEN">BloombergNEF<span>能源转型研究与预测</span></a></li>
+      </ul>
+    </div>
+
+    <div class="exhibit hud-frame holo-card reveal">
+      <div class="exhibit-head"><span class="badge badge-amber">DEEP DIVES</span>
+        <h2 class="exhibit-title">技术深挖<em>拆解、原理与论文</em></h2></div>
+      <ul class="link-list">
+        <li><a href="https://batteryuniversity.com/" target="_blank" rel="noopener" data-cursor="OPEN">Battery University<span>电池原理的免费教科书</span></a></li>
+        <li><a href="https://www.youtube.com/@EngineeringExplained" target="_blank" rel="noopener" data-cursor="OPEN">Engineering Explained<span>动力学与电动化图解视频</span></a></li>
+        <li><a href="https://www.youtube.com/@MunroLive" target="_blank" rel="noopener" data-cursor="OPEN">Munro Live<span>整车与电池包拆解</span></a></li>
+        <li><a href="https://arxiv.org/abs/2212.10156" target="_blank" rel="noopener" data-cursor="OPEN">UniAD（端到端智驾论文）<span>CH4 技术栈的学术参照</span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class="lab-foot reveal">
+    <p class="lab-hint">
+      <span class="lab-hint-key">STUDY PROTOCOL</span>
+      建议节奏：每天一章 → 先做「自测三问」再对答案 → 完成章内实战（算续航、读参数表、拆财报）→
+      周末把八章串成一页笔记。读完你就有了一套看懂新能源汽车产业的完整坐标系。
+    </p>
+  </footer>
+</section>

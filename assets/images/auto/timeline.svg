@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" font-family="Segoe UI, Microsoft YaHei, sans-serif">
+  <rect width="1200" height="430" rx="14" fill="#070d18"/>
+  <rect x="1" y1="0" y="1" width="1198" height="428" rx="14" fill="none" stroke="rgba(46,242,162,0.3)" stroke-width="2"/>
+  <text x="40" y="52" fill="#2ef2a2" font-size="15" letter-spacing="5" font-family="Consolas, monospace">TIMELINE // 百年电动转向</text>
+  <line x1="40" y1="70" x2="1160" y2="70" stroke="rgba(46,242,162,0.25)"/>
+
+  <line x1="80" y1="240" x2="1120" y2="240" stroke="#e8f2ff" stroke-width="3" opacity="0.6"/>
+  <g fill="#2ef2a2">
+    <circle cx="80" cy="240" r="8"/><circle cx="253" cy="240" r="8"/><circle cx="426" cy="240" r="8"/>
+    <circle cx="600" cy="240" r="8"/><circle cx="773" cy="240" r="8"/><circle cx="946" cy="240" r="8"/><circle cx="1120" cy="240" r="8"/>
+  </g>
+  <g font-family="Consolas, monospace" font-size="14" fill="#ffb020" text-anchor="middle">
+    <text x="80" y="212">1890s</text><text x="253" y="212">1970s</text><text x="426" y="212">1997</text>
+    <text x="600" y="212">2012</text><text x="773" y="212">2020</text><text x="946" y="212">2024</text><text x="1120" y="212">2030?</text>
+  </g>
+  <g font-size="13" fill="#b6c8e0" text-anchor="middle">
+    <text x="80" y="286">电动车曾领先</text><text x="80" y="308">败给续航</text>
+    <text x="253" y="286">石油危机</text><text x="253" y="308">排放法规起</text>
+    <text x="426" y="286">普锐斯</text><text x="426" y="308">混动启蒙</text>
+    <text x="600" y="286">Model S</text><text x="600" y="308">电动复兴</text>
+    <text x="773" y="286">渗透率拐点</text><text x="773" y="308">中国爆发</text>
+    <text x="946" y="286">智能化竞争</text><text x="946" y="308">出海元年</text>
+    <text x="1120" y="286">固态/Robotaxi</text><text x="1120" y="308">未定之天</text>
+  </g>
+  <g font-size="13" fill="#6f86a6">
+    <text x="40" y="372">读法：每个节点都是“技术成熟度 × 政策 × 成本”三线交叉的产物——只看技术史会错过一半真相。</text>
+    <text x="40" y="400" fill="#2ef2a2" font-family="Consolas, monospace">KEY: 电池成本下降10x(2010-2024) 是所有故事的底层变量</text>
+  </g>
+</svg>
