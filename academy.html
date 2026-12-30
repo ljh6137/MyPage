@@ -1,6 +1,7 @@
 ---
 layout: default
 title: ACADEMY
+academy: true
 ---
 {%- assign chapters = site.posts | where_exp: "post", "post.categories contains '学习'" | reverse -%}
 {%- assign first_ch = chapters | first -%}
@@ -15,7 +16,7 @@ title: ACADEMY
     <p class="list-desc">
       想把 <b>LLM、Agent、Harness</b> 这三件事真正学明白：从「模型为什么会接话」讲到「智能体怎么干活」，
       再讲到「模型外面那层壳是怎么设计的」——九章课程，图解为主，通俗但不缩水。
-      每章遵循同一套结构：<b>本章坐标与要回答的问题 → 分节正文（含表格与图解）→ 本章小结 → 自测三问（附参考答案）→ 延伸阅读</b>，
+      每章遵循同一套结构：<b>本章坐标与要回答的问题 → 分节正文（含表格与图解）→ 实战（真实代码与案例）→ 本章小结 → 自测三问（附参考答案）→ 延伸阅读</b>，
       站点已有的长文（推理优化 / RAG / MCP）作为深水区交叉引用。
     </p>
     <div class="serial-meta-row">

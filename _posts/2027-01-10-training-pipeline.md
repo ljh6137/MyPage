@@ -82,6 +82,48 @@ SFT 教的是“标准答案”，但很多问题没有标准答案，只有“�
 
 于是完整的迭代循环长这样：**训练 → 评测（发现短板）→ 改数据/改提示 → 再训练**。驱动它的是评测，不是灵感——这也是为什么 C2 会放在“怎么用”之后而不是之前。
 
+## 实战：一条 SFT 数据，一个 LoRA 配置
+
+**例子一：SFT 数据真实长相。** 训练侧几乎都是这个 JSON 形状（messages 数组，角色三件套）：
+
+```json
+{
+  "messages": [
+    {"role": "system", "content": "你是澜城日报的编辑，回答书面、准确、不啰嗦。"},
+    {"role": "user", "content": "把这句口语改书面：今天雨好大，路都淹了。"},
+    {"role": "assistant", "content": "今日暴雨如注，城区多条道路出现积水。"}
+  ]
+}
+```
+
+注意 `system` 里放**角色与格式**，`user` 放任务，`assistant` 是你想要的**唯一标准答案**。一万个这样的样本，就能把 Base 模型掰成你想要的编辑。真实项目的来源组合通常是：人工精写 500 条打样 → 模型照着生成 → 人工筛掉 60% → 少量线上真实对话回流。
+
+**例子二：偏好对长什么样。** DPO 训练用的是“二选一”：
+
+```json
+{"prompt": "解释什么是过拟合",
+ "chosen": "过拟合就像学生把答案背得滚瓜烂熟，一换新题就不会——模型把训练数据记住了，而不是学会了规律。",
+ "rejected": "过拟合是指模型在训练集上表现好而在测试集上表现差的现象。"}
+```
+
+`chosen` 具体、有比喻；`rejected` 正确但干瘪——**偏好数据教的是“好”的标准，不是“对”的标准**。
+
+**例子三：十行 LoRA。** 不想全量微调时：
+
+```python
+from peft import LoraConfig, get_peft_model
+cfg = LoraConfig(
+    r=16,                 # 低秩秩：越小越省，表达力越低
+    lora_alpha=32,        # 缩放系数，常用 2r
+    lora_dropout=0.05,
+    target_modules=["q_proj", "k_proj", "v_proj", "o_proj"])
+model = get_peft_model(base_model, cfg)
+model.print_trainable_parameters()
+# 典型输出：trainable params: 0.1%~1% of total —— 一张消费级显卡就能训
+```
+
+训完保存的只有几个 MB 的适配器，换任务换适器，底座权重不动——这就是“改风格用微调”的标准姿势。
+
 ## 本章小结
 
 | 工序 | 数据 | 目标 | 产出 |

@@ -110,6 +110,63 @@ while not done and steps < MAX_STEPS and cost < BUDGET:
 
 三个设计细节值得抄作业：**测试由壳来跑**——把客观裁判握在壳手里，模型只负责解读结果；**完成判据是可执行的**（测试通过），不是模型自己说“我修好了”；**网络默认关闭**——修仓库不需要上网，砍掉一整类风险。权限模型相应分级：读文件全放开、写文件限工作副本、执行命令走白名单、网络与外发一律人工确认。**能力给到刚好够用，是 harness 设计的第一原则。**
 
+## 实战：50 行最小 harness（OpenAI 兼容接口）
+
+把全章压进一段可运行的骨架——**注释标出八组件各在哪几行**：
+
+```python
+import json, os, openai
+client = openai.OpenAI(api_key=os.environ["OPENAI_API_KEY"])
+
+SYSTEM = "你是运维助手。只用提供的工具；不确定就说不确定；任务完成即停止。"
+TOOLS = [{"type": "function", "function": {
+    "name": "read_file", "description": "读取工作副本内的文本文件",
+    "parameters": {"type": "object",
+                   "properties": {"path": {"type": "string"}},
+                   "required": ["path"]}}}]
+
+def trim(s, n=800):                                  # ② 上下文管理：裁剪
+    return s if len(s) <= n else s[:n] + "…[truncated]"
+
+def dispatch(name, args):                            # ③④ 工具运行时 + 权限
+    if name == "read_file" and not args["path"].startswith("/workspace/"):
+        return "DENIED: 只允许读取 /workspace 内的文件"
+    if name == "read_file":
+        try:
+            with open(args["path"], encoding="utf-8") as f:
+                return f.read()
+        except FileNotFoundError:
+            return "NOT_FOUND: 路径不存在，先用 list_files 确认"
+    return "UNKNOWN_TOOL"
+
+def run(task, max_steps=10):                         # ① Agent 循环 + ⑦ 预算
+    msgs = [{"role": "system", "content": SYSTEM},
+            {"role": "user", "content": task}]
+    trace = []                                       # ⑥ 可观测
+    for step in range(max_steps):
+        r = client.chat.completions.create(
+            model="gpt-4o-mini", messages=msgs, tools=TOOLS)
+        m = r.choices[0].message
+        trace.append({"step": step, "msg": m.model_dump()})
+        if not m.tool_calls:
+            return {"status": "done", "answer": m.content,   # 完成判据：模型收工
+                    "steps": step + 1, "trace": trace}
+        msgs.append(m)
+        for tc in m.tool_calls:
+            args = json.loads(tc.function.arguments or "{}")
+            out = dispatch(tc.function.name, args)
+            msgs.append({"role": "tool", "tool_call_id": tc.id,
+                         "content": trim(str(out))})
+    return {"status": "budget_out", "steps": max_steps, "trace": trace}
+
+print(run("读取 /workspace/report.md，用三句话总结"))
+# {"status": "done", "answer": "……", "steps": 3, "trace": [...]}
+```
+
+一次典型运行三步：读文件 → 总结 → 收工；如果文件不存在，你会看到 `NOT_FOUND` 回填后模型**换路**（先列目录）而不是瞎编——**这就是“错误是信息”落地的样子**。跑通之后，往下长的第一批功能按此顺序：工具白名单与危险确认 → 成本累计 → 断点续跑 → golden set 回归（C2）。
+
+**顺手加两刀（进阶）**：把 `max_steps` 换成 `cost_usd` 累计预算；把 `trace` 落成 JSONL 文件——这两行改动，就是从 demo 跨向工程的第一步。
+
 ## 本章小结
 
 | 你该记住的 | 一句话 |

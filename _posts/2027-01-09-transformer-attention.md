@@ -87,6 +87,36 @@ Transformer 的解法粗暴有效：既然上下文里每个词都可能影响�
 
 再往后是**稀疏与线性注意力**：只看相关的部分、或把复杂度压到接近线性，是下一代长上下文的主攻方向。读到这类论文时，判断标准始终是那两句话：**分数掉没掉？速度和缓存省没省？**
 
+## 实战：手推一次三词注意力
+
+别被公式唬住，拿三个词就能算一遍。为当前词「追」计算注意力（把维度简化成 d=2）：
+
+```text
+q      = [1, 1]                  # “追”要找什么
+k_猫   = [1, 0]   k_喜欢 = [0, 1]   k_追 = [1, 1]   # 各词的标签
+scores = q·k = [1, 1, 2]         # 点积：匹配度
+scaled = scores / sqrt(2) ≈ [0.71, 0.71, 1.41]   # 缩放
+weights = softmax(scaled) ≈ [0.25, 0.25, 0.50]   # 归一化的注意力预算
+```
+
+三个词各分到四分之一、四分之一、一半——「追」自己和「猫」都拿到了比「喜欢」更高的权重，语义上完全合理。**把上面的 [0.25, 0.25, 0.50] 乘上各自的 value 向量再相加，就是这一步的输出。**多头 = 并行做十几遍这样的计算，每遍用不同的 q/k/v 投影。
+
+想看真模型的注意力长什么样，两条路：
+
+```python
+# 路线一：transformers 直接拿权重
+from transformers import AutoTokenizer, AutoModelForCausalLM
+tok = AutoTokenizer.from_pretrained("gpt2")
+model = AutoModelForCausalLM.from_pretrained("gpt2", output_attentions=True)
+inputs = tok("The cat sat on the mat", return_tensors="pt")
+out = model(**inputs)
+print(out.attentions[-1].shape)   # (1, 头数, 序列长, 序列长) —— 最后一层的权重矩阵
+```
+
+路线二用 **BERTViz** 这类可视化库，能把多头、跨层的注意力画成交互图——调试“模型到底看了哪里”时非常直观。
+
+**一个能直接用的观察技巧**：把长文档的**关键约束放在开头或结尾**（lost in the middle 效应），把最新指令放在**最后一条消息**——这是“不用改代码就能提升长上下文表现”的第一招。
+
 ## 本章小结
 
 | 你该记住的 | 一句话 |

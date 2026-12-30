@@ -72,6 +72,36 @@ tags: LLM Agent 前沿
 
 三条路不互斥，更可能**叠加**：架构创新让规模更便宜，规模给具身提供底座，具身再反过来喂养世界模型。对学习者的启示反而很朴素——**原理层的东西（概率、注意力、对齐、循环、评测）保质期以年计；工具层的东西（某个框架、某个协议、某个榜单）保质期以月计**。把时间优先砸在原理上，工具随用随学；再加一条：**永远亲手搭一个最小系统**——读十篇 harness 文章，不如自己那二十行循环跑通一次。
 
+## 实战：搭一条自己的前沿情报流
+
+**例子一：15 行 arXiv 订阅器。** 新论文直接推到你面前，主题词随手改：
+
+```python
+import urllib.request, urllib.parse, xml.etree.ElementTree as ET
+
+q = urllib.parse.quote('all:"agent harness" OR all:"LLM agent"')
+url = ("http://export.arxiv.org/api/query?search_query=" + q +
+       "&sortBy=submittedDate&sortOrder=descending&max_results=5")
+xml = urllib.request.urlopen(url, timeout=20).read()
+ns = {"a": "http://www.w3.org/2005/Atom"}
+for e in ET.fromstring(xml).findall("a:entry", ns):
+    day = e.find("a:published", ns).text[:10]
+    title = " ".join(e.find("a:title", ns).text.split())
+    print(day, title)
+```
+
+每天早上跑一次，两分钟筛完标题——**筛标题 → 摘要 → 有必要的才读全文**，这个漏斗是跟住前沿的最小成本方案。
+
+**例子二：三层信息食谱。**
+
+| 层级 | 频率 | 吃什么 | 代表源 |
+| --- | --- | --- | --- |
+| 快餐 | 每天 5 分钟 | 实践者的一手更新 | Simon Willison、HF 论文页、官方 release notes |
+| 正餐 | 每周 1 次 | 深度综述与工程复盘 | Lilian Weng、Chip Huyen、Anthropic Engineering |
+| 硬菜 | 每月 1 次 | 精读 1~2 篇论文 + 复现 | arXiv 订阅器 + 开源实现 |
+
+**例子三：读论文的四步 SOP**（别从第一页逐字啃）：① 摘要 + 结论，判断“跟我有关吗”；② 只看图和表，理解它证明了什么；③ 找一篇高质量解读交叉验证；④ 有条件就跑开源实现——**跑通一次胜过读十遍**。读完把结论用两句话写进自己的笔记（试试用 LAB 的文字显微镜体检一下你的总结），能写清楚才算读懂。
+
 ## 本章小结
 
 | 你该记住的 | 一句话 |

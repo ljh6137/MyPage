@@ -92,6 +92,51 @@ tags: LLM 基础 推理
 
 日常盯的看板六件套：**TTFT p50/p95、tokens/s、队列深度、GPU 利用率、前缀缓存命中率、错误率**。记住一个反直觉的经验：**GPU 利用率 100% 未必是好事**——可能是 batch 太大导致 TTFT 恶化；利用率长期偏低则多半是队列或路由出了问题。
 
+## 实战：算一笔 KV Cache 的账，测一次真实速度
+
+**例子一：代入数字算显存。** 记住这一行，所有“长上下文为什么贵”的问题都能自己算：
+
+```text
+每 token 的 KV 缓存 = 层数 × KV头数 × 每头维度 × 2(K和V) × 每个元素字节数
+```
+
+以一个 80 层、8 个 KV 头、头维 128、fp16（2 字节）的模型为例：
+
+```text
+80 × 8 × 128 × 2 × 2 = 327,680 字节 ≈ 320 KB / token
+128K 上下文 → 320KB × 131,072 ≈ 40 GB
+```
+
+**一条长请求就能吃掉 40GB 显存**——这就是并发数上不去的数学原因，也是 GQA（A2 讲的共享 K/V）值钱的地方：KV 头从 8 降到 2，这笔账直接除以 4。
+
+**例子二：测你自己的首字速度。** 用 Hugging Face 的流式接口分别测 TTFT 和吞吐：
+
+```python
+import time
+from transformers import pipeline
+from transformers import TextIteratorStreamer
+from threading import Thread
+
+pipe = pipeline("text-generation", model="Qwen/Qwen2.5-1.5B-Instruct", device_map="auto")
+streamer = TextIteratorStreamer(pipe.tokenizer, skip_prompt=True)
+gen = dict(max_new_tokens=128, streamer=streamer)
+
+# 预热一次，把模型加载时间排除在外
+pipe("warm up", max_new_tokens=4)
+
+t0 = time.perf_counter()
+Thread(target=pipe, args=("写一首关于服务器机房的五言绝句",), kwargs=gen).start()
+ttft = None; n = 0
+for chunk in streamer:
+    n += 1
+    if ttft is None:
+        ttft = time.perf_counter() - t0
+        print(f"首 token 延迟 TTFT = {ttft:.2f}s")
+print(f"生成速度 ≈ {n/(time.perf_counter()-t0-ttft):.1f} tokens/s")
+```
+
+跑完你就有了自己机器的基准线。**改任何优化（量化、批处理、换模型）之后重跑一遍这两个数**，优化是真是假一测便知——这比读十篇“性能优化”文章都管用。
+
 ## 本章小结
 
 | 你该记住的 | 一句话 |

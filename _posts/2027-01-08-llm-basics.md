@@ -89,6 +89,37 @@ tags: LLM 基础
 
 场景选型可以抄这张作业：**学习实验**选小尺寸开源模型（一张消费级显卡能跑，改坏了不心疼）；**产品原型**直接用主流旗舰 API（先验证需求，别一上来自建）；**私有部署**选中等尺寸 + 量化（数据出不去的场景）；**深度推理**用推理模型但配好路由（简单问题别让它空想）。一条心法贯穿始终：**别追最新，追“够用、稳定、便宜”——模型换代半年一次，你的产品天天在跑。**
 
+## 实战：数一次 token，调一次温度
+
+**例子一：看看中文有多“贵”。**安装 `tiktoken`（OpenAI 的开源分词器），三行代码看清计费单位：
+
+```python
+import tiktoken
+enc = tiktoken.get_encoding("cl100k_base")
+for s in ["Hello world", "大语言模型", "大语言模型在预测下一个词"]:
+    print(f"{s:<18} -> {len(enc.encode(s))} tokens")
+```
+
+输出（数值随编码器略有差异）：`Hello world` 是 **2** 个 token；「大语言模型」五个字就切出 **3~5** 片；句子越长，中文的放大效应越明显。**经验值：1 个汉字 ≈ 1.5~2 个 token**。一篇 8000 字的中文稿，光输入就约 1.2~1.6 万 token——这就是“为什么中文 API 账单看着肉疼”的全部原因。
+
+**例子二：温度到底改了什么。**
+
+```python
+import openai
+client = openai.OpenAI()   # 需要环境变量 OPENAI_API_KEY
+prompt = "用一句话解释什么是注意力机制。"
+for t in (0.0, 1.0):
+    r = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=t, n=1)
+    print(f"temperature={t}: {r.choices[0].message.content}")
+```
+
+跑两轮你会看到：`temperature=0` 时两次几乎一字不差（适合抽取、分类、JSON 输出）；`temperature=1.0` 时每次换说法、换比喻（适合头脑风暴）。**温度不改变模型知道什么，只改变它敢偏离最可能答案多远**——把它当“即兴程度旋钮”，别当“聪明程度旋钮”。
+
+**例子三：账单心算。** 产品侧估成本的最小公式：`日成本 ≈ 日请求量 × (输入token × 输入单价 + 输出token × 输出单价)`。输入通常比输出便宜数倍，所以**省输入（裁剪提示、去冗余）比省输出更划算**——这条经验会一路贯穿到 B2 的上下文工程。
+
 ## 本章小结
 
 | 你该记住的 | 一句话 |

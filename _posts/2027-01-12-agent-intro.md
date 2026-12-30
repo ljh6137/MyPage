@@ -116,6 +116,61 @@ tags: LLM Agent
 
 上线前的检查清单，缺一条都别放量：**终止判据明确 · 步数与成本双预算 · 工具白名单与危险确认 · 失败重试有界且会换路 · 全量 trace 可回放 · golden set 回归 · 流式与超时处理 · 降级预案（模型挂了走备用）**。
 
+## 实战：一次完整的工具调用往返
+
+**例子一：看清楚“模型只是在填表”。** 下面是一次真实形状的往返（省略部分字段）：
+
+```json
+// ① 模型决定调工具（注意：它没有执行任何东西，只是输出这段 JSON）
+{"role": "assistant",
+ "tool_calls": [{"id": "call_01", "type": "function",
+   "function": {"name": "search_orders",
+                "arguments": "{\"customer\": \"深圳禾木餐饮\", \"limit\": 5}"}}]}
+
+// ② 宿主程序真正执行，把结果作为“工具消息”回填
+{"role": "tool", "tool_call_id": "call_01",
+ "content": "{\"orders\": [{\"id\": \"A1023\", \"status\": \"已签收\"}], \"total\": 1}"}
+
+// ③ 模型看到结果，用人话收尾
+{"role": "assistant", "content": "深圳禾木餐饮最近有 1 笔订单 A1023，已签收。"}
+```
+
+三行看完，工具调用就再无神秘：**模型出题、程序答题、模型总结**。
+
+**例子二：25 行 mini agent（带步数预算）。**
+
+```python
+import json, openai
+client = openai.OpenAI()
+TOOLS = [{"type": "function", "function": {
+    "name": "search_orders",
+    "description": "按客户名查询订单。客户名需与系统登记完全一致，查不到返回空数组。",
+    "parameters": {"type": "object",
+                   "properties": {"customer": {"type": "string"},
+                                  "limit": {"type": "integer", "default": 5}},
+                   "required": ["customer"]}}}]
+
+def run(user_msg, max_steps=8):
+    msgs = [{"role": "user", "content": user_msg}]
+    for _ in range(max_steps):                       # 步数预算：循环要有人管
+        r = client.chat.completions.create(model="gpt-4o-mini",
+                                           messages=msgs, tools=TOOLS)
+        m = r.choices[0].message
+        if not m.tool_calls:
+            return m.content                         # 模型收工
+        msgs.append(m)
+        for tc in m.tool_calls:
+            args = json.loads(tc.function.arguments or "{}")
+            result = fake_search(args)               # 换成你的真实函数
+            msgs.append({"role": "tool", "tool_call_id": tc.id,
+                         "content": json.dumps(result, ensure_ascii=False)})
+    return "已达步数上限，任务未完成——请人工介入"
+```
+
+注意最后那行返回：**“未完成也要有明确出口”**，这就是终止条件的最小心智模型。真实产品还会加：成本累计、错误重试上限、以及把每次循环写进 trace（B2）。
+
+**例子三：把工具描述当 API 文档写。** 对比一下——差的：`"查询订单"`（什么时候用？查不到返回什么？客户名格式？）；好的见上面 `TOOLS` 定义：**用途、约束、默认值、失败语义**四件齐全。工具调用失败率高的案例里，八成是描述问题，两成才是模型问题。
+
 ## 本章小结
 
 | 你该记住的 | 一句话 |

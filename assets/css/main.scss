@@ -2849,3 +2849,36 @@ a.lab-rank-row:hover { background: var(--surface-hover); }
   letter-spacing: 0.04em;
   color: var(--muted);
 }
+// ============ ACADEMY BACKDROP // 学习空间专属背景 ============
+body.nhil-body[data-academy] {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(255, 176, 32, 0.11), transparent 42%),
+    radial-gradient(circle at 86% 26%, rgba(46, 242, 162, 0.085), transparent 44%),
+    radial-gradient(circle at 50% 96%, rgba(157, 92, 255, 0.07), transparent 48%),
+    var(--bg);
+}
+[data-theme="light"] body.nhil-body[data-academy] {
+  background:
+    radial-gradient(circle at 14% 10%, rgba(184, 106, 0, 0.10), transparent 44%),
+    radial-gradient(circle at 86% 26%, rgba(0, 138, 92, 0.08), transparent 46%),
+    radial-gradient(circle at 50% 96%, rgba(107, 56, 212, 0.06), transparent 50%),
+    var(--bg);
+}
+/* 蓝图式方格纸：主格 + 细格，像工程笔记/教学讲义 */
+[data-academy] .hud-grid {
+  background-image:
+    linear-gradient(rgba(255, 176, 32, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 176, 32, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(56, 232, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 232, 255, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px, 56px 56px, 14px 14px, 14px 14px;
+}
+[data-theme="light"] [data-academy] .hud-grid {
+  background-image:
+    linear-gradient(rgba(184, 106, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 106, 0, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(0, 102, 204, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 102, 204, 0.05) 1px, transparent 1px);
+}
+/* 学习页的扫描线更淡，减少干扰 */
+[data-academy] .hud-scanlines { opacity: 0.5; }
