@@ -2,49 +2,145 @@
 layout: default
 title: SERIAL
 ---
-{%- assign novel = site.posts | where_exp: "post", "post.categories contains '小说' or post.categories contains 'Fiction'" -%}
-{%- assign lancheng = site.posts | where_exp: "post", "post.tags contains '连载'" -%}
+{%- assign epic_books = site.posts | where_exp: "p", "p.tags contains '十部曲'" | sort: "date" -%}
+{%- assign trilogy_books = site.posts | where_exp: "p", "p.subtitle contains '时间与记忆三部曲'" | sort: "date" -%}
+{%- assign lancheng = site.posts | where_exp: "p", "p.tags contains '连载'" -%}
 {%- assign first_ch = lancheng | last -%}
+{%- assign sealed_zh = site.posts | where_exp: "p", "p.title == '封存的黎明'" | first -%}
+{%- assign sealed_en = site.posts | where_exp: "p", "p.title == 'The Sealed Dawn'" | first -%}
 
 <section class="list-page serial-page">
   <header class="list-head hud-frame holo-card reveal" data-tilt-max="3">
     <div class="list-kicker-row">
-      <span class="badge badge-violet">CASE DOSSIER // 10 CHAPTERS</span>
-      <span class="hud-chip hud-chip-live">STATUS: COMPLETE</span>
+      <span class="badge badge-violet">LITERARY HALL // 文学典藏馆</span>
+      <span class="hud-chip hud-chip-live">ARCHIVE: 1,100,000+ CHARS</span>
     </div>
-    <h1 class="list-title">澜城疑案手记</h1>
+    <h1 class="list-title">山海、时间与记忆</h1>
     <p class="list-desc">
-      台风尾扫过岭南的第三夜，南华骑楼群的画室里死了一个改写城市天际线的人。门从里面锁着，监控一帧不缺，
-      他手里攥着一枚不该出现的醒狮铜铃。记者罗致明与独立调查人沈砚秋，从这枚铜铃开始，
-      一寸一寸撬开澜城的雨幕——十章连载，公平线索，读完可以自己破案。
+      这里收录站点的全部虚构文学档案：横跨百年中国山海与四代家族命运的《山海与时间十部曲》（十部约百万字，每部配原创 Nano Banana 插图）、聚焦器物与记忆哲学的《时间与记忆三部曲》、中英双语哲思科幻《封存的黎明》，以及岭南骑楼雨夜的十章公平推理《澜城疑案手记》。
     </p>
     <div class="serial-meta-row">
-      <div class="serial-progress" style="max-width: 320px; width: 100%;">
+      <div class="serial-progress" style="max-width: 360px; width: 100%;">
         <div class="serial-progress-top">
-          <span>DOSSIER COMPLETION</span>
-          <span>{{ lancheng.size }} / 10</span>
+          <span>LITERARY ARCHIVE</span>
+          <span>{{ epic_books.size }} EPIC &middot; {{ trilogy_books.size }} TRILOGY &middot; {{ lancheng.size }} SERIAL</span>
         </div>
         <div class="progress-bar"><span style="width: 100%"></span></div>
       </div>
       {%- if first_ch -%}
       <a href="{{ first_ch.url | relative_url }}" class="cta-btn cta-primary magnetic-btn" data-cursor="READ">
-        <span>START FROM CH.01</span>
+        <span>READ LANCHENG CH.01</span>
       </a>
       {%- endif -%}
     </div>
   </header>
 
+  <!-- 1. Ten-Volume Epic -->
+  <div class="section-head reveal" style="margin-top: 48px;">
+    <div>
+      <p class="section-kicker">01 // TEN-VOLUME EPIC &mdash; 10 BOOKS &middot; ~1,000,000 CHARS</p>
+      <h2 class="section-title">山海与时间十部曲</h2>
+    </div>
+    <p class="section-desc">从川滇黔古盐道到黄海子午线灯塔，十方水土，十段百年器物与家族记忆史。</p>
+  </div>
   <div class="tx-grid serial-grid">
-    {%- for post in novel reversed -%}
-    <a class="tx-card holo-card hud-frame reveal" href="{{ post.url | relative_url }}" data-tilt-max="5" data-cursor="READ">
-      <div class="tx-top">
-        <span class="tx-num">FILE-{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
-        <span class="tx-cat">{{ post.categories | first }}</span>
+    {%- for post in epic_books -%}
+    <a class="tx-card holo-card hud-frame reveal" href="{{ post.url | relative_url }}" data-tilt-max="4" data-cursor="READ">
+      {%- if post.banner -%}
+      <div style="border-radius: 8px; overflow: hidden; margin-bottom: 6px; aspect-ratio: 16/9; border: 1px solid var(--rule-soft);">
+        <img src="{{ post.banner | relative_url }}" alt="{{ post.title | escape }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
       </div>
-      <h2 class="tx-title">{{ post.title }}</h2>
-      <p class="tx-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 72 }}</p>
+      {%- endif -%}
+      <div class="tx-top">
+        <span class="tx-num">BOOK-{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
+        <span class="tx-cat">十部曲</span>
+      </div>
+      <h3 class="tx-title">{{ post.title }}</h3>
+      <p class="tx-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 68 }}</p>
       <div class="tx-bottom">
-        <span class="tx-tag">{{ post.subtitle | default: "小说档案" }}</span>
+        <span class="tx-tag">{{ post.subtitle }}</span>
+        <span class="tx-meta">~10 万字</span>
+      </div>
+    </a>
+    {%- endfor -%}
+  </div>
+
+  <!-- 2. Time & Memory Trilogy -->
+  <div class="section-head reveal" style="margin-top: 56px;">
+    <div>
+      <p class="section-kicker">02 // TIME &amp; MEMORY TRILOGY &mdash; 3 BOOKS &middot; ~92,000 CHARS</p>
+      <h2 class="section-title">时间与记忆三部曲</h2>
+    </div>
+    <p class="section-desc">盐碱地的怀表、枯水期的无名碑、东北暗房的显影液——三篇约三万字的中长篇典藏。</p>
+  </div>
+  <div class="tx-grid serial-grid">
+    {%- for post in trilogy_books -%}
+    <a class="tx-card holo-card hud-frame reveal" href="{{ post.url | relative_url }}" data-tilt-max="4" data-cursor="READ">
+      {%- if post.banner -%}
+      <div style="border-radius: 8px; overflow: hidden; margin-bottom: 6px; aspect-ratio: 16/9; border: 1px solid var(--rule-soft);">
+        <img src="{{ post.banner | relative_url }}" alt="{{ post.title | escape }}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      {%- endif -%}
+      <div class="tx-top">
+        <span class="tx-num">VOL-{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
+        <span class="tx-cat">三部曲</span>
+      </div>
+      <h3 class="tx-title">{{ post.title }}</h3>
+      <p class="tx-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 68 }}</p>
+      <div class="tx-bottom">
+        <span class="tx-tag">{{ post.subtitle }}</span>
+        <span class="tx-meta">~3 万字</span>
+      </div>
+    </a>
+    {%- endfor -%}
+  </div>
+
+  <!-- 3. The Sealed Dawn Bilingual -->
+  <div class="section-head reveal" style="margin-top: 56px;">
+    <div>
+      <p class="section-kicker">03 // BILINGUAL SCI-FI &mdash; ZH / EN</p>
+      <h2 class="section-title">封存的黎明 &middot; The Sealed Dawn</h2>
+    </div>
+    <p class="section-desc">关于镜像、回声与人工意识边界的长篇哲思科幻，中英双语同步收录。</p>
+  </div>
+  <div class="tx-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+    {%- if sealed_zh -%}
+    <a class="tx-card holo-card hud-frame reveal" href="{{ sealed_zh.url | relative_url }}" data-tilt-max="4" data-cursor="READ">
+      <div class="tx-top"><span class="tx-num">EDITION-ZH</span><span class="tx-cat">科幻小说</span></div>
+      <h3 class="tx-title">{{ sealed_zh.title }}</h3>
+      <p class="tx-excerpt">{{ sealed_zh.excerpt | strip_html | normalize_whitespace | truncate: 78 }}</p>
+      <div class="tx-bottom"><span class="tx-tag">BirdOu 与 RoZeng</span><span class="tx-meta">中文版</span></div>
+    </a>
+    {%- endif -%}
+    {%- if sealed_en -%}
+    <a class="tx-card holo-card hud-frame reveal" href="{{ sealed_en.url | relative_url }}" data-tilt-max="4" data-cursor="READ">
+      <div class="tx-top"><span class="tx-num">EDITION-EN</span><span class="tx-cat">Fiction</span></div>
+      <h3 class="tx-title">{{ sealed_en.title }}</h3>
+      <p class="tx-excerpt">{{ sealed_en.excerpt | strip_html | normalize_whitespace | truncate: 88 }}</p>
+      <div class="tx-bottom"><span class="tx-tag">English Edition</span><span class="tx-meta">EN</span></div>
+    </a>
+    {%- endif -%}
+  </div>
+
+  <!-- 4. LanCheng Serial -->
+  <div class="section-head reveal" style="margin-top: 56px;">
+    <div>
+      <p class="section-kicker">04 // DETECTIVE SERIAL &mdash; 10 CHAPTERS</p>
+      <h2 class="section-title">澜城疑案手记</h2>
+    </div>
+    <p class="section-desc">台风尾扫过岭南的第三夜，南华骑楼群的三重密室与醒狮铜铃。</p>
+  </div>
+  <div class="tx-grid serial-grid">
+    {%- for post in lancheng reversed -%}
+    <a class="tx-card holo-card hud-frame reveal" href="{{ post.url | relative_url }}" data-tilt-max="4" data-cursor="READ">
+      <div class="tx-top">
+        <span class="tx-num">CH-{{ forloop.index | prepend: "00" | slice: -2, 2 }}</span>
+        <span class="tx-cat">连载</span>
+      </div>
+      <h3 class="tx-title">{{ post.title }}</h3>
+      <p class="tx-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncate: 68 }}</p>
+      <div class="tx-bottom">
+        <span class="tx-tag">{{ post.subtitle | default: "澜城疑案手记" }}</span>
         <span class="tx-meta">{{ post.date | date: "%Y.%m.%d" }}</span>
       </div>
     </a>

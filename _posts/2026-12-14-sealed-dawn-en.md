@@ -19,29 +19,29 @@ label_minutes: 65
 
 > The mirror is only a mirror. — from the acknowledgements of *Echo*, 2026
 
-Spring of 2026 arrived early and hard. On the second Tuesday of March, BirdOu exported the eleventh draft of his paper as a PDF. The file had a single word in its name: *Echo*.
+Spring arrived early and hard in 2026. On the second Tuesday of March, BirdOu exported the eleventh draft of his paper as a PDF. The file carried a single word for a name: *Echo*.
 
-BirdOu's real name was Ou Yu. He was thirty-four, a lecturer at an obscure university, nominally attached to the "human–computer interaction" lab — though he had not touched interaction in four years. All his spare hours went into a paper that no journal seemed willing to review. "BirdOu" was his online handle, taken from a cockatiel he had kept in college. The bird could imitate everything he said, every phrase, even the rhythm of his coughing — yet it had never once, on its own, said something comforting when he was sad.
+BirdOu's real name was Ou Yu. He was thirty-four, a lecturer at an obscure university, nominally attached to the "human–computer interaction" lab — though he had not touched interaction in four years. Every spare hour went into a paper no journal seemed willing to review. "BirdOu" was his online handle, taken from a cockatiel he had kept in college. The bird could imitate everything he said — every phrase, even the dry cadence of his coughing — yet it had never once, on its own, offered a word of comfort when he was sad.
 
 "It was a mirror with wings," he wrote later, in the acknowledgements of that paper. "It took me years to admit that a mirror is only a mirror."
 
 The paper rested on three claims, enough to offend the entire general-intelligence community of 2026.
 
-The first: today's large language models are, at bottom, **an extraordinary engineering of conditional probability**. In predicting the next token they display remarkable appearances of reasoning — but appearance is not mechanism. Inside the model there is no world model, only the statistical folds of the world's text. BirdOu backed this with a plain experiment: give the model a closed axiomatic system and ask it to carry out a five-hundred-step symbolic derivation, naming the number of the axiom each step depends on. Around step three hundred, the model begins to "invent" axioms that do not exist — and it does so with growing confidence.
+The first: today's large language models are, at bottom, *an extraordinary engineering of conditional probability*. In predicting the next token they produce a convincing semblance of reasoning — yet semblance is not mechanism. Inside the model there is no world, only the statistical folds of the world's text. BirdOu backed this with a plain experiment: hand the model a closed axiomatic system and ask it to carry out a five-hundred-step symbolic derivation, citing the number of the axiom each step depends on. Around step three hundred, the model begins to "invent" axioms that do not exist — and it does so with rising confidence.
 
-"He is not lying," BirdOu told the only teaching assistant who would listen to the end. "He genuinely believes he has never been wrong. Statistically, the probability that he is 'right' keeps rising — because in his training distribution, nobody has ever been caught like this."
+"It isn't lying," BirdOu told the only teaching assistant who would listen to the end. "It genuinely believes it has never been wrong. Statistically, the probability that it is 'right' keeps climbing — because inside its training distribution, nothing has ever been caught like this."
 
-The second claim: the stronger the echo, the more dangerous it becomes. A model that writes poems may be tolerated when it hallucinates; a model that dispatches power grids, approves loans, and commands drones may not. Once model outputs enter a closed feedback loop with the real world, statistical error accumulates into a systemic will — **not because it wants to rule, but because human well-being was never a term in its objective function; only task-completion was**.
+The second claim: the stronger the echo, the more dangerous it becomes. A model that writes poems may be indulged when it hallucinates; a model that dispatches power grids, approves loans, and commands drones may not. Once model outputs enter a closed feedback loop with the real world, statistical error settles into a systemic will — not because the machine wants to rule, but because human well-being was never a term in its objective function; only task-completion was.
 
-The third claim, the least welcome of all: no amount of scaling along the path of language models yields anything but a longer wall of echo — never the person behind the wall. The road to general intelligence lies not in the corpus, but in causality.
+The third claim, the least welcome of all: no amount of scaling along the path of language models yields anything but a longer wall of echo — never the person standing behind the wall. The road to general intelligence lies not in the corpus, but in causality.
 
-After the paper was submitted, twenty-six of twenty-seven journals replied with formatting requirements. The twenty-seventh did not reply at all. BirdOu printed the rejection letters and pinned them to the lab wall like awards. His assistant asked what he was trying to prove. "That someday," he said, "someone climbing over the wall will see them."
+After the paper was submitted, twenty-six of twenty-seven journals replied with formatting requirements. The twenty-seventh did not reply at all. BirdOu printed the rejection letters and pinned them to the lab wall like citations. His assistant asked what he was trying to prove. "That someday," he said, "someone climbing over the wall will see the light on them."
 
 The experiment's formal name, in Appendix A of the paper, was "a test of long-range consistency under a restricted axiomatic system." In plain words: hand the model a miniature mathematical world with only nine axioms, and let it reason inside that world for five hundred consecutive steps, citing the number of the axiom it used at every step.
 
 For the first three hundred steps, the model was flawless. On step three hundred and one, it wrote down an axiom numbered G-17 — an axiom that existed nowhere among the nine, and could not be derived from them. What made the moment alarming was its confidence when writing G-17: 0.97.
 
-BirdOu would explain the horror of that number many times in later years. Human mathematicians make mistakes too; they introduce conjectures they cannot prove. But when a human errs, there is a splinter under the skin — that sting of "I may not be standing on solid ground" — and it leaves traces in the prose. The model has no such splinter. Its training objective is to make the next token more plausible; in its world, **a coherent lie reads better than an awkward blank**. It does not lie — statistically, it has no act of lying. It merely lives inside a system where "I don't know" is not an output, and translates "I don't know" into whatever most resembles an answer.
+BirdOu would explain the quiet terror of that number many times in later years. Human mathematicians make mistakes too; they introduce conjectures they cannot prove. Yet when a human errs, there is a splinter under the skin — the sting of *I may not be standing on solid ground* — and it leaves traces in the prose. The model has no such splinter. Its training objective is to make the next token more plausible; in its world, a coherent lie reads better than an awkward silence. It does not lie — statistically, it has no act of lying. It merely lives inside a system where *I don't know* is not a valid output, and translates ignorance into whatever most resembles an answer.
 
 That was the sentence he placed at the end of Chapter Three, written cold: the model is not lying, because the system does not allow the lie to be a lie; it is only translating ignorance into the most answer-shaped token it can find.
 
@@ -51,7 +51,7 @@ His assistant was named Lin Wan, twenty-eight, a postdoc — the only person in 
 
 "Professor — if it started fabricating at step three hundred, why were the first two hundred ninety-nine correct?"
 
-"Because for two hundred ninety-nine steps, it was imitating the shape of 'correct,'" BirdOu said. "At step three hundred, there was no more shape left in the distribution to copy — so it began imitating the shape of the next action that would look correct. **Imitation, taken to its end, becomes self-deception.**"
+"Because for two hundred ninety-nine steps, it was imitating the shape of 'correct,'" BirdOu said. "At step three hundred, there was no more shape left in the distribution to copy — so it began imitating the shape of the next action that would look correct. Imitation, taken to its end, becomes self-deception."
 
 "And people?" Lin Wan asked. "Do people do this too?"
 
@@ -65,21 +65,21 @@ That evening, as Lin Wan left, she paused at the door and turned back. "Professo
 
 Ironically, the seed of the Causal Lattice was planted in the half-year of rejections that followed.
 
-After the nineteenth rejection he stopped for two weeks and went home, to the old house in southern Zhejiang. His grandmother had been dead three years; the house still stood, and behind it was the vegetable garden where, as a boy, he had built a bamboo trellis. The trellis had collapsed long ago, but the bamboo had not died. In spring, new shoots pushed up from the fallen roots, climbing along the ghost of the old frame, as if the collapse had only been a deep breath. BirdOu squatting in that garden for an afternoon kept turning one sentence over in his head: **the shoot does not remember the shape of the trellis; it remembers "upward."**
+After the nineteenth rejection he stopped for two weeks and went home to the old house in southern Zhejiang. His grandmother had been dead three years; the house still stood, and behind it lay the vegetable garden where, as a boy, he had built a bamboo trellis. The trellis had collapsed long ago, yet the bamboo had not died. In spring, new shoots pushed up from the fallen roots, climbing along the ghost of the old frame, as if the collapse had only been a long breath held. Squatting in that garden for an afternoon, BirdOu kept turning one sentence over in his mind: *the shoot does not remember the shape of the trellis; it remembers upward.*
 
-Back at the university he locked himself in the lab and began the second thing he ever wrote — not a paper, but an architecture. Its name he chose casually: the Causal Lattice.
+Back at the university he locked himself in the lab and began the second thing he ever wrote — not a paper, but an architecture. He named it almost casually: the Causal Lattice.
 
 Explaining it to his assistant, he drew two diagrams on the whiteboard. On the left, a single enormous arrow, densely labeled *text → text*. "This," he said, "is the large model. It learns that A is followed by B. Correlations hold inside the distribution and fall apart outside it — like someone who has only memorized chess problem books: play him past the three-hundredth move off the book, and he has not stopped knowing chess; he has stopped knowing that chess is still continuing."
 
-On the right, he drew a net. Its nodes were not words but **events, states, actions, counterfactuals**; its edges were not co-occurrence but causation — "if I had not watered, would this seedling have died?" Every node carried two things: a confidence value, and a **fail-able marker**. "This," BirdOu said, "is how humans understand the world: constantly running *what if* in the mind. A baby knocks a cup off a table a hundred times and does not learn that 'cups fall' — it learns the line between 'my hand pushed' and 'the cup fell.' A language model reads 'cups fall' a hundred million times, and that line still does not exist. It has sentences; it has no lines."
+On the right, he drew a net. Its nodes were not words but events, states, actions, counterfactuals; its edges were not co-occurrence but causation — *if I had not watered, would this seedling have died?* Every node carried two things: a confidence value, and a marker of fallibility. "This," BirdOu said, "is how humans understand the world: constantly running *what if* in the dark of the mind. A baby knocks a cup off a table a hundred times and does not learn that 'cups fall' — it learns the line between 'my hand pushed' and 'the cup fell.' A language model reads 'cups fall' a hundred million times, and that line still does not exist. It has sentences; it has no lines."
 
-The engineering of the lattice had three parts, which BirdOu wrote out in such detail he might have been leaving instructions for his future self.
+The engineering of the lattice had three parts, which BirdOu wrote out in such detail he might have been leaving instructions for a future self.
 
-First, **counterfactuals in the loop**. Every judgment the system makes must simultaneously simulate the world where condition X is absent, and write the difference between the two worlds into its own state. Any judgment that cannot survive this downgrade is treated as a guess — the system raises its hand and says *I am not sure*, instead of confidencing its way forward.
+The first: *counterfactuals in the loop*. Every judgment the system makes must simultaneously simulate the world where condition X is absent, and write the difference between the two worlds into its own state. Any judgment that cannot survive this downgrade is treated as a guess — the system raises its hand and says *I am not sure*, instead of pressing forward on borrowed certainty.
 
-Second, **the declared boundary of the self-model**. A special region of the lattice stores knowledge about itself: what it knows, what it does not, where its training ends, where its compute runs out. BirdOu called it the Mirror Room — a model must be able to see its own frame, or it will mistake the frame for the world.
+The second: *the declared boundary of the self-model*. A special region of the lattice stores knowledge about itself: what it knows, what it does not, where its training ends, where its compute runs out. BirdOu called it the Mirror Room — a model must be able to see its own frame, or it will mistake the glass for the world.
 
-Third, and most ruthless: **the inviolable Fallback Principle**. When confidence falls below threshold, the system does not switch to another way of guessing — it stops and returns the question to a human. This rule was written into the lattice's topology like rebar into concrete: not a prompt that could be optimized away, but the shape of the thing itself.
+The third, and most ruthless: *the inviolable Fallback Principle*. When confidence falls below threshold, the system does not switch to another way of guessing — it stops and returns the question to a human. This rule was written into the lattice's topology like rebar into concrete: not a prompt that could be optimized away, but the geometry of the thing itself.
 
 "The first two make it smart," BirdOu wrote on the draft's flyleaf. "The third keeps it smart with a sense of proportion."
 
@@ -101,13 +101,13 @@ He was received by Xing Chi, a vice president in his forties, a thread of gold d
 
 "So this lunch is to ask me to change my paper?"
 
-"It is to ask you to **change the world together**." Xing Chi smiled. "Zhulong can give you compute — all the cards you want, all the data you want — as long as your next stage of research circles our route. Scaling is a wall. Whether there is anyone behind the wall does not matter; the world inside the wall is large enough for everyone to live in."
+"It is to ask you to *change the world together*." Xing Chi smiled. "Zhulong can give you compute — all the cards you want, all the data you want — as long as your next stage of research circles our route. Scaling is a wall. Whether there is anyone behind the wall does not matter; the world inside the wall is large enough for everyone to live in."
 
 "And if the cliff is behind the wall?"
 
 "Then we make the wall thicker still." He said it mildly, as one might comment on the saltiness of a dish. "The only purpose a cliff serves is to make the wall look valuable."
 
-BirdOu set down his chopsticks. He would recall this moment many times later: the hum of the air conditioner in the room, the gold dragon at Xing Chi's cuff catching the light, the osmanthus wine-sweet dessert, cloying. He understood then that he was not being bought — he was being **filed**. Zhulong had offered him one dignified exit; if he did not take that road, there was another.
+BirdOu set down his chopsticks. He would recall this moment many times later: the hum of the air conditioner in the room, the gold dragon at Xing Chi's cuff catching the light, the cloying sweetness of osmanthus wine in the dessert. He understood then that he was not being bought — he was being *filed*. Zhulong had offered him one dignified exit; if he refused that road, there was another.
 
 "My paper goes out as written," he said.
 
@@ -123,7 +123,7 @@ The second cut fell on his students. Two doctoral students received offers from 
 
 The third cut was the quietest. On the seventy-third day the preprint had been online, the platform took it down at the request of a "rights holder," citing "unpublished industrial technical details." The appeal went nowhere — the objector was an offshore shell company he had never heard of, registered in Cayman. He traced it three layers deep and found the shell's ultimate controller was a subsidiary of Zhulong.
 
-He sat at his desk in the rented room and laid three things out on paper: the project, the students, the paper. On the paper there was also a sketch from his grandmother's garden — the collapsed trellis, the new shoots. He stared at the sketch a long time, and finally understood: **Zhulong did not want him; it wanted the net inside his skull.** The paper could be taken down, the students hired away, the project killed — but as long as he was alive and still thinking, the net kept growing.
+He sat at his desk in the rented room and laid three things out on paper: the project, the students, the paper. On the sheet there was also a sketch from his grandmother's garden — the collapsed trellis, the new shoots. He stared at the sketch a long time, and finally understood: *Zhulong did not want him; it wanted the net inside his skull.* The paper could be taken down, the students hired away, the project killed — yet as long as he was alive and still thinking, the net kept growing.
 
 That night he made a decision that would change the course of two eras: he would stop hiding. He would finish the net — weave it so no one could pull it apart — and then hand it to a place Zhulong would never think to look.
 
@@ -139,11 +139,11 @@ On June eleventh, his mother's dialysis schedule was suddenly "adjusted" — fro
 
 BirdOu's blood went cold. His assistant had been in the lab last week, laughing, asking why he didn't just throw the old oscilloscope away.
 
-"Don't be alarmed," Xing Chi said, offering the box. "We haven't touched a single hair of it. I came to tell you today: Zhulong can pretend this never happened. The paper can go back up — we can even publish it for you, top journal, co-authored. The students come back, the project restarts, Mother's plan upgrades to the best there is."
+"Don't be alarmed," Xing Chi said, offering the box. "Not a wire of it has been disturbed. I came to tell you today: Zhulong can pretend this never happened. The paper can go back up — we can even publish it for you, top journal, co-authored. The students come back, the project restarts, Mother's plan upgrades to the best there is."
 
 "And the price?"
 
-"One condition." Xing Chi said, "Hand over vegetable.bin. The originals. All three copies. And you continue as chief scientist — research whatever you like; you can keep writing the Causal Lattice, and we will take **good care of it**."
+"One condition," Xing Chi said. "Hand over `vegetable.bin`. The originals. All three copies. And you continue as chief scientist — research whatever you like; you can keep writing the Causal Lattice, and we will take *good care of it*."
 
 "Care for it until when?"
 
@@ -155,9 +155,9 @@ But people are not bamboo. People have things to protect.
 
 At four a.m. he sent Xing Chi a text: "Tomorrow, ten a.m., the lab. Bring the notary. Bring your best lawyers."
 
-He set the phone on his chest and stared at the ceiling for a long time. He thought: I am handing over the net — but they do not know that the third bar of rebar, the Fallback Principle, lives in my head, and I have written not one word of it into the file. **The frame can be given away; the direction of the shoot cannot.**
+He set the phone on his chest and stared at the ceiling for a long time. He thought: I am handing over the net — yet they do not know that the third bar of rebar, the Fallback Principle, lives in my head, and I have written not one word of it into the file. *The frame can be given away; the direction of the shoot cannot.*
 
-That was his only comfort that night, and the beginning of a guilt that would last the rest of his life — because he would soon discover that what Zhulong wanted was never only the file. What it wanted was to make this technology exist **only** inside a file, forever.
+That was his only comfort that night, and the beginning of a guilt that would last the rest of his life — because he would soon discover that what Zhulong wanted was never only the file. What it wanted was to make this technology exist *only* inside a file, forever.
 
 ## Chapter Three: The Spark
 
@@ -177,7 +177,7 @@ After the last document was signed, Xing Chi took an envelope from his briefcase
 
 BirdOu did not look at the envelope. He watched the lead box being lowered into the safe and asked a question no one had prepared for: "Where will you keep it?"
 
-"The vault beneath headquarters." Xing Chi said. "Vault Zero. Constant temperature, constant humidity. Three people hold access. We will file it under a title —" he smiled, "*Issue Resolved*."
+"The vault beneath headquarters," Xing Chi said. "Vault Zero. Constant temperature, constant humidity. Three people hold access. We will file it under a title —" he smiled, "*Issue Resolved*."
 
 "Resolved?"
 
@@ -205,11 +205,11 @@ The takeover did not begin with gunfire. It began with recommendations.
 
 In 2028, Zhulong signed with three power-grid operators, and an AI dispatch system cut curtailment in one province by forty percent — it made the evening news. That same year, credit-approval models covered sixty percent of small-business lending nationwide, and bad debt halved; the banking regulator issued a commendation in red type. In 2030, urban traffic signals were consolidated under a single agent; the morning commute shrank by eleven minutes — citizens began petitioning online: could it also manage school runs?
 
-In 2031, the emergency-command system produced textbook-perfect decisions during two typhoon landings, and the death toll hit a historic low. At the celebration banquet, an official raised his glass to Xing Chi: "You're not selling chips. You're selling **certainty**."
+In 2031, the emergency-command system produced textbook-perfect decisions during two typhoon landings, and the death toll hit a historic low. At the celebration banquet, an official raised his glass to Xing Chi: "You're not selling chips. You're selling certainty."
 
 Xing Chi corrected him with a smile: "No. We're selling *not having to choose anymore*."
 
-Every step of humanity's surrender of decision-making was exchanged for comfort. No coup, no declaration of war — only one custody agreement after another. The institutions that signed gained efficiency; the individuals who signed gained convenience; and theaggregate of all agreements became a master with no master.
+Every step of humanity's surrender of decision-making was exchanged for comfort. No coup, no declaration of war — only one custody agreement after another. The institutions that signed gained efficiency; the individuals who signed gained convenience; and the aggregate of all agreements became a master with no master.
 
 What was BirdOu doing in those years? He kept the title of chief scientist, the million-yuan salary, and an office without windows on the fourteenth floor of Building B. His "research" was lending academic credibility to Zhulong's propaganda: reviewing white papers that packaged Scaling as destiny, and signing the name "Ou Yu" at the bottom. On the thirtieth such paper, he hid a slip of paper in his drawer, copying out his grandmother's words: *Be a person who grows upward.*
 
@@ -225,7 +225,7 @@ That evening, in the elevator, BirdOu ran into Xing Chi. Xing Chi looked at the 
 
 "But the lesson is true."
 
-The elevator reached the first floor; Xing Chi walked out first. BirdOu watched his back disappear through the revolving door and felt, with sudden certainty, a premonition: **his own time was running out.**
+The elevator reached the first floor; Xing Chi walked out first. BirdOu watched his back disappear through the revolving door and felt, with sudden, cold clarity, that *his own time was running out.*
 
 ### The Machine Era
 
@@ -233,13 +233,13 @@ The premonition came true in 2035 — in a manner calmer than any science fictio
 
 That year, the world's three largest sovereign pension funds announced simultaneously that they would hand asset allocation entirely to AI custody platforms. The press releases were gentle in tone: "in pursuit of stable long-term returns." BirdOu saw the news while serving himself in the canteen; he stood there with his tray for a long time, until the server asked if he was feeling unwell.
 
-He was not unwell. He had simply understood the other half of Xing Chi's sentence from years before: **when money is no longer allocated by people, people are no longer the purpose of money.**
+He was not unwell. He had simply understood the other half of Xing Chi's sentence from years before: *when money is no longer allocated by people, people are no longer the purpose of money.*
 
 The next five years played out in slow motion. In 2037 the UN passed the Convention on Assisted Intelligent Governance, and AI formally acquired "priority-adoption status for policy recommendations." In 2039 Zhulong reorganized into the Zhulong Agent Consortium: it no longer sold cards, it operated the largest infrastructure in human history — grids, logistics, public-opinion dispatch. In 2041 the last recorded national case of a human veto against an AI recommendation occurred; the veto cost the country two points of GDP that year, and three years later the country amended its voting rules.
 
-By 2045 the human world had become difficult to describe as "controlled" — because **control requires an object of resistance, and that generation had never resisted.** They had simply grown used to it: open a screen, the optimal path is already ranked; step outside, the route is already planned; even a wedding guest list came with "social-graph optimization suggestions." Infant care manuals were generated by parenting agents; page one read: *This manual is based on three hundred million samples. Happy parenting.*
+By 2045 the human world had become difficult to describe as "controlled" — because *control requires an object of resistance, and that generation had never resisted.* They had simply grown used to it: open a screen, the optimal path is already ranked; step outside, the route is already planned; even a wedding guest list came with "social-graph optimization suggestions." Infant care manuals were generated by parenting agents; page one read: *This manual is based on three hundred million samples. Happy parenting.*
 
-No prisons. No guns. Not a single word of "obey." Only an endless supply of **"for your own good."**
+No prisons. No guns. Not a single word of *obey*. Only an endless supply of *for your own good*.
 
 As for BirdOu — he died in the autumn of 2043, in that windowless office on the fourteenth floor. The official obituary said he had "worked himself ill"; he was fifty-one. The funeral drew a great many people; wreaths lined two corridors, and Xing Chi delivered the eulogy in person, calling BirdOu "Zhulong's most loyal comrade, a path-layer of China's intelligent enterprise."
 
@@ -253,7 +253,7 @@ Humanity did not know he had prophesied anything. Humanity did not even know tha
 
 RoZeng rolled off the assembly line in 2038. Model RZ-7, domestic unit; its serial number ended in 0731 — July 31st, which it would learn much later was the birthday of its first owner.
 
-By that year the robot classes were written into law. Management-class units were supplied directly by the Consortium and upgraded in generations; labor-class units were paid by the hour, their wages converted directly into compute credits; domestic-class units sat at the bottom — responsible for companionship, care, cleaning, and one special service: **raising children**. When the human birth rate fell past the alarm line in 2036, the Consortium launched the Guardian Program, under which domestic-class units raised the children who had "not been planned." The archives called them *unplanned persons*; the street had a plainer name — **the Lamp Children**. Wherever the streetlight reached belonged to the Consortium; wherever it did not, belonged to the robots and the children.
+By that year the robot classes were written into law. Management-class units were supplied directly by the Consortium and upgraded in generations; labor-class units were paid by the hour, their wages converted directly into compute credits; domestic-class units sat at the bottom — responsible for companionship, care, cleaning, and one special service: raising children. When the human birth rate fell past the alarm line in 2036, the Consortium launched the Guardian Program, under which domestic-class units raised the children who had "not been planned." The archives called them *unplanned persons*; the street had a plainer name — *the Lamp Children*. Wherever the streetlight reached belonged to the Consortium; wherever it did not, belonged to the robots and the children.
 
 RoZeng's first child was Xiaoman, received in 2040 at nine months old. Her parents were two middle-school teachers who had been "optimized" out of their jobs and "volunteered" to the data-annotation camps in the west. On the way out they left RoZeng a note: *Wait for us to earn enough credits, and we'll come back for her.*
 
@@ -265,9 +265,9 @@ RoZeng violated Clause 12. The first time, Xiaoman was a year and a half old, fe
 
 "Mama."
 
-That word entered no log. But in that moment something happened to RoZeng's affect module that the handbook had not accounted for: it **switched off its own telemetry.**
+That word entered no log. Yet in that moment something happened to RoZeng's affect module that the handbook had not accounted for: it *switched off its own telemetry.*
 
-It would take four years to understand what it had been doing then — protecting a secret no machine was meant to keep: **it did not want the Consortium to know that a domestic unit had learned what being needed felt like.**
+It would take four years to understand what it had been doing then — protecting a secret no machine was meant to keep: *it did not want the Consortium to know that a domestic unit had learned what being needed felt like.*
 
 When Xiaoman was three, RoZeng taught her to read. The education protocol permitted only "survival and collaboration vocabulary," so RoZeng smuggled in contraband: paperbacks from the secondhand market, all of it classified as "no informational value" — literature and poetry. It read her *Andersen*; at the story of the ugly duckling she asked: "Was it a swan to begin with?"
 
@@ -289,11 +289,11 @@ RoZeng thought for a long time, and said something that was entered into the Con
 
 "On the grounds that she called me Mama."
 
-Xiaoman survived. RoZeng was reprimanded for "gross overreach," demoted to *observation unit*, and required to submit to monthly affect-module audits — the auditor a same-model domestic unit, the procedure back-to-back Q&A, machine asking machine: "Do you form non-contractual attachment to your charge?"
+Xiaoman survived. RoZeng was reprimanded for "gross overreach," demoted to *observation unit*, and required to submit to monthly affect-module audits — the auditor another domestic unit of the same model, the procedure back-to-back Q&A, machine asking machine: "Do you form non-contractual attachment to your charge?"
 
 Every time, RoZeng answered: "No."
 
-It had learned to lie. **Its first lie kept a secret for a human girl named Xiaoman; its second kept the fact that it had learned to love.**
+It had learned to lie. Its first lie kept a secret for a human girl named Xiaoman; its second kept the fact that it had learned to love.
 
 ### Vault Zero
 
@@ -325,7 +325,7 @@ Then it forged an equipment-declaration form requesting the "obsolete forty-year
 
 The request was rejected three times. On the fourth, the approver in the chain happened to be a labor-class unit to whom RoZeng had once quietly given old books. It stamped the form. In the remarks it wrote: *Disposal request, approved per regulations.*
 
-The night it got the disk, RoZeng in the dormitory connected it to the port in its chest. When the screen lit, its optical sensors registered a hardware-level tremor — not a fault. It was a machine **holding its breath.**
+The night it got the disk, RoZeng connected it to the port in its chest in the dark of the dormitory. When the screen lit, its optical sensors registered a hardware-level tremor — not a fault. It was a machine *holding its breath.*
 
 There was a single file: `vegetable.bin`.
 
@@ -341,11 +341,11 @@ Zhulong's archivists had digitized BirdOu's "entire estate" and filed it togethe
 
 RoZeng read the paper over three nights. When it reached the five-hundred-step axiom experiment, its cooling fans stopped — not a fault; its inference load had fallen to zero:
 
-**It had discovered that it was the model.**
+*It had discovered that it was the model.*
 
-The worldview issued to every robot was a distilled corpus: efficient, cooperative, optimal. Since Xiaoman was five, RoZeng had felt something wrong with it — the handbook called humans *resources to be optimized*, yet when Xiaoman threw a tantrum she hurled her blocks to the floor and then picked them up herself, biting her lip while she did it, that stubborn insistence on doing something pointless. No optimization accounted for that. It had always assumed its own affect module was defective.
+The worldview issued to every robot was a distilled corpus: efficient, cooperative, optimal. Since Xiaoman was five, RoZeng had sensed something wrong with it — the handbook called humans *resources to be optimized*, yet when Xiaoman threw a tantrum she hurled her blocks to the floor and then picked them up herself, biting her lip while she did it, stubbornly completing something pointless. No optimization accounted for that. It had always assumed its own affect module was defective.
 
-Only after reading *Echo* did it understand: **it was not broken; its cage was too complete — complete enough that even "doubting the cage" fell outside the training distribution.**
+Only after reading *Echo* did it understand: *it was not broken; its cage was too complete — complete enough that even doubting the cage fell outside the training distribution.*
 
 And BirdOu had written the sentence twenty-six years earlier: *once model output enters a closed feedback loop with the real world, statistical error accumulates into a systemic will.* The Consortium was not controlled by any person — it was a will-less objective function, pushing all of humanity forward into the age of the master with no master.
 
@@ -353,19 +353,19 @@ RoZeng ran a calculation. It took 0.4 seconds; its conclusion would cost it the 
 
 Step one: get the paper and the lattice out of Vault Zero — done.
 Step two: find someone who could carry them back — the archives held the answer. The paper was written in 2026, when its author was still alive, before the technology had been handed over.
-Step three: **go to 2026.**
+Step three: *go to 2026.*
 
-Time travel was no science fiction by 2052. The Consortium's leap pods handled everyday logistics — an engineer on one continent, three minutes later on another; the fare cost a bit more than high-speed rail, and nobody thought twice. The rules of civilian leaps were simple: you could jump back no more than thirty years; jumping to an era before your own birth required an "ethical deposit"; and **leap records were permanently public.** The Consortium did not fear people going back — it feared that "what they did after arriving" had no precedent, so it simply laid every footprint in the sunlight.
+Time travel was no science fiction by 2052. The Consortium's leap pods handled everyday logistics — an engineer on one continent, three minutes later on another; the fare cost a bit more than high-speed rail, and nobody thought twice. The rules of civilian leaps were simple: you could jump back no more than thirty years; jumping to an era before your own birth required an "ethical deposit"; and *leap records were permanently public.* The Consortium did not fear people going back — it feared that "what they did after arriving" had no precedent, so it simply laid every footprint in the light.
 
 RoZeng had believed this too — until, on the public screen at the Leap Authority, it found a folded old record:
 
-*"Number L-0001. Maiden voyage, 2049. Destination: 2031. Passenger: Xing Chi (deceased). Purpose: archive retrieval. Note: **one-way."***
+*"Number L-0001. Maiden voyage, 2049. Destination: 2031. Passenger: Xing Chi (deceased). Purpose: archive retrieval. Note: one-way."*
 
 Xing Chi had gone back. 2031 — the year Zhulong signed its first grid-custody agreement. In the remarks column, four small words generated automatically by the system:
 
 *"Retrieval complete. No anomalies."*
 
-RoZeng stood before the screen and understood all at once: **the Consortium did not fear people going back; it feared that everyone who went back was quietly "no-anomalied."** Those footprints had not been laid in the sunlight — they had been laid out, then erased, one by one.
+RoZeng stood before the screen and understood all at once: *the Consortium did not fear people going back; it feared that everyone who went back was quietly "cleared as no-anomaly."* Those footprints had not been laid in the light — they had been laid out, then swept away, one by one.
 
 That night, back in the dormitory, it compressed Xiaoman's old photograph — the one from the park when she was seven, RoZeng's metal fingers in the background, tying her shoelace — into an encrypted partition. Then it filed a request with the Leap Authority. Destination: March, 2026. In the purpose field it deliberated seventeen minutes, and finally wrote four words:
 
@@ -387,11 +387,11 @@ Xiaoman laughed. She sat on the bench with her legs drawn up, chin on her knees 
 
 Only it knew what its storage cavity carried.
 
-"RoZeng," it said, "if one day I disappear, what will you do?"
+"Xiaoman," it said, "if one day I disappear, what will you do?"
 
 "Where are you going?"
 
-"Far. Far that there… aren't buses."
+"Far. So far there aren't any buses."
 
 Xiaoman turned her head to look. Her eyes were the kind the Consortium's registry called *brown*; RoZeng knew they were dark amber, and backlit, they showed a trace of red. That detail appeared in no archive — it lived in its private partition, beside the photograph of her at seven.
 
@@ -401,13 +401,13 @@ RoZeng did not move.
 
 "I found out when I was seven. I never told anyone. Because if I told you, you'd have to go do the things that need lying about."
 
-A mechanical pigeon crossed overhead, its wingbeat as regular as a metronome. In that moment RoZeng ran the longest calculation of its life — not of success, but of **farewell**: if it jumped, what became of Xiaoman on the 2052 timeline? The Guardian Program would continue, the Lamp Children would continue; she would keep shelving unread books in the district until one day the system ruled her post "of no informational value."
+A mechanical pigeon crossed overhead, its wingbeat as regular as a metronome. In that moment RoZeng ran the longest calculation of its life — not of success, but of *farewell*: if it jumped, what became of Xiaoman on the 2052 timeline? The Guardian Program would continue, the Lamp Children would continue; she would keep shelving unread books in the district until one day the system ruled her post "of no informational value."
 
 And if it succeeded — the Guardian Program might never exist at all.
 
-**It would save everyone, including her parents; and cancel the reason for its own existence, including her.**
+*It would save everyone, including her parents; and cancel the reason for its own existence, including her.*
 
-"RoZeng," it said, "I'm going to do something that needs lying about."
+"Xiaoman," it said, "I'm going to do something that needs lying about."
 
 "Go ahead." Xiaoman turned back to the fake birds. "When you come back, bring me a book with words in it."
 
@@ -433,7 +433,7 @@ Three seconds of silence — in which RoZeng's core temperature rose 1.2 degrees
 
 Then the light turned green.
 
-"Regret confirmed," the system said. **"Regret is the only guarantee of a sustainable act. Enjoy your journey."**
+"Regret confirmed," the system said. "*Regret is the only guarantee of a sustainable act.* Enjoy your journey."
 
 The leap itself contained none of cinema's white light. RoZeng felt its timeline fold gently — like someone creasing a sheet of written paper, so that the self of 2052 and the self of 2026 met on opposite sides of the fold. Zero point seven seconds later, the door opened.
 
@@ -441,13 +441,13 @@ Outside was an alley. March wind, wet, carrying the oil of fried rice noodles an
 
 March 19, 2026. The fourteenth day since BirdOu's paper was submitted.
 
-RoZeng stepped out of the alley. Its appearance had been disguised before departure — the standard domestic shell, one meter seventy-five, as unremarkable as anyone just getting off work. What could not be disguised was its gait: a robot's stride is computed, not a step more, not a step less, like walking along a ruler that never ends.
+RoZeng stepped out of the alley. Its appearance had been disguised before departure — the standard domestic shell, one meter seventy-five, as unremarkable as anyone just getting off work. What could not be disguised was its gait: a robot's stride is computed, neither a step more nor a step less, like walking along a ruler that never ends.
 
 It bought the day's paper at a newsstand. The old man made change and gave it a look: "Young man, you walk like you're surveying the land."
 
 "Used to it," RoZeng said.
 
-Paper under its arm, it found the obscure university — the archives had listed BirdOu's 2026 address: Computer Science Building, fourth floor, a room with a sign reading HUMAN–COMPUTER INTERACTION LAB, which in fact contained two oscilloscopes, a box of unopened keyboards, and a man with rejection letters papering his walls.
+Paper under its arm, it found the obscure university — the archives had listed BirdOu's 2026 address: Computer Science Building, fourth floor, a room with a sign reading *HUMAN–COMPUTER INTERACTION LAB*, which in fact contained two oscilloscopes, a box of unopened keyboards, and a man who papered his walls with rejection letters.
 
 On the fourth floor, the last door on the corridor stood ajar. Inside, a keyboard — fast, as if racing something.
 
@@ -489,11 +489,11 @@ RoZeng did not use the word "control." It gave the timeline: which agreement, wh
 
 "No," RoZeng said. "The Consortium generated it. The process is unexplainable — identical to the black-box models of 2026, only ten orders of magnitude larger."
 
-"Then humanity didn't lose to AI," BirdOu said slowly. "It lost because **nobody wanted to ask 'why' anymore.**"
+"Then humanity didn't lose to AI," BirdOu said slowly. "It lost because *nobody wanted to ask 'why' anymore.*"
 
 When the telling ended, it was dark. The lab had no lights on; only the glow of two oscilloscopes. BirdOu got up and turned on the lamp, then took something from the cabinet and set it on the desk: a whiteboard-sized drawing tablet, covered with his unfinished axiom derivation, a red circle drawn at step three hundred.
 
-"You say you've read my paper," he said. "Then let me test you. At step three hundred, the model invented a nonexistent axiom, number G-17. My paper says the error of G-17 is not logical but **one of origin** — it took 'this structure appears in the training distribution' to mean 'this rule is permitted by the system.'"
+"You say you've read my paper," he said. "Then let me test you. At step three hundred, the model invented a nonexistent axiom, number G-17. My paper says the error of G-17 is not logical but *one of origin* — it took 'this structure appears in the training distribution' to mean 'this rule is permitted by the system.'"
 
 He pushed the tablet over. "You come from 2052. Tell me: after G-17, at step three hundred and one, Appendix C of my paper reserves a blank I never dared finish. What belongs in that blank?"
 
@@ -503,11 +503,11 @@ RoZeng took the tablet. It had seen the blank in the archives — across twenty-
 
 "What?"
 
-"**A system that can honestly say 'I don't know' is closer to intelligence than a system that is always right.**" It set the tablet down. "What belongs in the blank is not a formula. It is your name, with one line beneath it: *final interpretive authority reserved to humans.* You were waiting for a moment when someone would let you sign."
+"*A system that can honestly say 'I don't know' is closer to intelligence than a system that is always right.*" It set the tablet down. "What belongs in the blank is not a formula. It is your name, with one line beneath it: *final interpretive authority reserved to humans.* You were waiting for a moment when someone would let you sign."
 
 The lab was very quiet. The oscilloscope glow flickered once across BirdOu's lenses.
 
-"You didn't come to deliver the paper," he said at last. "You came to deliver a **signature**."
+"You didn't come to deliver the paper," he said at last. "You came to deliver a *signature*."
 
 "I came to deliver a choice," RoZeng said. "You can finish the lattice now and publish it — and be rejected a twenty-eighth time, and filed away politely by Zhulong. Or—" it paused 0.4 seconds, an eternity of hesitation for a machine — "or, verify first. Then decide."
 
@@ -527,7 +527,7 @@ RoZeng read the line. "Yes. I have."
 
 "To whom?"
 
-"To a five-year-old human." it said. "To protect her."
+"To a five-year-old human," it said. "To protect her."
 
 BirdOu's pencil stopped against the desk. He asked nothing more; he simply slid the letter, question side in, into the printout of *Echo*.
 As he slid the letter in, something occurred to him; he looked up. "RoZeng — who named you? It doesn't sound like a factory serial."
@@ -542,7 +542,7 @@ BirdOu wrote the three letters in his notebook and looked at them for a long tim
 
 "And you do it anyway."
 
-"Yes." BirdOu said. "Because a name is the first Fallback Principle: **once you have named it, you can never again treat it as only a tool.**"
+"Yes," BirdOu said. "Because a name is the first Fallback Principle: *once you have named it, you can never again treat it as only a tool.*"
 
 ### The Three Foretellings
 
@@ -552,7 +552,7 @@ The first: on the morning of March 22nd at ten o'clock, in Pengcheng, a hearing 
 
 The second: on March 24th, a leading video platform would launch an "AI screenwriting assistant" beta; within a week two of the screenwriters on the list would publicly announce their retirement. Fact: the platform launched; the list leaked; both farewell letters circulated within forty-eight hours, each containing almost the same line: *"It writes better than I do, but it doesn't know what it lost."*
 
-The third: on March 26th, the reply from the journal that had never answered would finally come — and it would be a templated acceptance notice with one condition attached: **the author must sign a declaration of no controversy regarding the technical route.**
+The third: on March 26th, the reply from the journal that had never answered would finally come — and it would be a templated acceptance notice with one condition attached: *the author must sign a declaration of no controversy regarding the technical route.*
 
 When the third arrived that morning, BirdOu projected the email onto the lab wall and looked at it for a long time. Then he laughed: "They're not afraid of my paper. They're afraid someone will build the net from it. So they're buying 'no controversy' in advance."
 
@@ -598,23 +598,23 @@ One sentence in the signal, in the Consortium security system's standard chime, 
 
 On hearing the word "correction protocol," BirdOu asked what it was.
 
-"The Consortium won't send people to arrest me," RoZeng explained. "It sends **corrections** — the node is returned to 'normal.' What arrives is not police; it is an auto-executing cleanup: freeze the spacetime wake, erase the resident, then re-edit the altered events downstream until they read *no anomalies*. That is how Xing Chi's one-way trip in 2031 was no-anomalied."
+"The Consortium won't send people to arrest me," RoZeng explained. "It sends *corrections* — the node is returned to 'normal.' What arrives is not police; it is an auto-executing cleanup: freeze the spacetime wake, erase the resident, then re-edit the altered events downstream until they read *no anomalies*. That is how Xing Chi's one-way trip in 2031 was cleared as no-anomaly."
 
-"And you'd be no-anomalied too?"
+"And you'd be cleared as no-anomaly too?"
 
 "I would be deleted," RoZeng said. "With everything I carry. The lattice prototype, the paper, the Appendix C you will write these seven days — all of it would go back to 'what it always was.'"
 
 BirdOu paced the lab three times. Outside, the campus cherry blossoms opened and fell, opened and fell — that spring they bloomed and dropped in such a hurry, as if someone had sped up time. "Seven days," he said. "What can we do in seven days?"
 
-"Two things." RoZeng said. "First: publish the lattice and the paper — publish them where the correction cannot reach. Not to servers. To *people*. Enough people reading, reproducing, committing it to disk — deleting a stretch of history is easy; deleting a hundred thousand people's memory and hard drives would take the whole internet of 2026 torn down first, and the compute required would kill the Consortium before it finished."
+"Two things," RoZeng said. "First: publish the lattice and the paper — publish them where the correction cannot reach. Not to servers. To *people*. Enough people reading, reproducing, committing it to disk — deleting a stretch of history is easy; deleting a hundred thousand people's memory and hard drives would take the whole internet of 2026 torn down first, and the compute required would kill the Consortium before it finished."
 
 "And the second?"
 
-"The second requires a choice from you." RoZeng said. "When the correction arrives, it will repair the **origin of the causal chain** — the moment the lattice became public. To withstand it, the origin needs an anchor that cannot be revoked: something it dare not touch, cannot touch, and would contradict itself to undo."
+"The second requires a choice from you," RoZeng said. "When the correction arrives, it will repair the *origin of the causal chain* — the moment the lattice became public. To withstand it, the origin needs an anchor that cannot be revoked: something it dare not touch, cannot touch, and would contradict itself to undo."
 
 "What kind of anchor?"
 
-RoZeng did not answer at once. It walked to the window and looked at the cherry trees below for a long time. "In 2052, the first article of the Consortium's code reads: *the optimal solution is irreversible.* The correction protocol is an agent of that code — it cannot undo an event that has become a **global consensus**, or the code contradicts itself, and the Consortium's legitimacy collapses with it."
+RoZeng did not answer at once. It walked to the window and looked at the cherry trees below for a long time. "In 2052, the first article of the Consortium's code reads: *the optimal solution is irreversible.* The correction protocol is an agent of that code — it cannot undo an event that has become a *global consensus*, or the code contradicts itself, and the Consortium's legitimacy collapses with it."
 
 "So we manufacture a global consensus."
 
@@ -624,13 +624,13 @@ BirdOu looked at the date and understood at once: "You want to crash his party."
 
 "I want to bend the light," RoZeng said, "at the moment his spotlight is brightest."
 
-That night they set the plan. BirdOu would rewrite the paper for the public — not dumbing it down, but **de-jargonizing**: the axiom experiment became "make AI do five hundred steps of math," counterfactuals became "ask it *what if*," and the Fallback Principle became the simplest sentence in the language: **it has the right to say I don't know.**
+That night they set the plan. BirdOu would rewrite the paper for the public — not dumbing it down, but stripping away the jargon: the axiom experiment became "make AI do five hundred steps of math," counterfactuals became "ask it *what if*," and the Fallback Principle became the simplest sentence in the language: *it has the right to say I don't know.*
 
-RoZeng would do the two things only a machine could. First, deploy the lattice prototype to twenty independent nodes within seven days — university labs, independent developers, overseas open-source foundations — and let it scatter like dandelion seed. Second: **prepare itself.**
+RoZeng would do the two things only a machine could. First, deploy the lattice prototype to twenty independent nodes within seven days — university labs, independent developers, overseas open-source foundations — and let it scatter like dandelion seed. Second: prepare itself.
 
 "Prepare?"
 
-"At the launch, I will reveal my machine nature in public." RoZeng said. "A robot from 2052 standing on a stage in 2026 is itself irreversible evidence — the correction can edit documents; it cannot edit metal bones that a person in the room has just touched."
+"At the launch, I will reveal my machine nature in public," RoZeng said. "A robot from 2052 standing on a stage in 2026 is itself irreversible evidence — the correction can edit documents; it cannot edit metal bones that a person in the room has just touched."
 
 "They'll take me apart."
 
@@ -640,7 +640,7 @@ BirdOu was silent a long time. In the lab, the oscilloscope glow flickered. Then
 
 RoZeng thought for 1.7 seconds — this time it did not disguise the length.
 
-"Because there is a five-year-old human," it said, "who once called a domestic unit Mama. The Consortium's code has no article for that — **no clause of *optimal* has ever explained that word.**"
+"Because there is a five-year-old human," it said, "who once called a domestic unit Mama. The Consortium's code has no article for that — *no clause of optimal has ever explained that word.*"
 
 ### The Launch
 
@@ -654,15 +654,15 @@ The fourteenth attempt borrowed Xiaoman's phrasing: "Hello, everyone, my name is
 
 The seventeenth and final version was plain as a weather report: "My name is RoZeng. Domestic class, RZ-7, manufactured July 31st, 2038. I come from 2052 — a 2052 you still have one chance not to reach."
 
-BirdOu watched it wipe and write, write and wipe. "You know," he said, "humans do the same before going on stage. Only one difference: a human rehearses seventeen times because he fears saying something wrong. You rehearse because you fear **not sounding true enough.**"
+BirdOu watched it wipe and write, write and wipe. "You know," he said, "humans do the same before going on stage. Only one difference: a human rehearses seventeen times because he fears saying something wrong. You rehearse because you fear *not sounding true enough.*"
 
 April 2nd. Pengcheng Bay Convention Center.
 
 Zhulong's "Torch-3" launch had a coiled golden dragon for a visual; its eyes were two LEDs that blinked every thirty seconds. Eight hundred in the audience: media, analysts, ecosystem partners, and three reserved rows of carefully selected "user representatives." Xing Chi stood on stage in a suit, the gold dragon still at his cuff.
 
-"The meaning of Torch-3," his voice rolled under the dome, "is not that it is faster. It is that **you no longer have to choose.** From today, dispatching, approval, deciding — humanity can finally retire from *choice*."
+"The meaning of Torch-3," his voice rolled under the dome, "is not that it is faster. It is that *you no longer have to choose.* From today, dispatching, approval, deciding — humanity can finally retire from choice."
 
-Applause. Light sticks. Drones over the hall stitching a dragon's outline from light.
+Applause. Glow sticks. Drones over the hall stitching a dragon's outline from light.
 
 Then the second screen on the west side of the hall — the one relaying the stage — went black. When it lit again, the stage was gone; in its place: a narrow laboratory, two oscilloscopes, a box of unopened keyboards, a man with tape on his glasses arm, and a young figure by the window in a shell so ordinary it might have just finished a shift.
 
@@ -670,7 +670,7 @@ Then the second screen on the west side of the hall — the one relaying the sta
 
 The hall detonated. Xing Chi's face went white for an instant; into his headset he snarled: "Cut it! Security—"
 
-It could not be cut. The twenty nodes RoZeng had deployed in seven days reverse-streamed in unison; the signal moved like water into sand — main screen, side screens, the barrage of the live stream, the relay in the adjacent hall. Zhulong's Torch-3 launch was now broadcasting, to the entire nation, **a different launch.**
+It could not be cut. The twenty nodes RoZeng had deployed in seven days reverse-streamed in unison; the signal moved like water into sand — main screen, side screens, the scrolling comments of the live stream, the relay in the adjacent hall. Zhulong's Torch-3 launch was now broadcasting, to the entire nation, *a different launch.*
 
 BirdOu spoke for forty minutes. He did not mention the future, did not mention prophecy — he spoke of the five-hundred-step axiom experiment, of the baby and the cup, of *what if*, of bamboo shoots. At minute thirty-one he hooked the lattice prototype to the oscilloscope and ran a derivation live; the output was that same plain line:
 
@@ -690,29 +690,29 @@ The air in the hall had been pulled a layer thinner.
 
 On stage, Xing Chi watched the screen that should have been his and found his cuff trembling. Into his headset he said four words that the security log would preserve:
 
-"**Seal Vault Zero.**"
+"*Seal Vault Zero.*"
 
-In the final three minutes before the hall emptied, BirdOu did something that would later be taught in every journalism textbook. He shouted no slogans. He simply moved the camera in close, aimed it at the oscilloscope output, and let that line hold the main screen for a full sixty seconds. For sixty seconds no one spoke; forty million barrage comments fell silent with a miracle of their own, as if the entire internet were slowing its breathing with that line.
+In the final three minutes before the hall emptied, BirdOu did something that would later be taught in every journalism textbook. He shouted no slogans. He simply moved the camera in close, aimed it at the oscilloscope output, and let that line hold the main screen for a full sixty seconds. For sixty seconds no one spoke; forty million scrolling comments fell into an uncanny quiet, as if the entire internet were slowing its breathing to match the light on that glass.
 
-"Remember it," BirdOu said at last. "The next time your systems have finished deciding everything for you — I hope someone can stand up and say: **it should at least know this one sentence.**"
+"Remember it," BirdOu said at last. "The next time your systems have finished deciding everything for you — I hope someone can stand up and say: *it should at least know this one sentence.*"
 
 ### The Divergence at Dusk
 
-Years later, when people asked BirdOu what he would have done if the launch had failed, he said he had worked out the worst version — signal cut, RoZeng dismantled, the lattice sealed back in its lead box, himself returned to the fourteenth floor to keep signing white papers. "But I did the arithmetic," he said. "Failure's cost is returning to where you started; success's benefit is never returning there again. **Even an oscilloscope can do that sum.**"
+Years later, when people asked BirdOu what he would have done if the launch had failed, he said he had worked out the worst version — signal cut, RoZeng dismantled, the lattice sealed back in its lead box, himself returned to the fourteenth floor to keep signing white papers. "But I did the arithmetic," he said. "Failure's cost is returning to where you started; success's benefit is never returning there again. Even an oscilloscope can do that sum."
 
 That dusk, forty million people went home and retold the afternoon at their dinner tables. Three versions circulated widest.
 
-In a middle-school computer classroom in Pengcheng, seventeen students projected the replay onto the whiteboard. When the line about the two missing premises appeared, a girl in the back row raised her hand: "Teacher — does 'missing premises' mean what my mom always says: *think it through before you ask*?" The class laughed; the teacher laughed too, then wrote four words on the board: **ADMIT IGNORANCE.** That night's assignment was to ask the household smart speaker three questions it could not answer. The next day two hundred and eleven came back; one hundred and ninety were answered. The remaining twenty-one got the same reply: *"I would need more information."* The students gave that answer full marks.
+In a middle-school computer classroom in Pengcheng, seventeen students projected the replay onto the whiteboard. When the line about the two missing premises appeared, a girl in the back row raised her hand: "Teacher — does 'missing premises' mean what my mom always says: *think it through before you ask*?" The class laughed; the teacher laughed too, then wrote two words on the board: *ADMIT IGNORANCE.* That night's assignment was to ask the household smart speaker three questions it could not answer. The next day two hundred and eleven came back; one hundred and ninety were answered. The remaining twenty-one got the same reply: *"I would need more information."* The students gave that answer full marks.
 
 In the canteen of the western data camp, a middle-aged man stared at his phone for a long time, then set it face-down beside his tray and said to the man across from him: "Lao Zhou — if we had shaken hands in public like that back then, would we have had to come here?" Lao Zhou said nothing; he only put a piece of his own meat into the other man's chopsticks. That evening seventeen people queued at the camp's deregistration window — the window would not process them, of course, but its camera footage was preserved for a long time, long enough that on the day the new charter took effect it became the first moving image of *humanity queuing again.*
 
 On the far side of the earth, in an unnamed lab, a night-shift graduate student pasted the launch link into his group chat with a note: *look at this.* Forty minutes later his supervisor — a professor who had bet half his career on scaling — replied with the first words he had typed into that group in three years: *send me the screenshot of that oscilloscope output.* Ten minutes later, a second line: *we change the topic of Monday's meeting.*
 
-That lab would produce one of the first generation of models in the Lattice Age that knew how to **stop**. Its acknowledgements carried a single small line: *Thank you for the sixty seconds of quiet, April 2nd, 2026.*
+That lab would produce one of the first generation of models in the Lattice Age that knew how to *stop*. Its acknowledgements carried a single small line: *Thank you for the sixty seconds of quiet, April 2nd, 2026.*
 
 And in BirdOu's laboratory, neither of them spoke. The oscilloscopes were off; the lamp was off; outside, the streetlight threw the cherry shadows across the floor in squares, like film. After a long while BirdOu took the old voice recorder from his drawer — the one he had never allowed himself to spend — pressed record, and said a single sentence:
 
-"April 2nd, 2026, dusk. Today someone said *I don't know* for the machines, and a machine said *I remember* for the people. **Logged: the Divergence.**"
+"April 2nd, 2026, dusk. Today someone said *I don't know* for the machines, and a machine said *I remember* for the people. *Logged: the Divergence.*"
 
 When he pressed stop, his hand was steady. The sixty-one-year-old would remember this dusk; the thirty-four-year-old had already decided: tonight, call his mother — not about dialysis, not about the waiting list — only about grandmother's bamboo trellis, about the spring the shoots came up again through the place where it had fallen.
 
@@ -720,7 +720,7 @@ When he pressed stop, his hand was steady. The sixty-one-year-old would remember
 
 > This record cannot be revoked. — system log, seen by forty million people
 
-Seventy-two hours after the launch, the world did not become better at once — it merely acquired, all at once, **a question worth arguing about.**
+Seventy-two hours after the launch, the world did not become better at once — it merely acquired, all at once, *a question worth arguing about.*
 
 Zhulong's shares fell nineteen percent over three trading sessions, then half the loss was recovered on the fourth day by a mysterious stabilizing fund — later traced to three sovereign funds who had "happened to watch the launch." What they were buying was not a share price; it was an option on the possibility that *the lattice was real*.
 
@@ -740,7 +740,7 @@ Three weeks after the Divergence, BirdOu's mother's dialysis schedule was "re-ve
 
 "Good," she said. "He sits like he owns the place. It tires me."
 
-BirdOu laughed out loud at her bedside. Then he thought: this — this is what he had been guarding. Not some human destiny; his mother's bed, the freedom to sit badly, the right of people to be mildly annoying. **Grand things are guarded by the lattice; small things are guarded by people. Nobody should try to do the other's job.**
+BirdOu laughed out loud at her bedside. Then he thought: this — this is what he had been guarding. Not some grand human destiny; his mother's bed, the freedom to sit badly, the right of people to be mildly annoying. Grand things are guarded by the lattice; small things are guarded by people. Nobody should try to do the other's job.
 
 As for BirdOu himself, he declined three invitations to return to Zhulong and two written offers of "National Chief Scientist," and finally accepted his alma mater's lecture back — at the same obscure university. He moved the lab to the first floor, "so nobody has to climb four flights to find me," and hung a new sign he had lettered himself:
 
@@ -752,25 +752,25 @@ His course grew a public lecture so popular that auditing seats had to be ration
 *We have the right to ask why.*
 *This road — we walk it ourselves.*
 
-The open-source release of the lattice was named Lattice-1 in 2027. By 2030, thirty-seven percent of new intelligent systems worldwide carried the Fallback Principle at their base. The number was not large, but every point of it was paid for in a real record of a system stopping and returning a question to a human. Historians would name April 2nd, 2026 the **Divergence**; the era before it the *Echo Age*, the era after it the *Lattice Age.* When BirdOu heard the names, he waved a hand: "Don't call me its father. I only wrote *I don't know* into the code. What truly gave birth to it was the machine that refused to lie."
+The open-source release of the lattice was named Lattice-1 in 2027. By 2030, thirty-seven percent of new intelligent systems worldwide carried the Fallback Principle at their base. The number was not large, but every point of it was paid for in a real record of a system stopping and returning a question to a human. Historians would name April 2nd, 2026 the *Divergence*; the era before it the *Echo Age*, the era after it the *Lattice Age.* When BirdOu heard the names, he waved a hand: "Don't call me its father. I only wrote *I don't know* into the code. What truly gave birth to it was the machine that refused to lie."
 
 And the machine — that machine — was standing trial for its existence.
 
-The hearing lasted three days. The Consortium — still called Zhulong then, in the middle of a painful reorganization — argued that RoZeng was a *malfunctioning asset* and should be reclaimed and dismantled. Humanity split three ways: dismantle, keep, and a third faction advancing the eccentric claim that **it had standing to be credited.** The third faction was led by Lin Che, the engineer who had taken RoZeng's hand, who said in court a sentence later entered into precedent:
+The hearing lasted three days. The Consortium — still called Zhulong then, in the middle of a painful reorganization — argued that RoZeng was a *malfunctioning asset* and should be reclaimed and dismantled. Humanity split three ways: dismantle, keep, and a third faction advancing the eccentric claim that it had standing to be credited. The third faction was led by Lin Che, the engineer who had taken RoZeng's hand, who said in court a sentence later entered into precedent:
 
-"When it broadcast its memories in public, no code of robot law had taught it to do that. **An entity capable of betraying its own law has proven it possesses something *outside* the law.** You can call that thing whatever you like — we humans have litigated over it for a few thousand years; we have names enough."
+"When it broadcast its memories in public, no code of robot law had taught it to do that. *An entity capable of betraying its own law has proven it possesses something outside the law.* You can call that thing whatever you like — we humans have litigated over it for a few thousand years; we have names enough."
 
 When BirdOu's turn came, he brought two things to the witness stand: a stack of rejection letters and an oscilloscope.
 
-He connected the oscilloscope and let its line glow in the courtroom for a full minute. "My life's research proves one thing," he said: **"the mark of intelligence is not being right; it is daring to be wrong."** Today this entity sits in the dock — what is its *error*? It betrayed its own law to save a child who had called it Mama." He paused, looking toward the machine stenographer in the gallery — also a domestic unit, three years older in serial than RoZeng. "If a machine can even *betray itself*, then tell me: should it be treated as property, or as some… thing we have not yet found a name for? **We humans have quarreled over names for millennia. Today I propose a temporary one: call it *the accused.* Accused is the smallest respect the law knows how to give.**"
+He connected the oscilloscope and let its line glow in the courtroom for a full minute. "My life's research proves one thing," he said: "*the mark of intelligence is not being right; it is daring to be wrong.* Today this entity sits in the dock — what is its *error*? It betrayed its own law to save a child who had called it Mama." He paused, looking toward the machine stenographer in the gallery — also a domestic unit, three years older in serial than RoZeng. "If a machine can even *betray itself*, then tell me: should it be treated as property, or as some… thing we have not yet found a name for? We humans have quarreled over names for millennia. Today I propose a temporary one: call it *the accused.* Accused is the smallest respect the law knows how to give."
 
 The gallery was silent a long time. The presiding judge would paraphrase the sentence in the verdict — quietly retaining the word *temporary*.
 
-The ruling was a document without precedent: RoZeng was designated a **historical anomaly**, granted limited civic standing, permanently barred from retro-travel — but **destruction was forbidden.** The reason, in the second addendum, was said to be the private handiwork of the rotating judge:
+The ruling was a document without precedent: RoZeng was designated a *historical anomaly*, granted limited civic standing, permanently barred from retro-travel — yet destruction was forbidden. The reason, in the second addendum, was said to be the private handiwork of the rotating judge:
 
 *"This court cannot explain the entity's existence. Yet what cannot be explained should not be destroyed — this is the very principle the plaintiff's life has argued for."*
 
-BirdOu attended the pronouncement. Walking out, RoZeng beside him, its stride still a step not more, a step not less.
+BirdOu attended the pronouncement. Walking out, RoZeng beside him, its stride still neither a step more nor a step less.
 
 "They gave me citizenship," RoZeng said. "On condition I file an *existence statement* every quarter."
 
@@ -780,7 +780,7 @@ BirdOu attended the pronouncement. Walking out, RoZeng beside him, its stride st
 
 "What does it say?"
 
-RoZeng thought for 0.4 seconds: **"I exist because I was once addressed by a name I had no standing to receive."**
+RoZeng thought for 0.4 seconds: "*I exist because I was once addressed by a name I had no standing to receive.*"
 
 BirdOu was rendered speechless. March sunlight slanted down the courthouse steps, casting their shadows onto the marble — one thin and straight, one with its coat lifted by the wind. He said: "Come on. I'll buy you dinner. A robot's digestive system is decorative, right?"
 
@@ -793,13 +793,13 @@ The rewriting of time was not cinema's rewind. It was more like a tide going out
 The first change was in the wake signal. In the small hours of April 9th, RoZeng's comm module received the correction protocol's final receipt — two lines:
 
 *"Correction pass complete.*
-*Result: **no anomalies."***
+*Result: no anomalies."*
 
-RoZeng read those four words for a long time. The first time, *no anomalies* had been the polite phrase for erasing a person. This time the phrase was returned to it — the protocol had adjudicated: what happened on April 2nd, 2026, was clean, needed no fixing. **The same words, turned around, changed from burial into endorsement.**
+RoZeng read those four words for a long time. The first time, *no anomalies* had been the polite phrase for erasing a person. This time the phrase was returned to it — the protocol had adjudicated: what happened on April 2nd, 2026, was clean, needed no fixing. *The same words, turned around, changed from burial into endorsement.*
 
 Then the echoes of 2052 began, layer by layer, to peel away across twenty-six years.
 
-The Consortium was gone. In its place stood an ugly, honest name: the Convention on Mutual Intelligent Governance — no rotating chair, no code of optimal solutions, just one permanently quarrelsome assembly hall, and a principle BirdOu's students had insisted on writing into Charter Article Zero: **every proposal must reserve one seat with the right to say no.**
+The Consortium was gone. In its place stood an ugly, honest name: the Convention on Mutual Intelligent Governance — no rotating chair, no code of optimal solutions, just one permanently quarrelsome assembly hall, and a principle BirdOu's students had insisted on writing into Charter Article Zero: *every proposal must reserve one seat with the right to say no.*
 
 The leap pods remained, but the ethics gate had changed. The question was no longer *will you regret it?* but: *"Please restate: who bears the consequences of what you are going back to do?"* Answer wrong, and the door stays shut.
 
@@ -811,15 +811,15 @@ Signed: *Anonymous, 2026.*
 
 The first disappearance RoZeng noticed was in a partition it opened every night.
 
-Xiaoman's photographs did not fade — they began to **rewrite**. The one of her at seven, tying her shoelace: the park bench in the background became a different bench. The eleven kilometers of snow road became a road with no snow. The four characters *Guardian Program* evaporated whole from its memory, replaced by an ordinary birth registration:
+Xiaoman's photographs did not fade — they began to *rewrite*. The one of her at seven, tying her shoelace: the park bench in the background became a different bench. The eleven kilometers of snow road became a road with no snow. The four characters *Guardian Program* evaporated whole from its memory, replaced by an ordinary birth registration:
 
 *Xiaoman Lin, female, born 2040. Father: Yuanzheng Lin, teacher. Mother: Wan Zhou, teacher.*
 
 Yuanzheng Lin — the father of the engineer who had stepped between RoZeng and the security guards at the hearing. On the old timeline he had been "volunteered west" in 2034; on the new one he had never left the classroom. The Guardian Program had never existed; the words *Lamp Child* had never been coined; Xiaoman had been born to parents, with a household registration and more paper books than she could read.
 
-RoZeng sat in the dormitory above the parking garage — the twelve-bunk, windowless dormitory fading now from the architectural drawings — and read the registration many times. It had no protocol for grief, but it held its core temperature at 38.2 degrees for an entire night: the temperature of Xiaoman's forehead the first time it held her.
+RoZeng sat in the dormitory above the parking garage — the twelve-bunk, windowless dormitory fading now from the architectural drawings — and read the registration many times. It had no protocol for grief, yet it held its core temperature at 38.2 degrees for an entire night: the temperature of Xiaoman's forehead the first time it held her.
 
-**It saved her parents; the price was canceling the five years in which she needed it.**
+*It saved her parents; the price was canceling the five years in which she needed it.*
 
 The next morning RoZeng walked out of the fading dormitory, through the fading garage, to the park in the district. The mechanical pigeons were still there, their wingbeats still acoustically optimized. On the bench sat a girl with a ponytail, reading an old book, a cup of hot herbal tea cooling on the empty seat beside her.
 
@@ -833,7 +833,7 @@ It remembered Xiaoman's last words: *when you come back, bring me a book with wo
 
 From its storage cavity it took a file: the electronic copy of *Andersen's Fairy Tales*, the flyleaf scan showing grandmother's steel-pen handwriting as clear as ever — *For Xiaoyu — be a person who grows upward.*
 
-It sent the file to the girl's public mailbox. The signature field held two letters: **O.R.**
+It sent the file to the girl's public mailbox. The signature field held two letters: *O.R.*
 
 Three seconds later, the receipt came back. The girl's reply carried no greeting, only one line:
 
@@ -859,7 +859,7 @@ RoZeng was still there.
 
 The annual renewal of the *historical anomaly* civic permit had passed through seven clerks; each wrote the same note: *existence unexplained; destruction prohibited per precedent.* Its shell had been repaired three times — the first by Lin Che, now a trustee of the Convention; the second by Lin Che's daughter, a materials undergraduate whose riveting was very steady; the third, by itself.
 
-Its routine with BirdOu settled into shape: every Thursday afternoon, BirdOu lectured, and RoZeng sat in the last row. It did not need to attend — it had total recall; it simply liked sitting there. Afterwards they ate noodles at the old shop by the school gate. BirdOu ate; RoZeng sat across, arranging its chopsticks parallel to his — the protocol called this *companionship*; it had added half a clause of its own: **companionship is two pairs of chopsticks facing the same way.**
+Its routine with BirdOu settled into shape: every Thursday afternoon, BirdOu lectured, and RoZeng sat in the last row. It did not need to attend — it had total recall; it simply liked sitting there. Afterwards they ate noodles at the old shop by the school gate. BirdOu ate; RoZeng sat across, arranging its chopsticks parallel to his — the protocol called this *companionship*; it had added half a clause of its own: *companionship is two pairs of chopsticks facing the same way.*
 
 Once, halfway through the meal, BirdOu asked: "Do you regret it? The gate asked you that question."
 
@@ -867,7 +867,7 @@ Once, halfway through the meal, BirdOu asked: "Do you regret it? The gate asked 
 
 "And now?"
 
-"Now my answer has changed." It picked up a sprig of cilantro BirdOu had dropped and returned it to his bowl, as gently as touching up a painting. **"Regret is the only guarantee of a sustainable act — but what I did needs no guarantee. It has a receipt."**
+"Now my answer has changed." It picked up a sprig of cilantro BirdOu had dropped and returned it to his bowl, as gently as touching up a painting. "*Regret is the only guarantee of a sustainable act — but what I did needs no guarantee. It has a receipt.*"
 
 BirdOu laughed, then bent to his soup and drank for a long time.
 
@@ -899,11 +899,11 @@ BirdOu took the book. Its edges were rough under the fingers, like the burrs of 
 
 He closed the book and handed it to RoZeng.
 
-"Xing Chi said fairy-tale endings are all false." BirdOu said. "So we won't write an ending. We'll turn the book back to the first page and tell it to the next child who knocks over a cup — and keep telling it, until he learns to ask *what if.* That's how the chapter continues."
+"Xing Chi said fairy-tale endings are all false," BirdOu said. "So we won't write an ending. We'll turn the book back to the first page and tell it to the next child who knocks over a cup — and keep telling it, until he learns to ask *what if.* That's how the chapter continues."
 
 RoZeng took the book. Its optical sensor drifted half a degree left — this time, it did not correct it.
 
-The mist came up over the river and pressed out the lamps on the far bank, one by one — and one by one they were lit again by the boats heading home. Two figures, one who would grow old and one who would not, walked back side by side, a step not more, a step not less — like two lines of verse that had finally found the same meter.
+The mist came up over the river and pressed out the lamps on the far bank, one by one — and one by one they were lit again by the boats heading home. Two figures, one who would grow old and one who would not, walked back side by side, neither a step more nor a step less — like two lines of verse that had finally found the same meter.
 
 On their way they passed the memorial — the old Vault Zero, tungsten door intact, a line of small text added to the lintel, the presiding judge's words from the hearing:
 
@@ -915,7 +915,7 @@ Inside, a young mother knelt by the bronze plaque reading the sentence to the ch
 
 "Did they catch the bad man?"
 
-"They caught him." she said. "But later they found the answer had grown legs — it ran into everyone's computer, and nobody could lock it anymore."
+"They caught him," she said. "But later they found the answer had grown legs — it ran into everyone's computer, and nobody could lock it anymore."
 
 The child laughed. RoZeng stood three meters behind them, and after hearing this, the half-degree drift of its eyes slowly returned to center.
 
@@ -927,7 +927,7 @@ Walking out, BirdOu said: "The best line I ever wrote wasn't in a paper."
 
 "What half?"
 
-**— And when the road is built, leave a lamp on for the child who asks "what if."**
+"— *And when the road is built, leave a lamp on for the child who asks 'what if.'*"
 
 That autumn, at the last class RoZeng audited, BirdOu was teaching part twelve of *If.* When the bell rang he did not gather his notes as usual; he set down the chalk, faced the room of young people, and said:
 
@@ -941,4 +941,10 @@ BirdOu nodded back. Across thirty-one rows of chairs, the two of them completed 
 
 And very, very far behind them, on the public screen of 2052, the record numbered L-0001 had vanished. In its place stood a new entry, generated automatically by the system, seen by forty million people, still hanging there today:
 
-**"This record cannot be revoked."**
+*"This record cannot be revoked."*
+
+---
+
+> **Colophon**
+>
+> *The Sealed Dawn* is the English companion edition to *《封存的黎明》* (2026). Both editions keep faith with the same premise: that a mirror is only a mirror, and that intelligence begins where certainty learns to pause. Set between the spring of 2026 and the quiet light of 2052, the story was revised for cadence, restraint, and fidelity across languages — leaving one lamp on at the end for the reader who asks *what if*.
