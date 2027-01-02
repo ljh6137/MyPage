@@ -4,12 +4,15 @@ title: 楮皮纸厂档案
 subtitle: 山海与时间十部曲 · 第九部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/paper-mill-archive.svg"
+banner: "/assets/images/illustrations/paper-mill-archive.jpg"
 banner_caption: 楮皮纸厂档案 · 十部曲第九部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 纸比人活得长久，但它记住的每一道折痕，都是人用手指教给它的。
+
+![楮皮纸厂档案 · 插图 · 捞纸槽、紫竹帘与焙墙宣纸]({{ '/assets/images/illustrations/paper-mill-archive.jpg' | relative_url }})
+
 
 
 # 卷一 · 檀皮与竹帘（1935–1949）

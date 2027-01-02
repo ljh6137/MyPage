@@ -4,12 +4,15 @@ title: 冬日照相馆
 subtitle: 时间与记忆三部曲 · 其三
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/winter-studio.svg"
+banner: "/assets/images/illustrations/winter-studio.jpg"
 banner_caption: 冬日照相馆 · Plate III · 2026
 tags: 文学小说 长篇 历史记忆 家族
 ---
 
 > 快门响过半秒，雪还在落，而照片里的人已经提前走进了记忆。
+
+![冬日照相馆 · 插图 · 暗房红灯与显影盘中的站台]({{ '/assets/images/illustrations/winter-studio.jpg' | relative_url }})
+
 
 
 

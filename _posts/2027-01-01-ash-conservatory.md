@@ -4,12 +4,15 @@ title: 灰烬琴房
 subtitle: 山海与时间十部曲 · 第四部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/ash-conservatory.svg"
+banner: "/assets/images/illustrations/ash-conservatory.jpg"
 banner_caption: 灰烬琴房 · 十部曲第四部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 琴箱被烧穿之后，唯一没走的不是旋律，而是它曾经准过的那个音高。
+
+![灰烬琴房 · 插图 · 雨夜梧桐、银音叉与焦边总谱]({{ '/assets/images/illustrations/ash-conservatory.jpg' | relative_url }})
+
 
 
 # 卷一 · 琴弦与孤岛（1932–1945）

@@ -4,12 +4,15 @@ title: 黄土深井志
 subtitle: 山海与时间十部曲 · 第五部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/loess-well-chronicle.svg"
+banner: "/assets/images/illustrations/loess-well-chronicle.jpg"
 banner_caption: 黄土深井志 · 十部曲第五部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 地底的水从不说话，它只等打井的人把耳朵贴上土层，才肯认一认故人。
+
+![黄土深井志 · 插图 · 七十三丈老井与黄昏窑洞]({{ '/assets/images/illustrations/loess-well-chronicle.jpg' | relative_url }})
+
 
 
 # 卷一 · 渴土（1919–1947）

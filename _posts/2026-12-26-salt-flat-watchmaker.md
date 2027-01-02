@@ -4,12 +4,15 @@ title: 盐碱地上的钟表匠
 subtitle: 时间与记忆三部曲 · 其一
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/salt-watchmaker.svg"
+banner: "/assets/images/illustrations/salt-watchmaker.jpg"
 banner_caption: 盐碱地上的钟表匠 · Plate I · 2026
 tags: 文学小说 长篇 历史记忆 家族
 ---
 
 > 一块走不准的表，记住的往往不是时间，而是它停下来的那阵风。
+
+![盐碱地上的钟表匠 · 插图 · 煤油灯、黄铜怀表与冬日盐霜]({{ '/assets/images/illustrations/salt-watchmaker.jpg' | relative_url }})
+
 
 
 ## 第一章 盐霜与游丝

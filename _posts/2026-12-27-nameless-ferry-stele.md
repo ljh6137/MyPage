@@ -4,12 +4,15 @@ title: 渡口无名碑
 subtitle: 时间与记忆三部曲 · 其二
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/nameless-stele.svg"
+banner: "/assets/images/illustrations/nameless-stele.jpg"
 banner_caption: 渡口无名碑 · Plate II · 2026
 tags: 文学小说 长篇 历史记忆 家族
 ---
 
 > 江水从不替任何人保管名字；它只把石头磨圆，再等下一批摆渡人。
+
+![渡口无名碑 · 插图 · 枯水期的石碑与江雾灯火]({{ '/assets/images/illustrations/nameless-stele.jpg' | relative_url }})
+
 
 
 ## 第一章 枯水期的碑影

@@ -4,12 +4,15 @@ title: 茜草染坊
 subtitle: 山海与时间十部曲 · 第七部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/silk-dye-house.svg"
+banner: "/assets/images/illustrations/silk-dye-house.jpg"
 banner_caption: 茜草染坊 · 十部曲第七部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 草木染出的颜色从不肯一下亮给人看，它要等几十场水洗之后，才慢慢显出底色。
+
+![茜草染坊 · 插图 · 运河水门、地缸与茜草红绸]({{ '/assets/images/illustrations/silk-dye-house.jpg' | relative_url }})
+
 
 
 # 卷一 · 染缸与水门（1915–1945）

@@ -4,12 +4,15 @@ title: 余烬铸造厂
 subtitle: 山海与时间十部曲 · 第二部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/ember-foundry.svg"
+banner: "/assets/images/illustrations/ember-foundry.jpg"
 banner_caption: 余烬铸造厂 · 十部曲第二部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 铁水冷透之后，真正留下来的不是形状，而是那声偏了半度的余音。
+
+![余烬铸造厂 · 插图 · 冬日炉余与二号铜钟]({{ '/assets/images/illustrations/ember-foundry.jpg' | relative_url }})
+
 
 
 # 卷一 · 铁水与冷霜（1927–1948）

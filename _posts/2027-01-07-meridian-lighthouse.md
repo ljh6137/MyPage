@@ -4,12 +4,15 @@ title: 子午线灯塔
 subtitle: 山海与时间十部曲 · 第十部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/meridian-lighthouse.svg"
+banner: "/assets/images/illustrations/meridian-lighthouse.jpg"
 banner_caption: 子午线灯塔 · 十部曲第十部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 十二秒转一圈的光束从不记住任何一条船的名字，却替每一代守夜人留住了海的轮廓。
+
+![子午线灯塔 · 插图 · 黄海夜雾中的十二秒光束]({{ '/assets/images/illustrations/meridian-lighthouse.jpg' | relative_url }})
+
 
 
 # 卷一 · 煤油与牛眼透镜（1900–1945）

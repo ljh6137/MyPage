@@ -4,12 +4,15 @@ title: 冰川气象站
 subtitle: 山海与时间十部曲 · 第六部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/glacier-observatory.svg"
+banner: "/assets/images/illustrations/glacier-observatory.jpg"
 banner_caption: 冰川气象站 · 十部曲第六部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 风雪把一切脚印抹平之后，只有气压表还记得那夜天空低到了哪里。
+
+![冰川气象站 · 插图 · 五千二百米百叶箱与唐古拉冰原]({{ '/assets/images/illustrations/glacier-observatory.jpg' | relative_url }})
+
 
 
 # 卷一 · 海拔五千二（1950–1969）

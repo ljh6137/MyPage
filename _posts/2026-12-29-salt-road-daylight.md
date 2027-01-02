@@ -4,12 +4,15 @@ title: 白昼尽头的盐路
 subtitle: 山海与时间十部曲 · 第一部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/salt-road.svg"
+banner: "/assets/images/illustrations/salt-road.jpg"
 banner_caption: 白昼尽头的盐路 · 十部曲第一部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 一条路只要还有人记得它的坡度，山就不会真正合上。
+
+![白昼尽头的盐路 · 插图 · 咸雾石阶、铜铃与远方大桥]({{ '/assets/images/illustrations/salt-road.jpg' | relative_url }})
+
 
 
 # 卷一 · 盐井与铜铃（1911–1936）

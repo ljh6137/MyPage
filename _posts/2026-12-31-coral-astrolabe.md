@@ -4,12 +4,15 @@ title: 珊瑚星盘
 subtitle: 山海与时间十部曲 · 第三部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/coral-astrolabe.svg"
+banner: "/assets/images/illustrations/coral-astrolabe.jpg"
 banner_caption: 珊瑚星盘 · 十部曲第三部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 海图上没有标注的礁盘，往往被祖辈用半生航迹记在了骨头里。
+
+![珊瑚星盘 · 插图 · 海图、红珊瑚星盘与月色帆影]({{ '/assets/images/illustrations/coral-astrolabe.jpg' | relative_url }})
+
 
 
 # 卷一 · 季风与罗盘（1905–1936）

@@ -4,12 +4,15 @@ title: 放排歌
 subtitle: 山海与时间十部曲 · 第八部
 author: Jiehong Lin
 categories: 小说
-banner: "/assets/images/banners/timber-raft-song.svg"
+banner: "/assets/images/illustrations/timber-raft-song.jpg"
 banner_caption: 放排歌 · 十部曲第八部 · 2026
 tags: 文学小说 长篇 历史记忆 家族 十部曲
 ---
 
 > 急滩沉进水底以后，人只要闭上眼，耳朵里还会响起竹篙点石的声响。
+
+![放排歌 · 插图 · 沅水晨雾、悬棺绝壁与长排]({{ '/assets/images/illustrations/timber-raft-song.jpg' | relative_url }})
+
 
 
 # 卷一 · 急滩与篾缆（1924–1949）
